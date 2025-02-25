@@ -22,9 +22,118 @@ Partial Class UpperBracketPlayOrPass
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        components = New System.ComponentModel.Container
+        Me.Player2 = New System.Windows.Forms.Label()
+        Me.Player1 = New System.Windows.Forms.Label()
+        Me.Button1 = New System.Windows.Forms.Button()
+        Me.Button2 = New System.Windows.Forms.Button()
+        Me.PlayButton = New System.Windows.Forms.Button()
+        Me.PassButton = New System.Windows.Forms.Button()
+        Me.Player1Score = New System.Windows.Forms.Label()
+        Me.Player2Score = New System.Windows.Forms.Label()
+        Me.SuspendLayout()
+        '
+        'Player2
+        '
+        Me.Player2.AutoSize = True
+        Me.Player2.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player2.Location = New System.Drawing.Point(725, 372)
+        Me.Player2.Name = "Player2"
+        Me.Player2.Size = New System.Drawing.Size(122, 33)
+        Me.Player2.TabIndex = 17
+        Me.Player2.Text = "Player 2"
+        '
+        'Player1
+        '
+        Me.Player1.AutoSize = True
+        Me.Player1.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player1.Location = New System.Drawing.Point(208, 372)
+        Me.Player1.Name = "Player1"
+        Me.Player1.Size = New System.Drawing.Size(122, 33)
+        Me.Player1.TabIndex = 16
+        Me.Player1.Text = "Player 1"
+        '
+        'Button1
+        '
+        Me.Button1.Location = New System.Drawing.Point(284, 131)
+        Me.Button1.Name = "Button1"
+        Me.Button1.Size = New System.Drawing.Size(501, 76)
+        Me.Button1.TabIndex = 18
+        Me.Button1.Text = "Button1"
+        Me.Button1.UseVisualStyleBackColor = True
+        '
+        'Button2
+        '
+        Me.Button2.Location = New System.Drawing.Point(284, 230)
+        Me.Button2.Name = "Button2"
+        Me.Button2.Size = New System.Drawing.Size(501, 76)
+        Me.Button2.TabIndex = 19
+        Me.Button2.Text = "Button2"
+        Me.Button2.UseVisualStyleBackColor = True
+        '
+        'PlayButton
+        '
+        Me.PlayButton.Location = New System.Drawing.Point(214, 24)
+        Me.PlayButton.Name = "PlayButton"
+        Me.PlayButton.Size = New System.Drawing.Size(285, 76)
+        Me.PlayButton.TabIndex = 20
+        Me.PlayButton.Text = "Play"
+        Me.PlayButton.UseVisualStyleBackColor = True
+        '
+        'PassButton
+        '
+        Me.PassButton.Location = New System.Drawing.Point(548, 24)
+        Me.PassButton.Name = "PassButton"
+        Me.PassButton.Size = New System.Drawing.Size(285, 76)
+        Me.PassButton.TabIndex = 21
+        Me.PassButton.Text = "Pass"
+        Me.PassButton.UseVisualStyleBackColor = True
+        '
+        'Player1Score
+        '
+        Me.Player1Score.AutoSize = True
+        Me.Player1Score.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player1Score.Location = New System.Drawing.Point(248, 442)
+        Me.Player1Score.Name = "Player1Score"
+        Me.Player1Score.Size = New System.Drawing.Size(31, 33)
+        Me.Player1Score.TabIndex = 22
+        Me.Player1Score.Text = "0"
+        '
+        'Player2Score
+        '
+        Me.Player2Score.AutoSize = True
+        Me.Player2Score.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player2Score.Location = New System.Drawing.Point(774, 442)
+        Me.Player2Score.Name = "Player2Score"
+        Me.Player2Score.Size = New System.Drawing.Size(31, 33)
+        Me.Player2Score.TabIndex = 23
+        Me.Player2Score.Text = "0"
+        '
+        'UpperBracketPlayOrPass
+        '
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(800, 450)
-        Me.Text = "UpperBracketPlayOrPass"
+        Me.ClientSize = New System.Drawing.Size(1068, 537)
+        Me.Controls.Add(Me.Player2Score)
+        Me.Controls.Add(Me.Player1Score)
+        Me.Controls.Add(Me.PassButton)
+        Me.Controls.Add(Me.PlayButton)
+        Me.Controls.Add(Me.Button2)
+        Me.Controls.Add(Me.Button1)
+        Me.Controls.Add(Me.Player2)
+        Me.Controls.Add(Me.Player1)
+        Me.Name = "UpperBracketPlayOrPass"
+        Me.Text = "Upper Bracket Play Or Pass"
+        Me.ResumeLayout(False)
+        Me.PerformLayout()
+
     End Sub
+
+    Friend WithEvents Player2 As Label
+    Friend WithEvents Player1 As Label
+    Friend WithEvents Button1 As Button
+    Friend WithEvents Button2 As Button
+    Friend WithEvents PlayButton As Button
+    Friend WithEvents PassButton As Button
+    Friend WithEvents Player1Score As Label
+    Friend WithEvents Player2Score As Label
 End Class

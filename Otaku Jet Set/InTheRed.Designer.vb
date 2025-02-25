@@ -1,5 +1,5 @@
 ﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
-Partial Class Round1
+Partial Class InTheRed
     Inherits System.Windows.Forms.Form
 
     'Form overrides dispose to clean up the component list.
@@ -293,7 +293,7 @@ Partial Class Round1
         Me.QuestionPoint.TabIndex = 38
         Me.QuestionPoint.Text = "."
         '
-        'Round1
+        'InTheRed
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
@@ -324,8 +324,8 @@ Partial Class Round1
         Me.Controls.Add(Me.Choice3)
         Me.Controls.Add(Me.Choice2)
         Me.Controls.Add(Me.Choice1)
-        Me.Name = "Round1"
-        Me.Text = "Round 1"
+        Me.Name = "InTheRed"
+        Me.Text = "In The Red"
         Me.ResumeLayout(False)
         Me.PerformLayout()
 

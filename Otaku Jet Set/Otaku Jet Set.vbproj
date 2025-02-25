@@ -79,10 +79,10 @@
     <Compile Include="EnterHost.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Round1.Designer.vb">
-      <DependentUpon>Round1.vb</DependentUpon>
+    <Compile Include="InTheRed.Designer.vb">
+      <DependentUpon>InTheRed.vb</DependentUpon>
     </Compile>
-    <Compile Include="Round1.vb">
+    <Compile Include="InTheRed.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="OpeningTheme.Designer.vb">
@@ -91,16 +91,10 @@
     <Compile Include="OpeningTheme.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Round2.Designer.vb">
-      <DependentUpon>Round2.vb</DependentUpon>
+    <Compile Include="UpperBracketPlayOrPass.Designer.vb">
+      <DependentUpon>UpperBracketPlayOrPass.vb</DependentUpon>
     </Compile>
-    <Compile Include="Round2.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Round3.Designer.vb">
-      <DependentUpon>Round3.vb</DependentUpon>
-    </Compile>
-    <Compile Include="Round3.vb">
+    <Compile Include="UpperBracketPlayOrPass.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Welcome.vb">
@@ -131,8 +125,8 @@
     <EmbeddedResource Include="EnterHost.resx">
       <DependentUpon>EnterHost.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Round1.resx">
-      <DependentUpon>Round1.vb</DependentUpon>
+    <EmbeddedResource Include="InTheRed.resx">
+      <DependentUpon>InTheRed.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="My Project\Resources.resx">
       <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
@@ -143,11 +137,8 @@
     <EmbeddedResource Include="OpeningTheme.resx">
       <DependentUpon>OpeningTheme.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Round2.resx">
-      <DependentUpon>Round2.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Round3.resx">
-      <DependentUpon>Round3.vb</DependentUpon>
+    <EmbeddedResource Include="UpperBracketPlayOrPass.resx">
+      <DependentUpon>UpperBracketPlayOrPass.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Welcome.resx">
       <DependentUpon>Welcome.vb</DependentUpon>
