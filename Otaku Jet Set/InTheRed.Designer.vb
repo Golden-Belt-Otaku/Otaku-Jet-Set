@@ -1,5 +1,5 @@
 ﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
-Partial Class GameBoard
+Partial Class Round1
     Inherits System.Windows.Forms.Form
 
     'Form overrides dispose to clean up the component list.
@@ -41,23 +41,13 @@ Partial Class GameBoard
         Me.Player3 = New System.Windows.Forms.Label()
         Me.Player4 = New System.Windows.Forms.Label()
         Me.Player5 = New System.Windows.Forms.Label()
-        Me.YenLabel1 = New System.Windows.Forms.Label()
-        Me.YenLabel2 = New System.Windows.Forms.Label()
-        Me.YenLabel3 = New System.Windows.Forms.Label()
-        Me.YenLabel4 = New System.Windows.Forms.Label()
-        Me.YenLabel5 = New System.Windows.Forms.Label()
-        Me.Score1 = New System.Windows.Forms.Label()
-        Me.Score2 = New System.Windows.Forms.Label()
-        Me.Score3 = New System.Windows.Forms.Label()
-        Me.Score4 = New System.Windows.Forms.Label()
-        Me.Score5 = New System.Windows.Forms.Label()
         Me.RoundClock = New System.Windows.Forms.Label()
-        Me.Value = New System.Windows.Forms.Label()
-        Me.ValueYenLabel = New System.Windows.Forms.Label()
         Me.MasterButton = New System.Windows.Forms.Button()
-        Me.RoundLabel = New System.Windows.Forms.Label()
         Me.Right = New System.Windows.Forms.Button()
         Me.Wrong = New System.Windows.Forms.Button()
+        Me.QuestionSec = New System.Windows.Forms.Label()
+        Me.QuestionTenths = New System.Windows.Forms.Label()
+        Me.QuestionPoint = New System.Windows.Forms.Label()
         Me.SuspendLayout()
         '
         'Choice1
@@ -236,106 +226,6 @@ Partial Class GameBoard
         Me.Player5.TabIndex = 18
         Me.Player5.Text = "Player 5"
         '
-        'YenLabel1
-        '
-        Me.YenLabel1.AutoSize = True
-        Me.YenLabel1.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.YenLabel1.Location = New System.Drawing.Point(80, 467)
-        Me.YenLabel1.Name = "YenLabel1"
-        Me.YenLabel1.Size = New System.Drawing.Size(31, 33)
-        Me.YenLabel1.TabIndex = 19
-        Me.YenLabel1.Text = "¥"
-        '
-        'YenLabel2
-        '
-        Me.YenLabel2.AutoSize = True
-        Me.YenLabel2.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.YenLabel2.Location = New System.Drawing.Point(260, 467)
-        Me.YenLabel2.Name = "YenLabel2"
-        Me.YenLabel2.Size = New System.Drawing.Size(31, 33)
-        Me.YenLabel2.TabIndex = 20
-        Me.YenLabel2.Text = "¥"
-        '
-        'YenLabel3
-        '
-        Me.YenLabel3.AutoSize = True
-        Me.YenLabel3.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.YenLabel3.Location = New System.Drawing.Point(483, 467)
-        Me.YenLabel3.Name = "YenLabel3"
-        Me.YenLabel3.Size = New System.Drawing.Size(31, 33)
-        Me.YenLabel3.TabIndex = 21
-        Me.YenLabel3.Text = "¥"
-        '
-        'YenLabel4
-        '
-        Me.YenLabel4.AutoSize = True
-        Me.YenLabel4.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.YenLabel4.Location = New System.Drawing.Point(678, 467)
-        Me.YenLabel4.Name = "YenLabel4"
-        Me.YenLabel4.Size = New System.Drawing.Size(31, 33)
-        Me.YenLabel4.TabIndex = 22
-        Me.YenLabel4.Text = "¥"
-        '
-        'YenLabel5
-        '
-        Me.YenLabel5.AutoSize = True
-        Me.YenLabel5.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.YenLabel5.Location = New System.Drawing.Point(835, 467)
-        Me.YenLabel5.Name = "YenLabel5"
-        Me.YenLabel5.Size = New System.Drawing.Size(31, 33)
-        Me.YenLabel5.TabIndex = 23
-        Me.YenLabel5.Text = "¥"
-        '
-        'Score1
-        '
-        Me.Score1.AutoSize = True
-        Me.Score1.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Score1.Location = New System.Drawing.Point(117, 467)
-        Me.Score1.Name = "Score1"
-        Me.Score1.Size = New System.Drawing.Size(31, 33)
-        Me.Score1.TabIndex = 24
-        Me.Score1.Text = "0"
-        '
-        'Score2
-        '
-        Me.Score2.AutoSize = True
-        Me.Score2.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Score2.Location = New System.Drawing.Point(297, 467)
-        Me.Score2.Name = "Score2"
-        Me.Score2.Size = New System.Drawing.Size(31, 33)
-        Me.Score2.TabIndex = 25
-        Me.Score2.Text = "0"
-        '
-        'Score3
-        '
-        Me.Score3.AutoSize = True
-        Me.Score3.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Score3.Location = New System.Drawing.Point(520, 467)
-        Me.Score3.Name = "Score3"
-        Me.Score3.Size = New System.Drawing.Size(31, 33)
-        Me.Score3.TabIndex = 26
-        Me.Score3.Text = "0"
-        '
-        'Score4
-        '
-        Me.Score4.AutoSize = True
-        Me.Score4.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Score4.Location = New System.Drawing.Point(715, 467)
-        Me.Score4.Name = "Score4"
-        Me.Score4.Size = New System.Drawing.Size(31, 33)
-        Me.Score4.TabIndex = 27
-        Me.Score4.Text = "0"
-        '
-        'Score5
-        '
-        Me.Score5.AutoSize = True
-        Me.Score5.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Score5.Location = New System.Drawing.Point(872, 467)
-        Me.Score5.Name = "Score5"
-        Me.Score5.Size = New System.Drawing.Size(31, 33)
-        Me.Score5.TabIndex = 28
-        Me.Score5.Text = "0"
-        '
         'RoundClock
         '
         Me.RoundClock.AutoSize = True
@@ -346,26 +236,6 @@ Partial Class GameBoard
         Me.RoundClock.TabIndex = 29
         Me.RoundClock.Text = "180"
         '
-        'Value
-        '
-        Me.Value.AutoSize = True
-        Me.Value.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Value.Location = New System.Drawing.Point(726, 9)
-        Me.Value.Name = "Value"
-        Me.Value.Size = New System.Drawing.Size(47, 33)
-        Me.Value.TabIndex = 30
-        Me.Value.Text = "25"
-        '
-        'ValueYenLabel
-        '
-        Me.ValueYenLabel.AutoSize = True
-        Me.ValueYenLabel.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ValueYenLabel.Location = New System.Drawing.Point(689, 9)
-        Me.ValueYenLabel.Name = "ValueYenLabel"
-        Me.ValueYenLabel.Size = New System.Drawing.Size(31, 33)
-        Me.ValueYenLabel.TabIndex = 31
-        Me.ValueYenLabel.Text = "¥"
-        '
         'MasterButton
         '
         Me.MasterButton.Location = New System.Drawing.Point(28, 9)
@@ -374,16 +244,6 @@ Partial Class GameBoard
         Me.MasterButton.TabIndex = 32
         Me.MasterButton.Text = "Start Clock"
         Me.MasterButton.UseVisualStyleBackColor = True
-        '
-        'RoundLabel
-        '
-        Me.RoundLabel.AutoSize = True
-        Me.RoundLabel.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.RoundLabel.Location = New System.Drawing.Point(328, 9)
-        Me.RoundLabel.Name = "RoundLabel"
-        Me.RoundLabel.Size = New System.Drawing.Size(31, 33)
-        Me.RoundLabel.TabIndex = 33
-        Me.RoundLabel.Text = "1"
         '
         'Right
         '
@@ -403,28 +263,48 @@ Partial Class GameBoard
         Me.Wrong.Text = "Incorrect"
         Me.Wrong.UseVisualStyleBackColor = True
         '
-        'GameBoard
+        'QuestionSec
+        '
+        Me.QuestionSec.AutoSize = True
+        Me.QuestionSec.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.QuestionSec.Location = New System.Drawing.Point(633, 9)
+        Me.QuestionSec.Name = "QuestionSec"
+        Me.QuestionSec.Size = New System.Drawing.Size(31, 33)
+        Me.QuestionSec.TabIndex = 36
+        Me.QuestionSec.Text = "5"
+        '
+        'QuestionTenths
+        '
+        Me.QuestionTenths.AutoSize = True
+        Me.QuestionTenths.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.QuestionTenths.Location = New System.Drawing.Point(696, 9)
+        Me.QuestionTenths.Name = "QuestionTenths"
+        Me.QuestionTenths.Size = New System.Drawing.Size(31, 33)
+        Me.QuestionTenths.TabIndex = 37
+        Me.QuestionTenths.Text = "0"
+        '
+        'QuestionPoint
+        '
+        Me.QuestionPoint.AutoSize = True
+        Me.QuestionPoint.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.QuestionPoint.Location = New System.Drawing.Point(667, 9)
+        Me.QuestionPoint.Name = "QuestionPoint"
+        Me.QuestionPoint.Size = New System.Drawing.Size(23, 33)
+        Me.QuestionPoint.TabIndex = 38
+        Me.QuestionPoint.Text = "."
+        '
+        'Round1
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1008, 537)
+        Me.Controls.Add(Me.QuestionPoint)
+        Me.Controls.Add(Me.QuestionTenths)
+        Me.Controls.Add(Me.QuestionSec)
         Me.Controls.Add(Me.Wrong)
         Me.Controls.Add(Me.Right)
-        Me.Controls.Add(Me.RoundLabel)
         Me.Controls.Add(Me.MasterButton)
-        Me.Controls.Add(Me.ValueYenLabel)
-        Me.Controls.Add(Me.Value)
         Me.Controls.Add(Me.RoundClock)
-        Me.Controls.Add(Me.Score5)
-        Me.Controls.Add(Me.Score4)
-        Me.Controls.Add(Me.Score3)
-        Me.Controls.Add(Me.Score2)
-        Me.Controls.Add(Me.Score1)
-        Me.Controls.Add(Me.YenLabel5)
-        Me.Controls.Add(Me.YenLabel4)
-        Me.Controls.Add(Me.YenLabel3)
-        Me.Controls.Add(Me.YenLabel2)
-        Me.Controls.Add(Me.YenLabel1)
         Me.Controls.Add(Me.Player5)
         Me.Controls.Add(Me.Player4)
         Me.Controls.Add(Me.Player3)
@@ -444,8 +324,8 @@ Partial Class GameBoard
         Me.Controls.Add(Me.Choice3)
         Me.Controls.Add(Me.Choice2)
         Me.Controls.Add(Me.Choice1)
-        Me.Name = "GameBoard"
-        Me.Text = "Game Board"
+        Me.Name = "Round1"
+        Me.Text = "Round 1"
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -470,21 +350,11 @@ Partial Class GameBoard
     Friend WithEvents Player3 As Label
     Friend WithEvents Player4 As Label
     Friend WithEvents Player5 As Label
-    Friend WithEvents YenLabel1 As Label
-    Friend WithEvents YenLabel2 As Label
-    Friend WithEvents YenLabel3 As Label
-    Friend WithEvents YenLabel4 As Label
-    Friend WithEvents YenLabel5 As Label
-    Friend WithEvents Score1 As Label
-    Friend WithEvents Score2 As Label
-    Friend WithEvents Score3 As Label
-    Friend WithEvents Score4 As Label
-    Friend WithEvents Score5 As Label
     Friend WithEvents RoundClock As Label
-    Friend WithEvents Value As Label
-    Friend WithEvents ValueYenLabel As Label
     Friend WithEvents MasterButton As Button
-    Friend WithEvents RoundLabel As Label
     Friend WithEvents Right As Button
     Friend WithEvents Wrong As Button
+    Friend WithEvents QuestionSec As Label
+    Friend WithEvents QuestionTenths As Label
+    Friend WithEvents QuestionPoint As Label
 End Class

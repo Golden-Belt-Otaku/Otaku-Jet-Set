@@ -79,16 +79,28 @@
     <Compile Include="EnterHost.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="GameBoard.Designer.vb">
-      <DependentUpon>GameBoard.vb</DependentUpon>
+    <Compile Include="Round1.Designer.vb">
+      <DependentUpon>Round1.vb</DependentUpon>
     </Compile>
-    <Compile Include="GameBoard.vb">
+    <Compile Include="Round1.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="OpeningTheme.Designer.vb">
       <DependentUpon>OpeningTheme.vb</DependentUpon>
     </Compile>
     <Compile Include="OpeningTheme.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Round2.Designer.vb">
+      <DependentUpon>Round2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Round2.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Round3.Designer.vb">
+      <DependentUpon>Round3.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Round3.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Welcome.vb">
@@ -119,8 +131,8 @@
     <EmbeddedResource Include="EnterHost.resx">
       <DependentUpon>EnterHost.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="GameBoard.resx">
-      <DependentUpon>GameBoard.vb</DependentUpon>
+    <EmbeddedResource Include="Round1.resx">
+      <DependentUpon>Round1.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="My Project\Resources.resx">
       <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
@@ -130,6 +142,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="OpeningTheme.resx">
       <DependentUpon>OpeningTheme.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Round2.resx">
+      <DependentUpon>Round2.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Round3.resx">
+      <DependentUpon>Round3.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Welcome.resx">
       <DependentUpon>Welcome.vb</DependentUpon>
