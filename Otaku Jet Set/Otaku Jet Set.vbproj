@@ -73,6 +73,12 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="EnterHost.Designer.vb">
+      <DependentUpon>EnterHost.vb</DependentUpon>
+    </Compile>
+    <Compile Include="EnterHost.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="GameBoard.Designer.vb">
       <DependentUpon>GameBoard.vb</DependentUpon>
     </Compile>
@@ -110,6 +116,9 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="EnterHost.resx">
+      <DependentUpon>EnterHost.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="GameBoard.resx">
       <DependentUpon>GameBoard.vb</DependentUpon>
     </EmbeddedResource>
