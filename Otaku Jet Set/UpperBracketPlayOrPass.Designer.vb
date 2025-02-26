@@ -30,6 +30,8 @@ Partial Class UpperBracketPlayOrPass
         Me.PassButton = New System.Windows.Forms.Button()
         Me.Player1Score = New System.Windows.Forms.Label()
         Me.Player2Score = New System.Windows.Forms.Label()
+        Me.Button3 = New System.Windows.Forms.Button()
+        Me.Button4 = New System.Windows.Forms.Button()
         Me.SuspendLayout()
         '
         'Player2
@@ -108,11 +110,30 @@ Partial Class UpperBracketPlayOrPass
         Me.Player2Score.TabIndex = 23
         Me.Player2Score.Text = "0"
         '
+        'Button3
+        '
+        Me.Button3.Location = New System.Drawing.Point(423, 433)
+        Me.Button3.Name = "Button3"
+        Me.Button3.Size = New System.Drawing.Size(211, 23)
+        Me.Button3.TabIndex = 24
+        Me.Button3.Text = "Lower Bracket Final"
+        Me.Button3.UseVisualStyleBackColor = True
+        '
+        'Button4
+        '
+        Me.Button4.Location = New System.Drawing.Point(284, 160)
+        Me.Button4.Name = "Button4"
+        Me.Button4.Size = New System.Drawing.Size(501, 117)
+        Me.Button4.TabIndex = 34
+        Me.Button4.Text = "Start Upper Bracket"
+        Me.Button4.UseVisualStyleBackColor = True
+        '
         'UpperBracketPlayOrPass
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1068, 537)
+        Me.Controls.Add(Me.Button3)
         Me.Controls.Add(Me.Player2Score)
         Me.Controls.Add(Me.Player1Score)
         Me.Controls.Add(Me.PassButton)
@@ -121,6 +142,7 @@ Partial Class UpperBracketPlayOrPass
         Me.Controls.Add(Me.Button1)
         Me.Controls.Add(Me.Player2)
         Me.Controls.Add(Me.Player1)
+        Me.Controls.Add(Me.Button4)
         Me.Name = "UpperBracketPlayOrPass"
         Me.Text = "Upper Bracket Play Or Pass"
         Me.ResumeLayout(False)
@@ -136,4 +158,6 @@ Partial Class UpperBracketPlayOrPass
     Friend WithEvents PassButton As Button
     Friend WithEvents Player1Score As Label
     Friend WithEvents Player2Score As Label
+    Friend WithEvents Button3 As Button
+    Friend WithEvents Button4 As Button
 End Class
