@@ -79,6 +79,12 @@
     <Compile Include="EnterHost.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="GrandFinalSelection.Designer.vb">
+      <DependentUpon>GrandFinalSelection.vb</DependentUpon>
+    </Compile>
+    <Compile Include="GrandFinalSelection.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="InTheRed.Designer.vb">
       <DependentUpon>InTheRed.vb</DependentUpon>
     </Compile>
@@ -130,6 +136,9 @@
   <ItemGroup>
     <EmbeddedResource Include="EnterHost.resx">
       <DependentUpon>EnterHost.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GrandFinalSelection.resx">
+      <DependentUpon>GrandFinalSelection.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="InTheRed.resx">
       <DependentUpon>InTheRed.vb</DependentUpon>
