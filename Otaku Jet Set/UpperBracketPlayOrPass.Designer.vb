@@ -32,6 +32,10 @@ Partial Class UpperBracketPlayOrPass
         Me.Player2Score = New System.Windows.Forms.Label()
         Me.Button3 = New System.Windows.Forms.Button()
         Me.Button4 = New System.Windows.Forms.Button()
+        Me.Player2YenScore = New System.Windows.Forms.Label()
+        Me.Player1YenScore = New System.Windows.Forms.Label()
+        Me.Player2Yen = New System.Windows.Forms.Label()
+        Me.Player1Yen = New System.Windows.Forms.Label()
         Me.SuspendLayout()
         '
         'Player2
@@ -48,7 +52,7 @@ Partial Class UpperBracketPlayOrPass
         '
         Me.Player1.AutoSize = True
         Me.Player1.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Player1.Location = New System.Drawing.Point(208, 372)
+        Me.Player1.Location = New System.Drawing.Point(157, 372)
         Me.Player1.Name = "Player1"
         Me.Player1.Size = New System.Drawing.Size(122, 33)
         Me.Player1.TabIndex = 16
@@ -94,7 +98,7 @@ Partial Class UpperBracketPlayOrPass
         '
         Me.Player1Score.AutoSize = True
         Me.Player1Score.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Player1Score.Location = New System.Drawing.Point(248, 442)
+        Me.Player1Score.Location = New System.Drawing.Point(285, 372)
         Me.Player1Score.Name = "Player1Score"
         Me.Player1Score.Size = New System.Drawing.Size(31, 33)
         Me.Player1Score.TabIndex = 22
@@ -104,7 +108,7 @@ Partial Class UpperBracketPlayOrPass
         '
         Me.Player2Score.AutoSize = True
         Me.Player2Score.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Player2Score.Location = New System.Drawing.Point(774, 442)
+        Me.Player2Score.Location = New System.Drawing.Point(889, 372)
         Me.Player2Score.Name = "Player2Score"
         Me.Player2Score.Size = New System.Drawing.Size(31, 33)
         Me.Player2Score.TabIndex = 23
@@ -128,11 +132,55 @@ Partial Class UpperBracketPlayOrPass
         Me.Button4.Text = "Start Upper Bracket"
         Me.Button4.UseVisualStyleBackColor = True
         '
+        'Player2YenScore
+        '
+        Me.Player2YenScore.AutoSize = True
+        Me.Player2YenScore.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player2YenScore.Location = New System.Drawing.Point(783, 433)
+        Me.Player2YenScore.Name = "Player2YenScore"
+        Me.Player2YenScore.Size = New System.Drawing.Size(31, 33)
+        Me.Player2YenScore.TabIndex = 51
+        Me.Player2YenScore.Text = "0"
+        '
+        'Player1YenScore
+        '
+        Me.Player1YenScore.AutoSize = True
+        Me.Player1YenScore.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player1YenScore.Location = New System.Drawing.Point(232, 433)
+        Me.Player1YenScore.Name = "Player1YenScore"
+        Me.Player1YenScore.Size = New System.Drawing.Size(31, 33)
+        Me.Player1YenScore.TabIndex = 50
+        Me.Player1YenScore.Text = "0"
+        '
+        'Player2Yen
+        '
+        Me.Player2Yen.AutoSize = True
+        Me.Player2Yen.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player2Yen.Location = New System.Drawing.Point(746, 433)
+        Me.Player2Yen.Name = "Player2Yen"
+        Me.Player2Yen.Size = New System.Drawing.Size(31, 33)
+        Me.Player2Yen.TabIndex = 49
+        Me.Player2Yen.Text = "¥"
+        '
+        'Player1Yen
+        '
+        Me.Player1Yen.AutoSize = True
+        Me.Player1Yen.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player1Yen.Location = New System.Drawing.Point(195, 433)
+        Me.Player1Yen.Name = "Player1Yen"
+        Me.Player1Yen.Size = New System.Drawing.Size(31, 33)
+        Me.Player1Yen.TabIndex = 48
+        Me.Player1Yen.Text = "¥"
+        '
         'UpperBracketPlayOrPass
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1068, 537)
+        Me.Controls.Add(Me.Player2YenScore)
+        Me.Controls.Add(Me.Player1YenScore)
+        Me.Controls.Add(Me.Player2Yen)
+        Me.Controls.Add(Me.Player1Yen)
         Me.Controls.Add(Me.Button3)
         Me.Controls.Add(Me.Player2Score)
         Me.Controls.Add(Me.Player1Score)
@@ -160,4 +208,8 @@ Partial Class UpperBracketPlayOrPass
     Friend WithEvents Player2Score As Label
     Friend WithEvents Button3 As Button
     Friend WithEvents Button4 As Button
+    Friend WithEvents Player2YenScore As Label
+    Friend WithEvents Player1YenScore As Label
+    Friend WithEvents Player2Yen As Label
+    Friend WithEvents Player1Yen As Label
 End Class

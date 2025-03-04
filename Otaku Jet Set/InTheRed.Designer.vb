@@ -48,6 +48,18 @@ Partial Class InTheRed
         Me.QuestionSec = New System.Windows.Forms.Label()
         Me.QuestionTenths = New System.Windows.Forms.Label()
         Me.QuestionPoint = New System.Windows.Forms.Label()
+        Me.Player1Yen = New System.Windows.Forms.Label()
+        Me.Player2Yen = New System.Windows.Forms.Label()
+        Me.Player3Yen = New System.Windows.Forms.Label()
+        Me.Player4Yen = New System.Windows.Forms.Label()
+        Me.Player5Yen = New System.Windows.Forms.Label()
+        Me.QuestionValueYen = New System.Windows.Forms.Label()
+        Me.QuestionValue = New System.Windows.Forms.Label()
+        Me.Player1Score = New System.Windows.Forms.Label()
+        Me.Player2Score = New System.Windows.Forms.Label()
+        Me.Player3Score = New System.Windows.Forms.Label()
+        Me.Player4Score = New System.Windows.Forms.Label()
+        Me.Player5Score = New System.Windows.Forms.Label()
         Me.SuspendLayout()
         '
         'Choice1
@@ -293,11 +305,143 @@ Partial Class InTheRed
         Me.QuestionPoint.TabIndex = 38
         Me.QuestionPoint.Text = "."
         '
+        'Player1Yen
+        '
+        Me.Player1Yen.AutoSize = True
+        Me.Player1Yen.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player1Yen.Location = New System.Drawing.Point(80, 473)
+        Me.Player1Yen.Name = "Player1Yen"
+        Me.Player1Yen.Size = New System.Drawing.Size(31, 33)
+        Me.Player1Yen.TabIndex = 39
+        Me.Player1Yen.Text = "¥"
+        '
+        'Player2Yen
+        '
+        Me.Player2Yen.AutoSize = True
+        Me.Player2Yen.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player2Yen.Location = New System.Drawing.Point(260, 473)
+        Me.Player2Yen.Name = "Player2Yen"
+        Me.Player2Yen.Size = New System.Drawing.Size(31, 33)
+        Me.Player2Yen.TabIndex = 40
+        Me.Player2Yen.Text = "¥"
+        '
+        'Player3Yen
+        '
+        Me.Player3Yen.AutoSize = True
+        Me.Player3Yen.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player3Yen.Location = New System.Drawing.Point(483, 473)
+        Me.Player3Yen.Name = "Player3Yen"
+        Me.Player3Yen.Size = New System.Drawing.Size(31, 33)
+        Me.Player3Yen.TabIndex = 41
+        Me.Player3Yen.Text = "¥"
+        '
+        'Player4Yen
+        '
+        Me.Player4Yen.AutoSize = True
+        Me.Player4Yen.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player4Yen.Location = New System.Drawing.Point(678, 473)
+        Me.Player4Yen.Name = "Player4Yen"
+        Me.Player4Yen.Size = New System.Drawing.Size(31, 33)
+        Me.Player4Yen.TabIndex = 42
+        Me.Player4Yen.Text = "¥"
+        '
+        'Player5Yen
+        '
+        Me.Player5Yen.AutoSize = True
+        Me.Player5Yen.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player5Yen.Location = New System.Drawing.Point(835, 473)
+        Me.Player5Yen.Name = "Player5Yen"
+        Me.Player5Yen.Size = New System.Drawing.Size(31, 33)
+        Me.Player5Yen.TabIndex = 43
+        Me.Player5Yen.Text = "¥"
+        '
+        'QuestionValueYen
+        '
+        Me.QuestionValueYen.AutoSize = True
+        Me.QuestionValueYen.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.QuestionValueYen.Location = New System.Drawing.Point(820, 9)
+        Me.QuestionValueYen.Name = "QuestionValueYen"
+        Me.QuestionValueYen.Size = New System.Drawing.Size(31, 33)
+        Me.QuestionValueYen.TabIndex = 44
+        Me.QuestionValueYen.Text = "¥"
+        '
+        'QuestionValue
+        '
+        Me.QuestionValue.AutoSize = True
+        Me.QuestionValue.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.QuestionValue.Location = New System.Drawing.Point(857, 9)
+        Me.QuestionValue.Name = "QuestionValue"
+        Me.QuestionValue.Size = New System.Drawing.Size(47, 33)
+        Me.QuestionValue.TabIndex = 45
+        Me.QuestionValue.Text = "25"
+        '
+        'Player1Score
+        '
+        Me.Player1Score.AutoSize = True
+        Me.Player1Score.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player1Score.Location = New System.Drawing.Point(117, 473)
+        Me.Player1Score.Name = "Player1Score"
+        Me.Player1Score.Size = New System.Drawing.Size(31, 33)
+        Me.Player1Score.TabIndex = 46
+        Me.Player1Score.Text = "0"
+        '
+        'Player2Score
+        '
+        Me.Player2Score.AutoSize = True
+        Me.Player2Score.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player2Score.Location = New System.Drawing.Point(297, 473)
+        Me.Player2Score.Name = "Player2Score"
+        Me.Player2Score.Size = New System.Drawing.Size(31, 33)
+        Me.Player2Score.TabIndex = 47
+        Me.Player2Score.Text = "0"
+        '
+        'Player3Score
+        '
+        Me.Player3Score.AutoSize = True
+        Me.Player3Score.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player3Score.Location = New System.Drawing.Point(520, 473)
+        Me.Player3Score.Name = "Player3Score"
+        Me.Player3Score.Size = New System.Drawing.Size(31, 33)
+        Me.Player3Score.TabIndex = 48
+        Me.Player3Score.Text = "0"
+        '
+        'Player4Score
+        '
+        Me.Player4Score.AutoSize = True
+        Me.Player4Score.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player4Score.Location = New System.Drawing.Point(715, 473)
+        Me.Player4Score.Name = "Player4Score"
+        Me.Player4Score.Size = New System.Drawing.Size(31, 33)
+        Me.Player4Score.TabIndex = 49
+        Me.Player4Score.Text = "0"
+        '
+        'Player5Score
+        '
+        Me.Player5Score.AutoSize = True
+        Me.Player5Score.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player5Score.Location = New System.Drawing.Point(872, 473)
+        Me.Player5Score.Name = "Player5Score"
+        Me.Player5Score.Size = New System.Drawing.Size(31, 33)
+        Me.Player5Score.TabIndex = 50
+        Me.Player5Score.Text = "0"
+        '
         'InTheRed
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1008, 537)
+        Me.Controls.Add(Me.Player5Score)
+        Me.Controls.Add(Me.Player4Score)
+        Me.Controls.Add(Me.Player3Score)
+        Me.Controls.Add(Me.Player2Score)
+        Me.Controls.Add(Me.Player1Score)
+        Me.Controls.Add(Me.QuestionValue)
+        Me.Controls.Add(Me.QuestionValueYen)
+        Me.Controls.Add(Me.Player5Yen)
+        Me.Controls.Add(Me.Player4Yen)
+        Me.Controls.Add(Me.Player3Yen)
+        Me.Controls.Add(Me.Player2Yen)
+        Me.Controls.Add(Me.Player1Yen)
         Me.Controls.Add(Me.QuestionPoint)
         Me.Controls.Add(Me.QuestionTenths)
         Me.Controls.Add(Me.QuestionSec)
@@ -357,4 +501,16 @@ Partial Class InTheRed
     Friend WithEvents QuestionSec As Label
     Friend WithEvents QuestionTenths As Label
     Friend WithEvents QuestionPoint As Label
+    Friend WithEvents Player1Yen As Label
+    Friend WithEvents Player2Yen As Label
+    Friend WithEvents Player3Yen As Label
+    Friend WithEvents Player4Yen As Label
+    Friend WithEvents Player5Yen As Label
+    Friend WithEvents QuestionValueYen As Label
+    Friend WithEvents QuestionValue As Label
+    Friend WithEvents Player1Score As Label
+    Friend WithEvents Player2Score As Label
+    Friend WithEvents Player3Score As Label
+    Friend WithEvents Player4Score As Label
+    Friend WithEvents Player5Score As Label
 End Class

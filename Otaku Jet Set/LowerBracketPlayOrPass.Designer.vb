@@ -22,37 +22,21 @@ Partial Class LowerBracketPlayOrPass
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.Player2Score = New System.Windows.Forms.Label()
-        Me.Player1Score = New System.Windows.Forms.Label()
         Me.PassButton = New System.Windows.Forms.Button()
         Me.PlayButton = New System.Windows.Forms.Button()
         Me.Button2 = New System.Windows.Forms.Button()
         Me.Button1 = New System.Windows.Forms.Button()
-        Me.Player2 = New System.Windows.Forms.Label()
-        Me.Player1 = New System.Windows.Forms.Label()
         Me.Button3 = New System.Windows.Forms.Button()
         Me.Button4 = New System.Windows.Forms.Button()
+        Me.Player2YenScore = New System.Windows.Forms.Label()
+        Me.Player2Yen = New System.Windows.Forms.Label()
+        Me.Player2Score = New System.Windows.Forms.Label()
+        Me.Player2 = New System.Windows.Forms.Label()
+        Me.Player1YenScore = New System.Windows.Forms.Label()
+        Me.Player1Yen = New System.Windows.Forms.Label()
+        Me.Player1Score = New System.Windows.Forms.Label()
+        Me.Player1 = New System.Windows.Forms.Label()
         Me.SuspendLayout()
-        '
-        'Player2Score
-        '
-        Me.Player2Score.AutoSize = True
-        Me.Player2Score.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Player2Score.Location = New System.Drawing.Point(751, 461)
-        Me.Player2Score.Name = "Player2Score"
-        Me.Player2Score.Size = New System.Drawing.Size(31, 33)
-        Me.Player2Score.TabIndex = 31
-        Me.Player2Score.Text = "0"
-        '
-        'Player1Score
-        '
-        Me.Player1Score.AutoSize = True
-        Me.Player1Score.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Player1Score.Location = New System.Drawing.Point(225, 461)
-        Me.Player1Score.Name = "Player1Score"
-        Me.Player1Score.Size = New System.Drawing.Size(31, 33)
-        Me.Player1Score.TabIndex = 30
-        Me.Player1Score.Text = "0"
         '
         'PassButton
         '
@@ -90,26 +74,6 @@ Partial Class LowerBracketPlayOrPass
         Me.Button1.Text = "Button1"
         Me.Button1.UseVisualStyleBackColor = True
         '
-        'Player2
-        '
-        Me.Player2.AutoSize = True
-        Me.Player2.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Player2.Location = New System.Drawing.Point(702, 391)
-        Me.Player2.Name = "Player2"
-        Me.Player2.Size = New System.Drawing.Size(122, 33)
-        Me.Player2.TabIndex = 25
-        Me.Player2.Text = "Player 2"
-        '
-        'Player1
-        '
-        Me.Player1.AutoSize = True
-        Me.Player1.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Player1.Location = New System.Drawing.Point(185, 391)
-        Me.Player1.Name = "Player1"
-        Me.Player1.Size = New System.Drawing.Size(122, 33)
-        Me.Player1.TabIndex = 24
-        Me.Player1.Text = "Player 1"
-        '
         'Button3
         '
         Me.Button3.Location = New System.Drawing.Point(402, 440)
@@ -128,20 +92,104 @@ Partial Class LowerBracketPlayOrPass
         Me.Button4.Text = "Start Lower Bracket"
         Me.Button4.UseVisualStyleBackColor = True
         '
+        'Player2YenScore
+        '
+        Me.Player2YenScore.AutoSize = True
+        Me.Player2YenScore.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player2YenScore.Location = New System.Drawing.Point(746, 452)
+        Me.Player2YenScore.Name = "Player2YenScore"
+        Me.Player2YenScore.Size = New System.Drawing.Size(31, 33)
+        Me.Player2YenScore.TabIndex = 55
+        Me.Player2YenScore.Text = "0"
+        '
+        'Player2Yen
+        '
+        Me.Player2Yen.AutoSize = True
+        Me.Player2Yen.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player2Yen.Location = New System.Drawing.Point(709, 452)
+        Me.Player2Yen.Name = "Player2Yen"
+        Me.Player2Yen.Size = New System.Drawing.Size(31, 33)
+        Me.Player2Yen.TabIndex = 54
+        Me.Player2Yen.Text = "¥"
+        '
+        'Player2Score
+        '
+        Me.Player2Score.AutoSize = True
+        Me.Player2Score.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player2Score.Location = New System.Drawing.Point(852, 391)
+        Me.Player2Score.Name = "Player2Score"
+        Me.Player2Score.Size = New System.Drawing.Size(31, 33)
+        Me.Player2Score.TabIndex = 53
+        Me.Player2Score.Text = "0"
+        '
+        'Player2
+        '
+        Me.Player2.AutoSize = True
+        Me.Player2.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player2.Location = New System.Drawing.Point(688, 391)
+        Me.Player2.Name = "Player2"
+        Me.Player2.Size = New System.Drawing.Size(122, 33)
+        Me.Player2.TabIndex = 52
+        Me.Player2.Text = "Player 2"
+        '
+        'Player1YenScore
+        '
+        Me.Player1YenScore.AutoSize = True
+        Me.Player1YenScore.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player1YenScore.Location = New System.Drawing.Point(209, 452)
+        Me.Player1YenScore.Name = "Player1YenScore"
+        Me.Player1YenScore.Size = New System.Drawing.Size(31, 33)
+        Me.Player1YenScore.TabIndex = 59
+        Me.Player1YenScore.Text = "0"
+        '
+        'Player1Yen
+        '
+        Me.Player1Yen.AutoSize = True
+        Me.Player1Yen.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player1Yen.Location = New System.Drawing.Point(172, 452)
+        Me.Player1Yen.Name = "Player1Yen"
+        Me.Player1Yen.Size = New System.Drawing.Size(31, 33)
+        Me.Player1Yen.TabIndex = 58
+        Me.Player1Yen.Text = "¥"
+        '
+        'Player1Score
+        '
+        Me.Player1Score.AutoSize = True
+        Me.Player1Score.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player1Score.Location = New System.Drawing.Point(262, 391)
+        Me.Player1Score.Name = "Player1Score"
+        Me.Player1Score.Size = New System.Drawing.Size(31, 33)
+        Me.Player1Score.TabIndex = 57
+        Me.Player1Score.Text = "0"
+        '
+        'Player1
+        '
+        Me.Player1.AutoSize = True
+        Me.Player1.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player1.Location = New System.Drawing.Point(134, 391)
+        Me.Player1.Name = "Player1"
+        Me.Player1.Size = New System.Drawing.Size(122, 33)
+        Me.Player1.TabIndex = 56
+        Me.Player1.Text = "Player 1"
+        '
         'LowerBracketPlayOrPass
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1008, 537)
-        Me.Controls.Add(Me.Button3)
-        Me.Controls.Add(Me.Player2Score)
+        Me.Controls.Add(Me.Player1YenScore)
+        Me.Controls.Add(Me.Player1Yen)
         Me.Controls.Add(Me.Player1Score)
+        Me.Controls.Add(Me.Player1)
+        Me.Controls.Add(Me.Player2YenScore)
+        Me.Controls.Add(Me.Player2Yen)
+        Me.Controls.Add(Me.Player2Score)
+        Me.Controls.Add(Me.Player2)
+        Me.Controls.Add(Me.Button3)
         Me.Controls.Add(Me.PassButton)
         Me.Controls.Add(Me.PlayButton)
         Me.Controls.Add(Me.Button2)
         Me.Controls.Add(Me.Button1)
-        Me.Controls.Add(Me.Player2)
-        Me.Controls.Add(Me.Player1)
         Me.Controls.Add(Me.Button4)
         Me.Name = "LowerBracketPlayOrPass"
         Me.Text = "Lower Bracket Play Or Pass"
@@ -149,15 +197,18 @@ Partial Class LowerBracketPlayOrPass
         Me.PerformLayout()
 
     End Sub
-
-    Friend WithEvents Player2Score As Label
-    Friend WithEvents Player1Score As Label
     Friend WithEvents PassButton As Button
     Friend WithEvents PlayButton As Button
     Friend WithEvents Button2 As Button
     Friend WithEvents Button1 As Button
-    Friend WithEvents Player2 As Label
-    Friend WithEvents Player1 As Label
     Friend WithEvents Button3 As Button
     Friend WithEvents Button4 As Button
+    Friend WithEvents Player2YenScore As Label
+    Friend WithEvents Player2Yen As Label
+    Friend WithEvents Player2Score As Label
+    Friend WithEvents Player2 As Label
+    Friend WithEvents Player1YenScore As Label
+    Friend WithEvents Player1Yen As Label
+    Friend WithEvents Player1Score As Label
+    Friend WithEvents Player1 As Label
 End Class
