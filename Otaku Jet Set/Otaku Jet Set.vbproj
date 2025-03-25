@@ -79,6 +79,12 @@
     <Compile Include="EnterHost.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="GrandFinalBoard.Designer.vb">
+      <DependentUpon>GrandFinalBoard.vb</DependentUpon>
+    </Compile>
+    <Compile Include="GrandFinalBoard.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="GrandFinalSelection.Designer.vb">
       <DependentUpon>GrandFinalSelection.vb</DependentUpon>
     </Compile>
@@ -101,6 +107,12 @@
       <DependentUpon>OpeningTheme.vb</DependentUpon>
     </Compile>
     <Compile Include="OpeningTheme.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PlayerBoard.Designer.vb">
+      <DependentUpon>PlayerBoard.vb</DependentUpon>
+    </Compile>
+    <Compile Include="PlayerBoard.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="UpperBracketPlayOrPass.Designer.vb">
@@ -137,6 +149,9 @@
     <EmbeddedResource Include="EnterHost.resx">
       <DependentUpon>EnterHost.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="GrandFinalBoard.resx">
+      <DependentUpon>GrandFinalBoard.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="GrandFinalSelection.resx">
       <DependentUpon>GrandFinalSelection.vb</DependentUpon>
     </EmbeddedResource>
@@ -154,6 +169,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="OpeningTheme.resx">
       <DependentUpon>OpeningTheme.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PlayerBoard.resx">
+      <DependentUpon>PlayerBoard.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UpperBracketPlayOrPass.resx">
       <DependentUpon>UpperBracketPlayOrPass.vb</DependentUpon>
