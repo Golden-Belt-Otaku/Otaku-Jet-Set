@@ -57,6 +57,9 @@ Partial Class GrandFinalBoard
         Me.Colin = New System.Windows.Forms.Label()
         Me.MasterButton = New System.Windows.Forms.Button()
         Me.PlayerInControl = New System.Windows.Forms.Label()
+        Me.QuestionPoint = New System.Windows.Forms.Label()
+        Me.QuestionTenths = New System.Windows.Forms.Label()
+        Me.QuestionSec = New System.Windows.Forms.Label()
         Me.SuspendLayout()
         '
         'Player2YenScore
@@ -408,11 +411,53 @@ Partial Class GrandFinalBoard
         Me.PlayerInControl.TabIndex = 87
         Me.PlayerInControl.Text = "1"
         '
+        'QuestionPoint
+        '
+        Me.QuestionPoint.AutoSize = True
+        Me.QuestionPoint.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.QuestionPoint.Location = New System.Drawing.Point(186, 13)
+        Me.QuestionPoint.Name = "QuestionPoint"
+        Me.QuestionPoint.Size = New System.Drawing.Size(23, 33)
+        Me.QuestionPoint.TabIndex = 90
+        Me.QuestionPoint.Text = "."
+        '
+        'QuestionTenths
+        '
+        Me.QuestionTenths.AutoSize = True
+        Me.QuestionTenths.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.QuestionTenths.Location = New System.Drawing.Point(215, 13)
+        Me.QuestionTenths.Name = "QuestionTenths"
+        Me.QuestionTenths.Size = New System.Drawing.Size(31, 33)
+        Me.QuestionTenths.TabIndex = 89
+        Me.QuestionTenths.Text = "0"
+        '
+        'QuestionSec
+        '
+        Me.QuestionSec.AutoSize = True
+        Me.QuestionSec.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.QuestionSec.Location = New System.Drawing.Point(152, 13)
+        Me.QuestionSec.Name = "QuestionSec"
+        Me.QuestionSec.Size = New System.Drawing.Size(31, 33)
+        Me.QuestionSec.TabIndex = 88
+        Me.QuestionSec.Text = "5"
+        '
         'GrandFinalBoard
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1008, 537)
+        Me.Controls.Add(Me.Choice2)
+        Me.Controls.Add(Me.Choice1)
+        Me.Controls.Add(Me.Choice3)
+        Me.Controls.Add(Me.Choice6)
+        Me.Controls.Add(Me.Choice5)
+        Me.Controls.Add(Me.Choice4)
+        Me.Controls.Add(Me.Choice7)
+        Me.Controls.Add(Me.Choice8)
+        Me.Controls.Add(Me.Choice9)
+        Me.Controls.Add(Me.QuestionPoint)
+        Me.Controls.Add(Me.QuestionTenths)
+        Me.Controls.Add(Me.QuestionSec)
         Me.Controls.Add(Me.PlayerInControl)
         Me.Controls.Add(Me.MasterButton)
         Me.Controls.Add(Me.Colin)
@@ -430,15 +475,6 @@ Partial Class GrandFinalBoard
         Me.Controls.Add(Me.Player1Score)
         Me.Controls.Add(Me.Player2)
         Me.Controls.Add(Me.Player1)
-        Me.Controls.Add(Me.Choice9)
-        Me.Controls.Add(Me.Choice8)
-        Me.Controls.Add(Me.Choice7)
-        Me.Controls.Add(Me.Choice3)
-        Me.Controls.Add(Me.Choice6)
-        Me.Controls.Add(Me.Choice5)
-        Me.Controls.Add(Me.Choice4)
-        Me.Controls.Add(Me.Choice2)
-        Me.Controls.Add(Me.Choice1)
         Me.Controls.Add(Me.Topic9)
         Me.Controls.Add(Me.Topic8)
         Me.Controls.Add(Me.Topic7)
@@ -490,4 +526,7 @@ Partial Class GrandFinalBoard
     Friend WithEvents Colin As Label
     Friend WithEvents MasterButton As Button
     Friend WithEvents PlayerInControl As Label
+    Friend WithEvents QuestionPoint As Label
+    Friend WithEvents QuestionTenths As Label
+    Friend WithEvents QuestionSec As Label
 End Class

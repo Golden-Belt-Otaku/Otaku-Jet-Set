@@ -58,18 +58,18 @@ Partial Class LowerBracketPlayOrPass
         '
         'Button2
         '
-        Me.Button2.Location = New System.Drawing.Point(261, 249)
+        Me.Button2.Location = New System.Drawing.Point(657, 300)
         Me.Button2.Name = "Button2"
-        Me.Button2.Size = New System.Drawing.Size(501, 76)
+        Me.Button2.Size = New System.Drawing.Size(267, 76)
         Me.Button2.TabIndex = 27
         Me.Button2.Text = "Button2"
         Me.Button2.UseVisualStyleBackColor = True
         '
         'Button1
         '
-        Me.Button1.Location = New System.Drawing.Point(261, 150)
+        Me.Button1.Location = New System.Drawing.Point(68, 300)
         Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(501, 76)
+        Me.Button1.Size = New System.Drawing.Size(267, 76)
         Me.Button1.TabIndex = 26
         Me.Button1.Text = "Button1"
         Me.Button1.UseVisualStyleBackColor = True

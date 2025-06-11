@@ -22,15 +22,7 @@ Partial Class InTheRed
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.Choice1 = New System.Windows.Forms.Button()
-        Me.Choice2 = New System.Windows.Forms.Button()
-        Me.Choice3 = New System.Windows.Forms.Button()
-        Me.Choice4 = New System.Windows.Forms.Button()
-        Me.Choice5 = New System.Windows.Forms.Button()
-        Me.Choice6 = New System.Windows.Forms.Button()
-        Me.Choice7 = New System.Windows.Forms.Button()
-        Me.Choice8 = New System.Windows.Forms.Button()
-        Me.Choice9 = New System.Windows.Forms.Button()
+        Me.components = New System.ComponentModel.Container()
         Me.Player1Button = New System.Windows.Forms.Button()
         Me.Player2Button = New System.Windows.Forms.Button()
         Me.Player3Button = New System.Windows.Forms.Button()
@@ -44,7 +36,6 @@ Partial Class InTheRed
         Me.RoundClock = New System.Windows.Forms.Label()
         Me.MasterButton = New System.Windows.Forms.Button()
         Me.Right = New System.Windows.Forms.Button()
-        Me.Wrong = New System.Windows.Forms.Button()
         Me.QuestionSec = New System.Windows.Forms.Label()
         Me.QuestionTenths = New System.Windows.Forms.Label()
         Me.QuestionPoint = New System.Windows.Forms.Label()
@@ -60,88 +51,19 @@ Partial Class InTheRed
         Me.Player3Score = New System.Windows.Forms.Label()
         Me.Player4Score = New System.Windows.Forms.Label()
         Me.Player5Score = New System.Windows.Forms.Label()
+        Me.QuestionsRemaining = New System.Windows.Forms.Label()
+        Me.Choice1 = New System.Windows.Forms.Button()
+        Me.Choice2 = New System.Windows.Forms.Button()
+        Me.Choice3 = New System.Windows.Forms.Button()
+        Me.Choice4 = New System.Windows.Forms.Button()
+        Me.Choice5 = New System.Windows.Forms.Button()
+        Me.Choice6 = New System.Windows.Forms.Button()
+        Me.Choice7 = New System.Windows.Forms.Button()
+        Me.Choice8 = New System.Windows.Forms.Button()
+        Me.Choice9 = New System.Windows.Forms.Button()
+        Me.Round = New System.Windows.Forms.Timer(Me.components)
+        Me.Question = New System.Windows.Forms.Timer(Me.components)
         Me.SuspendLayout()
-        '
-        'Choice1
-        '
-        Me.Choice1.Location = New System.Drawing.Point(425, 60)
-        Me.Choice1.Name = "Choice1"
-        Me.Choice1.Size = New System.Drawing.Size(145, 93)
-        Me.Choice1.TabIndex = 0
-        Me.Choice1.Text = "Choice 1"
-        Me.Choice1.UseVisualStyleBackColor = True
-        '
-        'Choice2
-        '
-        Me.Choice2.Location = New System.Drawing.Point(622, 60)
-        Me.Choice2.Name = "Choice2"
-        Me.Choice2.Size = New System.Drawing.Size(135, 93)
-        Me.Choice2.TabIndex = 1
-        Me.Choice2.Text = "Choice 2"
-        Me.Choice2.UseVisualStyleBackColor = True
-        '
-        'Choice3
-        '
-        Me.Choice3.Location = New System.Drawing.Point(807, 60)
-        Me.Choice3.Name = "Choice3"
-        Me.Choice3.Size = New System.Drawing.Size(147, 93)
-        Me.Choice3.TabIndex = 2
-        Me.Choice3.Text = "Choice 3"
-        Me.Choice3.UseVisualStyleBackColor = True
-        '
-        'Choice4
-        '
-        Me.Choice4.Location = New System.Drawing.Point(425, 172)
-        Me.Choice4.Name = "Choice4"
-        Me.Choice4.Size = New System.Drawing.Size(145, 93)
-        Me.Choice4.TabIndex = 3
-        Me.Choice4.Text = "Choice 4"
-        Me.Choice4.UseVisualStyleBackColor = True
-        '
-        'Choice5
-        '
-        Me.Choice5.Location = New System.Drawing.Point(622, 172)
-        Me.Choice5.Name = "Choice5"
-        Me.Choice5.Size = New System.Drawing.Size(135, 93)
-        Me.Choice5.TabIndex = 4
-        Me.Choice5.Text = "Choice 5"
-        Me.Choice5.UseVisualStyleBackColor = True
-        '
-        'Choice6
-        '
-        Me.Choice6.Location = New System.Drawing.Point(807, 172)
-        Me.Choice6.Name = "Choice6"
-        Me.Choice6.Size = New System.Drawing.Size(147, 93)
-        Me.Choice6.TabIndex = 5
-        Me.Choice6.Text = "Choice 6"
-        Me.Choice6.UseVisualStyleBackColor = True
-        '
-        'Choice7
-        '
-        Me.Choice7.Location = New System.Drawing.Point(425, 301)
-        Me.Choice7.Name = "Choice7"
-        Me.Choice7.Size = New System.Drawing.Size(145, 93)
-        Me.Choice7.TabIndex = 6
-        Me.Choice7.Text = "Choice 7"
-        Me.Choice7.UseVisualStyleBackColor = True
-        '
-        'Choice8
-        '
-        Me.Choice8.Location = New System.Drawing.Point(622, 301)
-        Me.Choice8.Name = "Choice8"
-        Me.Choice8.Size = New System.Drawing.Size(135, 93)
-        Me.Choice8.TabIndex = 7
-        Me.Choice8.Text = "Choice 8"
-        Me.Choice8.UseVisualStyleBackColor = True
-        '
-        'Choice9
-        '
-        Me.Choice9.Location = New System.Drawing.Point(807, 301)
-        Me.Choice9.Name = "Choice9"
-        Me.Choice9.Size = New System.Drawing.Size(147, 93)
-        Me.Choice9.TabIndex = 8
-        Me.Choice9.Text = "Choice 9"
-        Me.Choice9.UseVisualStyleBackColor = True
         '
         'Player1Button
         '
@@ -191,7 +113,9 @@ Partial Class InTheRed
         'Player1
         '
         Me.Player1.AutoSize = True
+        Me.Player1.BackColor = System.Drawing.Color.Green
         Me.Player1.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player1.ForeColor = System.Drawing.Color.White
         Me.Player1.Location = New System.Drawing.Point(80, 418)
         Me.Player1.Name = "Player1"
         Me.Player1.Size = New System.Drawing.Size(122, 33)
@@ -244,9 +168,9 @@ Partial Class InTheRed
         Me.RoundClock.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.RoundClock.Location = New System.Drawing.Point(472, 9)
         Me.RoundClock.Name = "RoundClock"
-        Me.RoundClock.Size = New System.Drawing.Size(63, 33)
+        Me.RoundClock.Size = New System.Drawing.Size(47, 33)
         Me.RoundClock.TabIndex = 29
-        Me.RoundClock.Text = "180"
+        Me.RoundClock.Text = "60"
         '
         'MasterButton
         '
@@ -263,17 +187,8 @@ Partial Class InTheRed
         Me.Right.Name = "Right"
         Me.Right.Size = New System.Drawing.Size(99, 51)
         Me.Right.TabIndex = 34
-        Me.Right.Text = "Correct"
+        Me.Right.Text = "Reset"
         Me.Right.UseVisualStyleBackColor = True
-        '
-        'Wrong
-        '
-        Me.Wrong.Location = New System.Drawing.Point(283, 281)
-        Me.Wrong.Name = "Wrong"
-        Me.Wrong.Size = New System.Drawing.Size(99, 51)
-        Me.Wrong.TabIndex = 35
-        Me.Wrong.Text = "Incorrect"
-        Me.Wrong.UseVisualStyleBackColor = True
         '
         'QuestionSec
         '
@@ -425,11 +340,107 @@ Partial Class InTheRed
         Me.Player5Score.TabIndex = 50
         Me.Player5Score.Text = "0"
         '
+        'QuestionsRemaining
+        '
+        Me.QuestionsRemaining.AutoSize = True
+        Me.QuestionsRemaining.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.QuestionsRemaining.Location = New System.Drawing.Point(319, 9)
+        Me.QuestionsRemaining.Name = "QuestionsRemaining"
+        Me.QuestionsRemaining.Size = New System.Drawing.Size(47, 33)
+        Me.QuestionsRemaining.TabIndex = 51
+        Me.QuestionsRemaining.Text = "12"
+        '
+        'Choice1
+        '
+        Me.Choice1.Location = New System.Drawing.Point(425, 60)
+        Me.Choice1.Name = "Choice1"
+        Me.Choice1.Size = New System.Drawing.Size(145, 93)
+        Me.Choice1.TabIndex = 0
+        Me.Choice1.Text = "Choice 1"
+        Me.Choice1.UseVisualStyleBackColor = True
+        '
+        'Choice2
+        '
+        Me.Choice2.Location = New System.Drawing.Point(622, 60)
+        Me.Choice2.Name = "Choice2"
+        Me.Choice2.Size = New System.Drawing.Size(135, 93)
+        Me.Choice2.TabIndex = 1
+        Me.Choice2.Text = "Choice 2"
+        Me.Choice2.UseVisualStyleBackColor = True
+        '
+        'Choice3
+        '
+        Me.Choice3.Location = New System.Drawing.Point(807, 60)
+        Me.Choice3.Name = "Choice3"
+        Me.Choice3.Size = New System.Drawing.Size(147, 93)
+        Me.Choice3.TabIndex = 2
+        Me.Choice3.Text = "Choice 3"
+        Me.Choice3.UseVisualStyleBackColor = True
+        '
+        'Choice4
+        '
+        Me.Choice4.Location = New System.Drawing.Point(425, 172)
+        Me.Choice4.Name = "Choice4"
+        Me.Choice4.Size = New System.Drawing.Size(145, 93)
+        Me.Choice4.TabIndex = 3
+        Me.Choice4.Text = "Choice 4"
+        Me.Choice4.UseVisualStyleBackColor = True
+        '
+        'Choice5
+        '
+        Me.Choice5.Location = New System.Drawing.Point(622, 172)
+        Me.Choice5.Name = "Choice5"
+        Me.Choice5.Size = New System.Drawing.Size(135, 93)
+        Me.Choice5.TabIndex = 4
+        Me.Choice5.Text = "Choice 5"
+        Me.Choice5.UseVisualStyleBackColor = True
+        '
+        'Choice6
+        '
+        Me.Choice6.Location = New System.Drawing.Point(807, 172)
+        Me.Choice6.Name = "Choice6"
+        Me.Choice6.Size = New System.Drawing.Size(147, 93)
+        Me.Choice6.TabIndex = 5
+        Me.Choice6.Text = "Choice 6"
+        Me.Choice6.UseVisualStyleBackColor = True
+        '
+        'Choice7
+        '
+        Me.Choice7.Location = New System.Drawing.Point(425, 301)
+        Me.Choice7.Name = "Choice7"
+        Me.Choice7.Size = New System.Drawing.Size(145, 93)
+        Me.Choice7.TabIndex = 6
+        Me.Choice7.Text = "Choice 7"
+        Me.Choice7.UseVisualStyleBackColor = True
+        '
+        'Choice8
+        '
+        Me.Choice8.Location = New System.Drawing.Point(622, 301)
+        Me.Choice8.Name = "Choice8"
+        Me.Choice8.Size = New System.Drawing.Size(135, 93)
+        Me.Choice8.TabIndex = 7
+        Me.Choice8.Text = "Choice 8"
+        Me.Choice8.UseVisualStyleBackColor = True
+        '
+        'Choice9
+        '
+        Me.Choice9.Location = New System.Drawing.Point(807, 301)
+        Me.Choice9.Name = "Choice9"
+        Me.Choice9.Size = New System.Drawing.Size(147, 93)
+        Me.Choice9.TabIndex = 8
+        Me.Choice9.Text = "Choice 9"
+        Me.Choice9.UseVisualStyleBackColor = True
+        '
+        'Round
+        '
+        Me.Round.Interval = 1000
+        '
         'InTheRed
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1008, 537)
+        Me.Controls.Add(Me.QuestionsRemaining)
         Me.Controls.Add(Me.Player5Score)
         Me.Controls.Add(Me.Player4Score)
         Me.Controls.Add(Me.Player3Score)
@@ -445,7 +456,6 @@ Partial Class InTheRed
         Me.Controls.Add(Me.QuestionPoint)
         Me.Controls.Add(Me.QuestionTenths)
         Me.Controls.Add(Me.QuestionSec)
-        Me.Controls.Add(Me.Wrong)
         Me.Controls.Add(Me.Right)
         Me.Controls.Add(Me.MasterButton)
         Me.Controls.Add(Me.RoundClock)
@@ -474,16 +484,6 @@ Partial Class InTheRed
         Me.PerformLayout()
 
     End Sub
-
-    Friend WithEvents Choice1 As Button
-    Friend WithEvents Choice2 As Button
-    Friend WithEvents Choice3 As Button
-    Friend WithEvents Choice4 As Button
-    Friend WithEvents Choice5 As Button
-    Friend WithEvents Choice6 As Button
-    Friend WithEvents Choice7 As Button
-    Friend WithEvents Choice8 As Button
-    Friend WithEvents Choice9 As Button
     Friend WithEvents Player1Button As Button
     Friend WithEvents Player2Button As Button
     Friend WithEvents Player3Button As Button
@@ -497,7 +497,6 @@ Partial Class InTheRed
     Friend WithEvents RoundClock As Label
     Friend WithEvents MasterButton As Button
     Friend WithEvents Right As Button
-    Friend WithEvents Wrong As Button
     Friend WithEvents QuestionSec As Label
     Friend WithEvents QuestionTenths As Label
     Friend WithEvents QuestionPoint As Label
@@ -513,4 +512,16 @@ Partial Class InTheRed
     Friend WithEvents Player3Score As Label
     Friend WithEvents Player4Score As Label
     Friend WithEvents Player5Score As Label
+    Friend WithEvents QuestionsRemaining As Label
+    Friend WithEvents Choice1 As Button
+    Friend WithEvents Choice2 As Button
+    Friend WithEvents Choice3 As Button
+    Friend WithEvents Choice4 As Button
+    Friend WithEvents Choice5 As Button
+    Friend WithEvents Choice6 As Button
+    Friend WithEvents Choice7 As Button
+    Friend WithEvents Choice8 As Button
+    Friend WithEvents Choice9 As Button
+    Friend WithEvents Round As Timer
+    Friend WithEvents Question As Timer
 End Class

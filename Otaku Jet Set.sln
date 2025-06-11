@@ -1,20 +1,44 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.35806.103 d17.14
+VisualStudioVersion = 17.14.35806.103
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "Otaku Jet Set", "Otaku Jet Set\Otaku Jet Set.vbproj", "{F5C5EB1B-C201-40F9-AD78-6D54FDD2EC4C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
+		Debug|ARM = Debug|ARM
+		Debug|ARM64 = Debug|ARM64
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
 		Release|Any CPU = Release|Any CPU
+		Release|ARM = Release|ARM
+		Release|ARM64 = Release|ARM64
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{F5C5EB1B-C201-40F9-AD78-6D54FDD2EC4C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{F5C5EB1B-C201-40F9-AD78-6D54FDD2EC4C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F5C5EB1B-C201-40F9-AD78-6D54FDD2EC4C}.Debug|ARM.ActiveCfg = Debug|Any CPU
+		{F5C5EB1B-C201-40F9-AD78-6D54FDD2EC4C}.Debug|ARM.Build.0 = Debug|Any CPU
+		{F5C5EB1B-C201-40F9-AD78-6D54FDD2EC4C}.Debug|ARM64.ActiveCfg = Debug|Any CPU
+		{F5C5EB1B-C201-40F9-AD78-6D54FDD2EC4C}.Debug|ARM64.Build.0 = Debug|Any CPU
+		{F5C5EB1B-C201-40F9-AD78-6D54FDD2EC4C}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{F5C5EB1B-C201-40F9-AD78-6D54FDD2EC4C}.Debug|x64.Build.0 = Debug|Any CPU
+		{F5C5EB1B-C201-40F9-AD78-6D54FDD2EC4C}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{F5C5EB1B-C201-40F9-AD78-6D54FDD2EC4C}.Debug|x86.Build.0 = Debug|Any CPU
 		{F5C5EB1B-C201-40F9-AD78-6D54FDD2EC4C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F5C5EB1B-C201-40F9-AD78-6D54FDD2EC4C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F5C5EB1B-C201-40F9-AD78-6D54FDD2EC4C}.Release|ARM.ActiveCfg = Release|Any CPU
+		{F5C5EB1B-C201-40F9-AD78-6D54FDD2EC4C}.Release|ARM.Build.0 = Release|Any CPU
+		{F5C5EB1B-C201-40F9-AD78-6D54FDD2EC4C}.Release|ARM64.ActiveCfg = Release|Any CPU
+		{F5C5EB1B-C201-40F9-AD78-6D54FDD2EC4C}.Release|ARM64.Build.0 = Release|Any CPU
+		{F5C5EB1B-C201-40F9-AD78-6D54FDD2EC4C}.Release|x64.ActiveCfg = Release|Any CPU
+		{F5C5EB1B-C201-40F9-AD78-6D54FDD2EC4C}.Release|x64.Build.0 = Release|Any CPU
+		{F5C5EB1B-C201-40F9-AD78-6D54FDD2EC4C}.Release|x86.ActiveCfg = Release|Any CPU
+		{F5C5EB1B-C201-40F9-AD78-6D54FDD2EC4C}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
