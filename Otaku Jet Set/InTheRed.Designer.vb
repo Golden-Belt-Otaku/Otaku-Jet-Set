@@ -35,7 +35,7 @@ Partial Class InTheRed
         Me.Player5 = New System.Windows.Forms.Label()
         Me.RoundClock = New System.Windows.Forms.Label()
         Me.MasterButton = New System.Windows.Forms.Button()
-        Me.Right = New System.Windows.Forms.Button()
+        Me.Reset = New System.Windows.Forms.Button()
         Me.QuestionSec = New System.Windows.Forms.Label()
         Me.QuestionTenths = New System.Windows.Forms.Label()
         Me.QuestionPoint = New System.Windows.Forms.Label()
@@ -181,14 +181,14 @@ Partial Class InTheRed
         Me.MasterButton.Text = "Start Clock"
         Me.MasterButton.UseVisualStyleBackColor = True
         '
-        'Right
+        'Reset
         '
-        Me.Right.Location = New System.Drawing.Point(283, 153)
-        Me.Right.Name = "Right"
-        Me.Right.Size = New System.Drawing.Size(99, 51)
-        Me.Right.TabIndex = 34
-        Me.Right.Text = "Reset"
-        Me.Right.UseVisualStyleBackColor = True
+        Me.Reset.Location = New System.Drawing.Point(283, 153)
+        Me.Reset.Name = "Reset"
+        Me.Reset.Size = New System.Drawing.Size(99, 51)
+        Me.Reset.TabIndex = 34
+        Me.Reset.Text = "Reset"
+        Me.Reset.UseVisualStyleBackColor = True
         '
         'QuestionSec
         '
@@ -435,6 +435,9 @@ Partial Class InTheRed
         '
         Me.Round.Interval = 1000
         '
+        'Question
+        '
+        '
         'InTheRed
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -456,7 +459,7 @@ Partial Class InTheRed
         Me.Controls.Add(Me.QuestionPoint)
         Me.Controls.Add(Me.QuestionTenths)
         Me.Controls.Add(Me.QuestionSec)
-        Me.Controls.Add(Me.Right)
+        Me.Controls.Add(Me.Reset)
         Me.Controls.Add(Me.MasterButton)
         Me.Controls.Add(Me.RoundClock)
         Me.Controls.Add(Me.Player5)
@@ -496,7 +499,7 @@ Partial Class InTheRed
     Friend WithEvents Player5 As Label
     Friend WithEvents RoundClock As Label
     Friend WithEvents MasterButton As Button
-    Friend WithEvents Right As Button
+    Friend WithEvents Reset As Button
     Friend WithEvents QuestionSec As Label
     Friend WithEvents QuestionTenths As Label
     Friend WithEvents QuestionPoint As Label

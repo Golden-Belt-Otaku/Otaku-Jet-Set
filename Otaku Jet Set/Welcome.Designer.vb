@@ -23,6 +23,10 @@ Partial Class Welcome
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.btnStart = New System.Windows.Forms.Button()
+        Me.Round1Loader = New System.Windows.Forms.OpenFileDialog()
+        Me.Round2Loader = New System.Windows.Forms.OpenFileDialog()
+        Me.Round3Loader = New System.Windows.Forms.OpenFileDialog()
+        Me.PlayerLoader = New System.Windows.Forms.OpenFileDialog()
         Me.SuspendLayout()
         '
         'btnStart
@@ -33,6 +37,22 @@ Partial Class Welcome
         Me.btnStart.TabIndex = 0
         Me.btnStart.Text = "Start Game"
         Me.btnStart.UseVisualStyleBackColor = True
+        '
+        'Round1Loader
+        '
+        Me.Round1Loader.FileName = "OpenFileDialog1"
+        '
+        'Round2Loader
+        '
+        Me.Round2Loader.FileName = "OpenFileDialog1"
+        '
+        'Round3Loader
+        '
+        Me.Round3Loader.FileName = "OpenFileDialog1"
+        '
+        'PlayerLoader
+        '
+        Me.PlayerLoader.FileName = "OpenFileDialog1"
         '
         'Welcome
         '
@@ -47,4 +67,8 @@ Partial Class Welcome
     End Sub
 
     Friend WithEvents btnStart As Button
+    Friend WithEvents Round1Loader As OpenFileDialog
+    Friend WithEvents Round2Loader As OpenFileDialog
+    Friend WithEvents Round3Loader As OpenFileDialog
+    Friend WithEvents PlayerLoader As OpenFileDialog
 End Class

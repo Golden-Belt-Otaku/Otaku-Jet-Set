@@ -1,10 +1,34 @@
 ﻿Public Class InTheRed
-    Dim answer(12) As Integer
+    Dim answer(9) As Integer
+    Friend round1Answer(9) As String
+    Friend round2Answer(9) As String
+    Friend round3Answer(9) As String
+    Dim currentAnswer As Integer = 0
+    Dim currentQuestion As Integer = 0
     Dim player As Integer = 1
+    Dim currentRound As Integer = 1
 
     Private Sub InTheRed_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         'close EnterHost
         EnterHost.Close()
+
+        'load Player Data
+        Player1.Text = EnterHost.Player1.Text
+        Player2.Text = EnterHost.Player2.Text
+        Player3.Text = EnterHost.Player3.Text
+        Player4.Text = EnterHost.Player4.Text
+        Player5.Text = EnterHost.Player5.Text
+
+        'load round1 to answer array
+        answer(0) = CInt(round1Answer(0))
+        answer(1) = CInt(round1Answer(1))
+        answer(2) = CInt(round1Answer(2))
+        answer(3) = CInt(round1Answer(3))
+        answer(4) = CInt(round1Answer(4))
+        answer(5) = CInt(round1Answer(5))
+        answer(6) = CInt(round1Answer(6))
+        answer(7) = CInt(round1Answer(7))
+        answer(8) = CInt(round1Answer(8))
     End Sub
 
     Private Sub MasterButton_Click(sender As Object, e As EventArgs) Handles MasterButton.Click
@@ -17,46 +41,228 @@
                 'start round clock
                 Round.Start()
             Else
-                If RoundClock.Text = 0 And QuestionsRemaining.Text <> 0 Then
-                    'start question clock
-                    Question.Start()
+                If RoundClock.Text = 0 And currentRound < 3 Then
+                    If Player1.BackColor = Color.Red Then
+                        'hide Player1
+                        Player1.Visible = False
+                        Player1Score.Visible = False
+                        Player1Yen.Visible = False
+                        Player1Button.Visible = False
+                    ElseIf Player2.BackColor = Color.Red Then
+                        'hide Player2
+                        Player2.Visible = False
+                        Player2Score.Visible = False
+                        Player2Yen.Visible = False
+                        Player2Button.Visible = False
+                    ElseIf Player3.BackColor = Color.Red Then
+                        'hide Player3
+                        Player3.Visible = False
+                        Player3Score.Visible = False
+                        Player3Yen.Visible = False
+                        Player3Button.Visible = False
+                    ElseIf Player4.BackColor = Color.Red Then
+                        'hide Player4
+                        Player4.Visible = False
+                        Player4Score.Visible = False
+                        Player4Yen.Visible = False
+                        Player4Button.Visible = False
+                    Else
+                        'hide Player5
+                        Player5.Visible = False
+                        Player5Score.Visible = False
+                        Player5Yen.Visible = False
+                        Player5Button.Visible = False
+                    End If
 
-                    'set QuestionsRemaining to 0
-                    QuestionsRemaining.Text = 0
+                    'reset round clock
+                    RoundClock.Text = 60
+
+                    'reset question clock
+                    QuestionSec.Text = 5
+
+                    'reset current question
+                    currentQuestion = 0
+
+                    currentRound += 1
+
+                    If currentRound = 2 Then
+                        'Load Round2 to answer array
+                        ReDim answer(9)
+
+                        answer(0) = CInt(round2Answer(0))
+                        answer(1) = CInt(round2Answer(1))
+                        answer(2) = CInt(round2Answer(2))
+                        answer(3) = CInt(round2Answer(3))
+                        answer(4) = CInt(round2Answer(4))
+                        answer(5) = CInt(round2Answer(5))
+                        answer(6) = CInt(round2Answer(6))
+                        answer(7) = CInt(round2Answer(7))
+                        answer(8) = CInt(round2Answer(8))
+
+                    Else
+                        'Load Round3 to answer array
+                        ReDim answer(9)
+
+                        answer(0) = CInt(round3Answer(0))
+                        answer(1) = CInt(round3Answer(1))
+                        answer(2) = CInt(round3Answer(2))
+                        answer(3) = CInt(round3Answer(3))
+                        answer(4) = CInt(round3Answer(4))
+                        answer(5) = CInt(round3Answer(5))
+                        answer(6) = CInt(round3Answer(6))
+                        answer(7) = CInt(round3Answer(7))
+                        answer(8) = CInt(round3Answer(8))
+                    End If
                 Else
-                    If QuestionsRemaining.Text = 0 Then
-                        If Player1.BackColor = Color.Red Then
-                            'hide Player1
-                            Player1.Visible = False
-                            Player1Score.Visible = False
-                            Player1Yen.Visible = False
-                            Player1Button.Visible = False
-                        ElseIf Player2.BackColor = Color.Red Then
-                            'hide Player2
-                            Player2.Visible = False
-                            Player2Score.Visible = False
-                            Player2Yen.Visible = False
-                            Player2Button.Visible = False
-                        ElseIf Player3.BackColor = Color.Red Then
-                            'hide Player3
-                            Player3.Visible = False
-                            Player3Score.Visible = False
-                            Player3Yen.Visible = False
-                            Player3Button.Visible = False
-                        ElseIf Player4.BackColor = Color.Red Then
-                            'hide Player4
-                            Player4.Visible = False
-                            Player4Score.Visible = False
-                            Player4Yen.Visible = False
-                            Player4Button.Visible = False
-                        Else
-                            'hide Player5
-                            Player5.Visible = False
-                            Player5Score.Visible = False
-                            Player5Yen.Visible = False
-                            Player5Button.Visible = False
+                    If Player1.BackColor = Color.Red And Player1.Visible = True Then
+                        'put Player1 in the LowerBracketPlay
+                        LowerBracketPlayOrPass.Player2.Text = Player1.Text
+                        LowerBracketPlayOrPass.Player2Score.Text = Player1Score.Text
+
+                        'transfer other players to UpperBracketPlayOrPass
+                        If Player2.Visible = True Then
+                            UpperBracketPlayOrPass.Player1.Text = Player2.Text
+                            UpperBracketPlayOrPass.Player1Score.Text = Player2Score.Text
+                        ElseIf Player3.Visible = True Then
+                            If Player2.Visible = True Then
+                                UpperBracketPlayOrPass.Player2.Text = Player3.Text
+                                UpperBracketPlayOrPass.Player2Score.Text = Player3Score.Text
+                            Else
+                                UpperBracketPlayOrPass.Player1.Text = Player3.Text
+                                UpperBracketPlayOrPass.Player1Score.Text = Player3Score.Text
+                            End If
+                        ElseIf Player4.Visible = True Then
+                            If Player2.Visible = True Or Player3.Visible = True Then
+                                UpperBracketPlayOrPass.Player2.Text = Player4.Text
+                                UpperBracketPlayOrPass.Player2Score.Text = Player4Score.Text
+                            Else
+                                UpperBracketPlayOrPass.Player1.Text = Player4.Text
+                                UpperBracketPlayOrPass.Player1Score.Text = Player4Score.Text
+                            End If
+                        ElseIf Player5.Visible = True Then
+                            UpperBracketPlayOrPass.Player2.Text = Player5.Text
+                            UpperBracketPlayOrPass.Player2Score.Text = Player5Score.Text
+                        End If
+                    ElseIf Player2.BackColor = Color.Red And Player2.Visible = True Then
+                        'put Player2 in the LowerBracketPlay
+                        LowerBracketPlayOrPass.Player2.Text = Player2.Text
+                        LowerBracketPlayOrPass.Player2Score.Text = Player2Score.Text
+
+                        'transfer other players to UpperBracketPlayOrPass
+                        If Player1.Visible = True Then
+                            UpperBracketPlayOrPass.Player1.Text = Player1.Text
+                            UpperBracketPlayOrPass.Player1Score.Text = Player1Score.Text
+                        ElseIf Player3.Visible = True Then
+                            If Player1.Visible = True Then
+                                UpperBracketPlayOrPass.Player2.Text = Player3.Text
+                                UpperBracketPlayOrPass.Player2Score.Text = Player3Score.Text
+                            Else
+                                UpperBracketPlayOrPass.Player1.Text = Player3.Text
+                                UpperBracketPlayOrPass.Player1Score.Text = Player3Score.Text
+                            End If
+                        ElseIf Player4.Visible = True Then
+                            If Player1.Visible = True Or Player3.Visible = True Then
+                                UpperBracketPlayOrPass.Player2.Text = Player4.Text
+                                UpperBracketPlayOrPass.Player2Score.Text = Player4Score.Text
+                            Else
+                                UpperBracketPlayOrPass.Player1.Text = Player4.Text
+                                UpperBracketPlayOrPass.Player1Score.Text = Player4Score.Text
+                            End If
+                        ElseIf Player5.Visible = True Then
+                            UpperBracketPlayOrPass.Player2.Text = Player5.Text
+                            UpperBracketPlayOrPass.Player2Score.Text = Player5Score.Text
+                        End If
+                    ElseIf Player3.BackColor = Color.Red And Player3.Visible = True Then
+                        'put Player3 in the LowerBracketPlay
+                        LowerBracketPlayOrPass.Player2.Text = Player3.Text
+                        LowerBracketPlayOrPass.Player2Score.Text = Player3Score.Text
+
+                        'transfer other players to UpperBracketPlayOrPass
+                        If Player1.Visible = True Then
+                            UpperBracketPlayOrPass.Player1.Text = Player1.Text
+                            UpperBracketPlayOrPass.Player1Score.Text = Player1Score.Text
+                        ElseIf Player2.Visible = True Then
+                            If Player1.Visible = True Then
+                                UpperBracketPlayOrPass.Player2.Text = Player2.Text
+                                UpperBracketPlayOrPass.Player2Score.Text = Player2Score.Text
+                            Else
+                                UpperBracketPlayOrPass.Player1.Text = Player2.Text
+                                UpperBracketPlayOrPass.Player1Score.Text = Player2Score.Text
+                            End If
+                        ElseIf Player4.Visible = True Then
+                            If Player1.Visible = True Or Player2.Visible = True Then
+                                UpperBracketPlayOrPass.Player2.Text = Player4.Text
+                                UpperBracketPlayOrPass.Player2Score.Text = Player4Score.Text
+                            Else
+                                UpperBracketPlayOrPass.Player1.Text = Player4.Text
+                                UpperBracketPlayOrPass.Player1Score.Text = Player4Score.Text
+                            End If
+                        ElseIf Player5.Visible = True Then
+                            UpperBracketPlayOrPass.Player2.Text = Player5.Text
+                            UpperBracketPlayOrPass.Player2Score.Text = Player5Score.Text
+                        End If
+                    ElseIf Player4.BackColor = Color.Red And Player4.Visible = True Then
+                        'put Player4 in the LowerBracketPlay
+                        LowerBracketPlayOrPass.Player2.Text = Player4.Text
+                        LowerBracketPlayOrPass.Player2Score.Text = Player4Score.Text
+
+                        'transfer other players to UpperBracketPlayOrPass
+                        If Player1.Visible = True Then
+                            UpperBracketPlayOrPass.Player1.Text = Player1.Text
+                            UpperBracketPlayOrPass.Player1Score.Text = Player1Score.Text
+                        ElseIf Player2.Visible = True Then
+                            If Player1.Visible = True Then
+                                UpperBracketPlayOrPass.Player2.Text = Player2.Text
+                                UpperBracketPlayOrPass.Player2Score.Text = Player2Score.Text
+                            Else
+                                UpperBracketPlayOrPass.Player1.Text = Player2.Text
+                                UpperBracketPlayOrPass.Player1Score.Text = Player2Score.Text
+                            End If
+                        ElseIf Player3.Visible = True Then
+                            If Player1.Visible = True Or Player2.Visible = True Then
+                                UpperBracketPlayOrPass.Player2.Text = Player3.Text
+                                UpperBracketPlayOrPass.Player2Score.Text = Player3Score.Text
+                            Else
+                                UpperBracketPlayOrPass.Player1.Text = Player3.Text
+                                UpperBracketPlayOrPass.Player1Score.Text = Player3Score.Text
+                            End If
+                        ElseIf Player5.Visible = True Then
+                            UpperBracketPlayOrPass.Player2.Text = Player5.Text
+                            UpperBracketPlayOrPass.Player2Score.Text = Player5Score.Text
+                        End If
+                    Else
+                        'put Player5 in the LowerBracketPlay
+                        LowerBracketPlayOrPass.Player2.Text = Player5.Text
+                        LowerBracketPlayOrPass.Player2Score.Text = Player5Score.Text
+
+                        'transfer other players to UpperBracketPlayOrPass
+                        If Player1.Visible = True Then
+                            UpperBracketPlayOrPass.Player1.Text = Player1.Text
+                            UpperBracketPlayOrPass.Player1Score.Text = Player1Score.Text
+                        ElseIf Player2.Visible = True Then
+                            If Player1.Visible = True Then
+                                UpperBracketPlayOrPass.Player2.Text = Player2.Text
+                                UpperBracketPlayOrPass.Player2Score.Text = Player2Score.Text
+                            Else
+                                UpperBracketPlayOrPass.Player1.Text = Player2.Text
+                                UpperBracketPlayOrPass.Player1Score.Text = Player2Score.Text
+                            End If
+                        ElseIf Player3.Visible = True Then
+                            If Player1.Visible = True Or Player2.Visible = True Then
+                                UpperBracketPlayOrPass.Player2.Text = Player3.Text
+                                UpperBracketPlayOrPass.Player2Score.Text = Player3Score.Text
+                            Else
+                                UpperBracketPlayOrPass.Player1.Text = Player3.Text
+                                UpperBracketPlayOrPass.Player1Score.Text = Player3Score.Text
+                            End If
+                        ElseIf Player4.Visible = True Then
+                            UpperBracketPlayOrPass.Player2.Text = Player4.Text
+                            UpperBracketPlayOrPass.Player2Score.Text = Player4Score.Text
                         End If
                     End If
+
+                    'open UpperBracketPlayOrPass
+                    UpperBracketPlayOrPass.Show()
                 End If
             End If
         End If
@@ -67,6 +273,30 @@
             'Change Player1's background color to orange
             Player1.BackColor = Color.Orange
         End If
+
+        'add one to currentQuestion
+        currentQuestion += 1
+
+        Select Case currentQuestion
+            Case 1
+                currentAnswer = answer(0)
+            Case 2
+                currentAnswer = answer(1)
+            Case 3
+                currentAnswer = answer(2)
+            Case 4
+                currentAnswer = answer(3)
+            Case 5
+                currentAnswer = answer(4)
+            Case 6
+                currentAnswer = answer(5)
+            Case 7
+                currentAnswer = answer(6)
+            Case 8
+                currentAnswer = answer(7)
+            Case 9
+                currentAnswer = answer(8)
+        End Select
     End Sub
 
     Private Sub Player2Button_Click(sender As Object, e As EventArgs) Handles Player2Button.Click
@@ -74,6 +304,30 @@
             'Change Player2's background color to orange
             Player2.BackColor = Color.Orange
         End If
+
+        'add one to currentQuestion
+        currentQuestion += 1
+
+        Select Case currentQuestion
+            Case 1
+                currentAnswer = answer(0)
+            Case 2
+                currentAnswer = answer(1)
+            Case 3
+                currentAnswer = answer(2)
+            Case 4
+                currentAnswer = answer(3)
+            Case 5
+                currentAnswer = answer(4)
+            Case 6
+                currentAnswer = answer(5)
+            Case 7
+                currentAnswer = answer(6)
+            Case 8
+                currentAnswer = answer(7)
+            Case 9
+                currentAnswer = answer(8)
+        End Select
     End Sub
 
     Private Sub Player3Button_Click(sender As Object, e As EventArgs) Handles Player3Button.Click
@@ -81,6 +335,30 @@
             'Change Player3's background color to orange
             Player3.BackColor = Color.Orange
         End If
+
+        'add one to currentQuestion
+        currentQuestion += 1
+
+        Select Case currentQuestion
+            Case 1
+                currentAnswer = answer(0)
+            Case 2
+                currentAnswer = answer(1)
+            Case 3
+                currentAnswer = answer(2)
+            Case 4
+                currentAnswer = answer(3)
+            Case 5
+                currentAnswer = answer(4)
+            Case 6
+                currentAnswer = answer(5)
+            Case 7
+                currentAnswer = answer(6)
+            Case 8
+                currentAnswer = answer(7)
+            Case 9
+                currentAnswer = answer(8)
+        End Select
     End Sub
 
     Private Sub Player4Button_Click(sender As Object, e As EventArgs) Handles Player4Button.Click
@@ -88,6 +366,30 @@
             'Change Player4's background color to orange
             Player4.BackColor = Color.Orange
         End If
+
+        'add one to currentQuestion
+        currentQuestion += 1
+
+        Select Case currentQuestion
+            Case 1
+                currentAnswer = answer(0)
+            Case 2
+                currentAnswer = answer(1)
+            Case 3
+                currentAnswer = answer(2)
+            Case 4
+                currentAnswer = answer(3)
+            Case 5
+                currentAnswer = answer(4)
+            Case 6
+                currentAnswer = answer(5)
+            Case 7
+                currentAnswer = answer(6)
+            Case 8
+                currentAnswer = answer(7)
+            Case 9
+                currentAnswer = answer(8)
+        End Select
     End Sub
 
     Private Sub Player5Button_Click(sender As Object, e As EventArgs) Handles Player5Button.Click
@@ -95,42 +397,120 @@
             'Change Player5's background color to orange
             Player5.BackColor = Color.Orange
         End If
+
+        'add one to currentQuestion
+        currentQuestion += 1
+
+        Select Case currentQuestion
+            Case 1
+                currentAnswer = answer(0)
+            Case 2
+                currentAnswer = answer(1)
+            Case 3
+                currentAnswer = answer(2)
+            Case 4
+                currentAnswer = answer(3)
+            Case 5
+                currentAnswer = answer(4)
+            Case 6
+                currentAnswer = answer(5)
+            Case 7
+                currentAnswer = answer(6)
+            Case 8
+                currentAnswer = answer(7)
+            Case 9
+                currentAnswer = answer(8)
+        End Select
     End Sub
 
     Private Sub Choice1_Click(sender As Object, e As EventArgs) Handles Choice1.Click
-
+        If currentAnswer = 1 Then
+            'correct answer
+            Correct()
+        Else
+            'incorrect answer
+            Incorrect()
+        End If
     End Sub
 
     Private Sub Choice2_Click(sender As Object, e As EventArgs) Handles Choice2.Click
-
+        If currentAnswer = 2 Then
+            'correct answer
+            Correct()
+        Else
+            'incorrect answer
+            Incorrect()
+        End If
     End Sub
 
     Private Sub Choice3_Click(sender As Object, e As EventArgs) Handles Choice3.Click
-
+        If currentAnswer = 3 Then
+            'correct answer
+            Correct()
+        Else
+            'incorrect answer
+            Incorrect()
+        End If
     End Sub
 
     Private Sub Choice4_Click(sender As Object, e As EventArgs) Handles Choice4.Click
-
+        If currentAnswer = 4 Then
+            'correct answer
+            Correct()
+        Else
+            'incorrect answer
+            Incorrect()
+        End If
     End Sub
 
     Private Sub Choice5_Click(sender As Object, e As EventArgs) Handles Choice5.Click
-
+        If currentAnswer = 5 Then
+            'correct answer
+            Correct()
+        Else
+            'incorrect answer
+            Incorrect()
+        End If
     End Sub
 
     Private Sub Choice6_Click(sender As Object, e As EventArgs) Handles Choice6.Click
-
+        If currentAnswer = 6 Then
+            'correct answer
+            Correct()
+        Else
+            'incorrect answer
+            Incorrect()
+        End If
     End Sub
 
     Private Sub Choice7_Click(sender As Object, e As EventArgs) Handles Choice7.Click
-
+        If currentAnswer = 7 Then
+            'correct answer
+            Correct()
+        Else
+            'incorrect answer
+            Incorrect()
+        End If
     End Sub
 
     Private Sub Choice8_Click(sender As Object, e As EventArgs) Handles Choice8.Click
-
+        If currentAnswer = 8 Then
+            'correct answer
+            Correct()
+        Else
+            'incorrect answer
+            Incorrect()
+        End If
     End Sub
 
     Private Sub Choice9_Click(sender As Object, e As EventArgs) Handles Choice9.Click
-
+        If currentAnswer = 9 Then
+            'correct answer
+            Correct()
+        Else
+            'incorrect answer
+            Incorrect()
+        End If
     End Sub
 
     Sub Correct()
@@ -239,6 +619,9 @@
                     Player4.BackColor = Color.Red
             End Select
         End If
+
+        'reset the question clock
+        QuestionSec.Text = 5
 
         If player = 5 Then
             player = 1
@@ -538,5 +921,95 @@
                     Player5.ForeColor = Color.White
                 End If
         End Select
+
+        If currentQuestion = 9 Then
+            Round.Stop()
+
+            'set the QuestionsRemaining to 0
+            QuestionsRemaining.Text = "0"
+        ElseIf RoundClock.Text = 0 Then
+            'set the QuestionsRemaining to 0
+            QuestionsRemaining.Text = "0"
+        Else
+            'take one away from the QuestionsRemaining
+            QuestionsRemaining.Text = CInt(QuestionsRemaining.Text) - 1
+        End If
+    End Sub
+
+    Private Sub Round_Tick(sender As Object, e As EventArgs) Handles Round.Tick
+        If RoundClock.Text > 0 Then
+            'take away one second
+            RoundClock.Text = CInt(RoundClock.Text) - 1
+        Else
+            'stop the roundClock
+            Round.Stop()
+
+            If Question.Enabled = False Then
+                'set the QuestionsRemaining to 0
+                QuestionsRemaining.Text = "0"
+            End If
+        End If
+
+        If RoundClock.Text >= 40 Then
+            Select Case currentRound
+                Case 1
+                    'set the QuestionValue to 25
+                    QuestionValue.Text = "25"
+                Case 2
+                    'set the QuestionValue to 50
+                    QuestionValue.Text = "50"
+                Case 3
+                    'set the QuestionValue to 100
+                    QuestionValue.Text = "100"
+            End Select
+        ElseIf RoundClock.Text >= 20 Then
+            Select Case currentRound
+                Case 1
+                    'set the QuestionValue to 50
+                    QuestionValue.Text = "50"
+                Case 2
+                    'set the QuestionValue to 100
+                    QuestionValue.Text = "100"
+                Case 3
+                    'set the QuestionValue to 200
+                    QuestionValue.Text = "200"
+            End Select
+        Else
+            Select Case currentRound
+                Case 1
+                    'set the QuestionValue to 100
+                    QuestionValue.Text = "100"
+                Case 2
+                    'set the QuestionValue to 200
+                    QuestionValue.Text = "200"
+                Case 3
+                    'set the QuestionValue to 300
+                    QuestionValue.Text = "300"
+            End Select
+        End If
+    End Sub
+
+    Private Sub Question_Tick(sender As Object, e As EventArgs) Handles Question.Tick
+        If QuestionSec.Text > 0 And QuestionTenths.Text = 0 Then
+            'take away one second
+            QuestionSec.Text = CInt(QuestionSec.Text) - 1
+
+            'set the QuestionTenths to 9
+            QuestionTenths.Text = "9"
+        ElseIf QuestionSec.Text = 0 And QuestionTenths.Text = 0 Then
+            'stop the Question
+            Question.Stop()
+
+            'rule Incorrect
+            Incorrect()
+        Else
+            'take away one tenth of a second
+            QuestionTenths.Text = CInt(QuestionTenths.Text) - 1
+        End If
+    End Sub
+
+    Private Sub Reset_Click(sender As Object, e As EventArgs) Handles Reset.Click
+        'reset the question clock to 5 seconds
+        QuestionSec.Text = "5"
     End Sub
 End Class

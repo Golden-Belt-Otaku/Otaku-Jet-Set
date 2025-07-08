@@ -60,6 +60,12 @@ Partial Class GrandFinalBoard
         Me.QuestionPoint = New System.Windows.Forms.Label()
         Me.QuestionTenths = New System.Windows.Forms.Label()
         Me.QuestionSec = New System.Windows.Forms.Label()
+        Me.English = New System.Windows.Forms.Button()
+        Me.Japanese = New System.Windows.Forms.Button()
+        Me.Russian = New System.Windows.Forms.Button()
+        Me.Format = New System.Windows.Forms.Label()
+        Me.Player1Final = New System.Windows.Forms.Button()
+        Me.Player2Final = New System.Windows.Forms.Button()
         Me.SuspendLayout()
         '
         'Player2YenScore
@@ -441,11 +447,73 @@ Partial Class GrandFinalBoard
         Me.QuestionSec.TabIndex = 88
         Me.QuestionSec.Text = "5"
         '
+        'English
+        '
+        Me.English.Location = New System.Drawing.Point(852, 146)
+        Me.English.Name = "English"
+        Me.English.Size = New System.Drawing.Size(121, 23)
+        Me.English.TabIndex = 91
+        Me.English.Text = "English"
+        Me.English.UseVisualStyleBackColor = True
+        '
+        'Japanese
+        '
+        Me.Japanese.Location = New System.Drawing.Point(852, 217)
+        Me.Japanese.Name = "Japanese"
+        Me.Japanese.Size = New System.Drawing.Size(121, 23)
+        Me.Japanese.TabIndex = 92
+        Me.Japanese.Text = "Japanese"
+        Me.Japanese.UseVisualStyleBackColor = True
+        '
+        'Russian
+        '
+        Me.Russian.Location = New System.Drawing.Point(852, 290)
+        Me.Russian.Name = "Russian"
+        Me.Russian.Size = New System.Drawing.Size(121, 23)
+        Me.Russian.TabIndex = 93
+        Me.Russian.Text = "Russian"
+        Me.Russian.UseVisualStyleBackColor = True
+        '
+        'Format
+        '
+        Me.Format.AutoSize = True
+        Me.Format.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Format.Location = New System.Drawing.Point(420, 385)
+        Me.Format.Name = "Format"
+        Me.Format.Size = New System.Drawing.Size(75, 33)
+        Me.Format.TabIndex = 94
+        Me.Format.Text = "Clue"
+        Me.Format.Visible = False
+        '
+        'Player1Final
+        '
+        Me.Player1Final.Location = New System.Drawing.Point(358, 463)
+        Me.Player1Final.Name = "Player1Final"
+        Me.Player1Final.Size = New System.Drawing.Size(118, 23)
+        Me.Player1Final.TabIndex = 95
+        Me.Player1Final.Text = "Player 1 Point"
+        Me.Player1Final.UseVisualStyleBackColor = True
+        '
+        'Player2Final
+        '
+        Me.Player2Final.Location = New System.Drawing.Point(510, 465)
+        Me.Player2Final.Name = "Player2Final"
+        Me.Player2Final.Size = New System.Drawing.Size(118, 23)
+        Me.Player2Final.TabIndex = 96
+        Me.Player2Final.Text = "Player 2 Point"
+        Me.Player2Final.UseVisualStyleBackColor = True
+        '
         'GrandFinalBoard
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1008, 537)
+        Me.Controls.Add(Me.Player2Final)
+        Me.Controls.Add(Me.Player1Final)
+        Me.Controls.Add(Me.Format)
+        Me.Controls.Add(Me.Russian)
+        Me.Controls.Add(Me.Japanese)
+        Me.Controls.Add(Me.English)
         Me.Controls.Add(Me.Choice2)
         Me.Controls.Add(Me.Choice1)
         Me.Controls.Add(Me.Choice3)
@@ -529,4 +597,10 @@ Partial Class GrandFinalBoard
     Friend WithEvents QuestionPoint As Label
     Friend WithEvents QuestionTenths As Label
     Friend WithEvents QuestionSec As Label
+    Friend WithEvents English As Button
+    Friend WithEvents Japanese As Button
+    Friend WithEvents Russian As Button
+    Friend WithEvents Format As Label
+    Friend WithEvents Player1Final As Button
+    Friend WithEvents Player2Final As Button
 End Class
