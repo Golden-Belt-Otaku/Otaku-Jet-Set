@@ -36,6 +36,12 @@
         If Round.Enabled = True Then
             'start question clock
             Question.Start()
+
+            If currentRound = 1 Then
+                'set Player1 to green on PlayerBoard
+                PlayerBoard.Player1.BackColor = Color.Green
+                PlayerBoard.Player1.ForeColor = Color.White
+            End If
         Else
             If RoundClock.Text = 60 Then
                 'start round clock
@@ -48,30 +54,45 @@
                         Player1Score.Visible = False
                         Player1Yen.Visible = False
                         Player1Button.Visible = False
+                        PlayerBoard.Player1.Visible = False
+                        PlayerBoard.Player1Score.Visible = False
+                        PlayerBoard.Player1Yen.Visible = False
                     ElseIf Player2.BackColor = Color.Red Then
                         'hide Player2
                         Player2.Visible = False
                         Player2Score.Visible = False
                         Player2Yen.Visible = False
                         Player2Button.Visible = False
+                        PlayerBoard.Player2.Visible = False
+                        PlayerBoard.Player2Score.Visible = False
+                        PlayerBoard.Player2Yen.Visible = False
                     ElseIf Player3.BackColor = Color.Red Then
                         'hide Player3
                         Player3.Visible = False
                         Player3Score.Visible = False
                         Player3Yen.Visible = False
                         Player3Button.Visible = False
+                        PlayerBoard.Player3.Visible = False
+                        PlayerBoard.Player3Score.Visible = False
+                        PlayerBoard.Player3Yen.Visible = False
                     ElseIf Player4.BackColor = Color.Red Then
                         'hide Player4
                         Player4.Visible = False
                         Player4Score.Visible = False
                         Player4Yen.Visible = False
                         Player4Button.Visible = False
+                        PlayerBoard.Player4.Visible = False
+                        PlayerBoard.Player4Score.Visible = False
+                        PlayerBoard.Player4Yen.Visible = False
                     Else
                         'hide Player5
                         Player5.Visible = False
                         Player5Score.Visible = False
                         Player5Yen.Visible = False
                         Player5Button.Visible = False
+                        PlayerBoard.Player5.Visible = False
+                        PlayerBoard.Player5Score.Visible = False
+                        PlayerBoard.Player5Yen.Visible = False
                     End If
 
                     'reset round clock
@@ -82,6 +103,9 @@
 
                     'reset current question
                     currentQuestion = 0
+
+                    'add one to PlayerBoard count
+                    PlayerBoard.count += 1
 
                     currentRound += 1
 
@@ -272,6 +296,7 @@
         If Player1.BackColor = Control.DefaultBackColor Then
             'Change Player1's background color to orange
             Player1.BackColor = Color.Orange
+            PlayerBoard.Player1.BackColor = Color.Orange
         End If
 
         'add one to currentQuestion
@@ -303,6 +328,7 @@
         If Player2.BackColor = Control.DefaultBackColor Then
             'Change Player2's background color to orange
             Player2.BackColor = Color.Orange
+            PlayerBoard.Player2.BackColor = Color.Orange
         End If
 
         'add one to currentQuestion
@@ -334,6 +360,7 @@
         If Player3.BackColor = Control.DefaultBackColor Then
             'Change Player3's background color to orange
             Player3.BackColor = Color.Orange
+            PlayerBoard.Player3.BackColor = Color.Orange
         End If
 
         'add one to currentQuestion
@@ -365,6 +392,7 @@
         If Player4.BackColor = Control.DefaultBackColor Then
             'Change Player4's background color to orange
             Player4.BackColor = Color.Orange
+            PlayerBoard.Player4.BackColor = Color.Orange
         End If
 
         'add one to currentQuestion
@@ -396,6 +424,7 @@
         If Player5.BackColor = Control.DefaultBackColor Then
             'Change Player5's background color to orange
             Player5.BackColor = Color.Orange
+            PlayerBoard.Player5.BackColor = Color.Orange
         End If
 
         'add one to currentQuestion
@@ -517,106 +546,151 @@
         'increment the player's score
         If player = 1 Then
             Player1Score.Text = CInt(Player1Score.Text) + CInt(QuestionValue.Text)
+            PlayerBoard.Player1Score.Text = Player1Score.Text
         ElseIf player = 2 Then
             Player2Score.Text = CInt(Player2Score.Text) + CInt(QuestionValue.Text)
+            PlayerBoard.Player2Score.Text = Player2Score.Text
         ElseIf player = 3 Then
             Player3Score.Text = CInt(Player3Score.Text) + CInt(QuestionValue.Text)
+            PlayerBoard.Player3Score.Text = Player3Score.Text
         ElseIf player = 4 Then
             Player4Score.Text = CInt(Player4Score.Text) + CInt(QuestionValue.Text)
+            PlayerBoard.Player4Score.Text = Player4Score.Text
         ElseIf player = 5 Then
             Player5Score.Text = CInt(Player5Score.Text) + CInt(QuestionValue.Text)
+            PlayerBoard.Player5Score.Text = Player5Score.Text
         End If
 
         If Player1.BackColor = Color.Orange Then
             If player = 1 Then
                 Player1.BackColor = Color.Green
                 Player1.ForeColor = Color.White
+                PlayerBoard.Player1.BackColor = Color.Green
+                PlayerBoard.Player1.ForeColor = Color.White
             Else
                 Player1.BackColor = Control.DefaultBackColor
                 Player1.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player1.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player1.ForeColor = Control.DefaultForeColor
             End If
 
             Select Case player
                 Case 2
                     Player2.BackColor = Color.Red
+                    PlayerBoard.Player2.BackColor = Color.Red
                 Case 3
                     Player3.BackColor = Color.Red
+                    PlayerBoard.Player3.BackColor = Color.Red
                 Case 4
                     Player4.BackColor = Color.Red
+                    PlayerBoard.Player4.BackColor = Color.Red
                 Case 5
                     Player5.BackColor = Color.Red
+                    PlayerBoard.Player5.BackColor = Color.Red
             End Select
         ElseIf Player2.BackColor = Color.Orange Then
             If player = 2 Then
                 Player2.BackColor = Color.Green
                 Player2.ForeColor = Color.White
+                PlayerBoard.Player2.BackColor = Color.Green
+                PlayerBoard.Player2.ForeColor = Color.White
             Else
                 Player2.BackColor = Control.DefaultBackColor
                 Player2.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player2.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player2.ForeColor = Control.DefaultForeColor
             End If
             Select Case player
                 Case 1
                     Player1.BackColor = Color.Red
+                    PlayerBoard.Player1.BackColor = Color.Red
                 Case 3
                     Player3.BackColor = Color.Red
+                    PlayerBoard.Player3.BackColor = Color.Red
                 Case 4
                     Player4.BackColor = Color.Red
+                    PlayerBoard.Player4.BackColor = Color.Red
                 Case 5
                     Player5.BackColor = Color.Red
+                    PlayerBoard.Player5.BackColor = Color.Red
             End Select
         ElseIf Player3.BackColor = Color.Orange Then
             If player = 3 Then
                 Player3.BackColor = Color.Green
                 Player3.ForeColor = Color.White
+                PlayerBoard.Player3.BackColor = Color.Green
+                PlayerBoard.Player3.ForeColor = Color.White
             Else
                 Player3.BackColor = Control.DefaultBackColor
                 Player3.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player3.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player3.ForeColor = Control.DefaultForeColor
             End If
             Select Case player
                 Case 1
                     Player1.BackColor = Color.Red
+                    PlayerBoard.Player1.BackColor = Color.Red
                 Case 2
                     Player2.BackColor = Color.Red
+                    PlayerBoard.Player2.BackColor = Color.Red
                 Case 4
                     Player4.BackColor = Color.Red
+                    PlayerBoard.Player4.BackColor = Color.Red
                 Case 5
                     Player5.BackColor = Color.Red
+                    PlayerBoard.Player5.BackColor = Color.Red
             End Select
         ElseIf Player4.BackColor = Color.Orange Then
             If player = 4 Then
                 Player4.BackColor = Color.Green
                 Player4.ForeColor = Color.White
+                PlayerBoard.Player4.BackColor = Color.Green
+                PlayerBoard.Player4.ForeColor = Color.White
             Else
                 Player4.BackColor = Control.DefaultBackColor
                 Player4.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player4.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player4.ForeColor = Control.DefaultForeColor
             End If
             Select Case player
                 Case 1
                     Player1.BackColor = Color.Red
+                    PlayerBoard.Player1.BackColor = Color.Red
                 Case 2
                     Player2.BackColor = Color.Red
+                    PlayerBoard.Player2.BackColor = Color.Red
                 Case 3
                     Player3.BackColor = Color.Red
+                    PlayerBoard.Player3.BackColor = Color.Red
                 Case 5
                     Player5.BackColor = Color.Red
+                    PlayerBoard.Player5.BackColor = Color.Red
             End Select
         Else
             If player = 5 Then
                 Player5.BackColor = Color.Green
                 Player5.ForeColor = Color.White
+                PlayerBoard.Player5.BackColor = Color.Green
+                PlayerBoard.Player5.ForeColor = Color.White
             Else
                 Player5.BackColor = Control.DefaultBackColor
                 Player5.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player5.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player5.ForeColor = Control.DefaultForeColor
             End If
             Select Case player
                 Case 1
                     Player1.BackColor = Color.Red
+                    PlayerBoard.Player1.BackColor = Color.Red
                 Case 2
                     Player2.BackColor = Color.Red
+                    PlayerBoard.Player2.BackColor = Color.Red
                 Case 3
                     Player3.BackColor = Color.Red
+                    PlayerBoard.Player3.BackColor = Color.Red
                 Case 4
                     Player4.BackColor = Color.Red
+                    PlayerBoard.Player4.BackColor = Color.Red
             End Select
         End If
 
@@ -636,18 +710,26 @@
                         player = 2
                         Player2.BackColor = Color.Green
                         Player2.ForeColor = Color.White
+                        PlayerBoard.Player2.BackColor = Color.Green
+                        PlayerBoard.Player2.ForeColor = Color.White
                     ElseIf Player3.Visible = True Then
                         player = 3
                         Player3.BackColor = Color.Green
                         Player3.ForeColor = Color.White
+                        PlayerBoard.Player3.BackColor = Color.Green
+                        PlayerBoard.Player3.ForeColor = Color.White
                     ElseIf Player4.Visible = True Then
                         player = 4
                         Player4.BackColor = Color.Green
                         Player4.ForeColor = Color.White
+                        PlayerBoard.Player4.BackColor = Color.Green
+                        PlayerBoard.Player4.ForeColor = Color.White
                     End If
                 Else
                     Player1.BackColor = Color.Green
                     Player1.ForeColor = Color.White
+                    PlayerBoard.Player1.BackColor = Color.Green
+                    PlayerBoard.Player1.ForeColor = Color.White
                 End If
             Case 2
                 If Player2.BackColor = Color.Red Or Player2.Visible = False Then
@@ -655,18 +737,26 @@
                         player = 3
                         Player3.BackColor = Color.Green
                         Player3.ForeColor = Color.White
+                        PlayerBoard.Player3.BackColor = Color.Green
+                        PlayerBoard.Player3.ForeColor = Color.White
                     ElseIf Player4.Visible = True Then
                         player = 4
                         Player4.BackColor = Color.Green
                         Player4.ForeColor = Color.White
+                        PlayerBoard.Player4.BackColor = Color.Green
+                        PlayerBoard.Player4.ForeColor = Color.White
                     ElseIf Player5.Visible = True Then
                         player = 5
                         Player5.BackColor = Color.Green
                         Player5.ForeColor = Color.White
+                        PlayerBoard.Player5.BackColor = Color.Green
+                        PlayerBoard.Player5.ForeColor = Color.White
                     End If
                 Else
                     Player2.BackColor = Color.Green
                     Player2.ForeColor = Color.White
+                    PlayerBoard.Player2.BackColor = Color.Green
+                    PlayerBoard.Player2.ForeColor = Color.White
                 End If
             Case 3
                 If Player3.BackColor = Color.Red Or Player3.Visible = False Then
@@ -674,18 +764,26 @@
                         player = 4
                         Player4.BackColor = Color.Green
                         Player4.ForeColor = Color.White
+                        PlayerBoard.Player4.BackColor = Color.Green
+                        PlayerBoard.Player4.ForeColor = Color.White
                     ElseIf Player5.Visible = True Then
                         player = 5
                         Player5.BackColor = Color.Green
                         Player5.ForeColor = Color.White
+                        PlayerBoard.Player5.BackColor = Color.Green
+                        PlayerBoard.Player5.ForeColor = Color.White
                     ElseIf Player1.Visible = True Then
                         player = 1
                         Player1.BackColor = Color.Green
                         Player1.ForeColor = Color.White
+                        PlayerBoard.Player1.BackColor = Color.Green
+                        PlayerBoard.Player1.ForeColor = Color.White
                     End If
                 Else
                     Player3.BackColor = Color.Green
                     Player3.ForeColor = Color.White
+                    PlayerBoard.Player3.BackColor = Color.Green
+                    PlayerBoard.Player3.ForeColor = Color.White
                 End If
             Case 4
                 If Player4.BackColor = Color.Red Or Player4.Visible = False Then
@@ -693,18 +791,26 @@
                         player = 5
                         Player5.BackColor = Color.Green
                         Player5.ForeColor = Color.White
+                        PlayerBoard.Player5.BackColor = Color.Green
+                        PlayerBoard.Player5.ForeColor = Color.White
                     ElseIf Player1.Visible = True Then
                         player = 1
                         Player1.BackColor = Color.Green
                         Player1.ForeColor = Color.White
+                        PlayerBoard.Player1.BackColor = Color.Green
+                        PlayerBoard.Player1.ForeColor = Color.White
                     ElseIf Player2.Visible = True Then
                         player = 2
                         Player2.BackColor = Color.Green
                         Player2.ForeColor = Color.White
+                        PlayerBoard.Player2.BackColor = Color.Green
+                        PlayerBoard.Player2.ForeColor = Color.White
                     End If
                 Else
                     Player4.BackColor = Color.Green
                     Player4.ForeColor = Color.White
+                    PlayerBoard.Player4.BackColor = Color.Green
+                    PlayerBoard.Player4.ForeColor = Color.White
                 End If
             Case 5
                 If Player5.BackColor = Color.Red Or Player5.Visible = False Then
@@ -712,18 +818,26 @@
                         player = 1
                         Player1.BackColor = Color.Green
                         Player1.ForeColor = Color.White
+                        PlayerBoard.Player1.BackColor = Color.Green
+                        PlayerBoard.Player1.ForeColor = Color.White
                     ElseIf Player2.Visible = True Then
                         player = 2
                         Player2.BackColor = Color.Green
                         Player2.ForeColor = Color.White
+                        PlayerBoard.Player2.BackColor = Color.Green
+                        PlayerBoard.Player2.ForeColor = Color.White
                     ElseIf Player3.Visible = True Then
                         player = 3
                         Player3.BackColor = Color.Green
                         Player3.ForeColor = Color.White
+                        PlayerBoard.Player3.BackColor = Color.Green
+                        PlayerBoard.Player3.ForeColor = Color.White
                     End If
                 Else
                     Player5.BackColor = Color.Green
                     Player5.ForeColor = Color.White
+                    PlayerBoard.Player5.BackColor = Color.Green
+                    PlayerBoard.Player5.ForeColor = Color.White
                 End If
         End Select
 
@@ -741,6 +855,9 @@
         Else
             'take one away from the QuestionsRemaining
             QuestionsRemaining.Text = CInt(QuestionsRemaining.Text) - 1
+
+            'add one to PlayerBoard count
+            PlayerBoard.count += 1
         End If
 
     End Sub
@@ -749,89 +866,142 @@
         If Player1.BackColor = Color.Orange Or player = 1 Then
             Player1.BackColor = Color.Red
             Player1.ForeColor = Color.White
+            PlayerBoard.Player1.BackColor = Color.Red
+            PlayerBoard.Player1.ForeColor = Color.White
 
             Select Case player
                 Case 2
                     Player2.BackColor = Control.DefaultBackColor
                     Player2.ForeColor = Control.DefaultForeColor
+                    PlayerBoard.Player2.BackColor = Control.DefaultBackColor
+                    PlayerBoard.Player2.ForeColor = Control.DefaultForeColor
                 Case 3
                     Player3.BackColor = Control.DefaultBackColor
                     Player3.ForeColor = Control.DefaultForeColor
+                    PlayerBoard.Player3.BackColor = Control.DefaultBackColor
+                    PlayerBoard.Player3.ForeColor = Control.DefaultForeColor
                 Case 4
                     Player4.BackColor = Control.DefaultBackColor
                     Player4.ForeColor = Control.DefaultForeColor
+                    PlayerBoard.Player4.BackColor = Control.DefaultBackColor
+                    PlayerBoard.Player4.ForeColor = Control.DefaultForeColor
                 Case 5
                     Player5.BackColor = Control.DefaultBackColor
                     Player5.ForeColor = Control.DefaultForeColor
+                    PlayerBoard.Player5.BackColor = Control.DefaultBackColor
+                    PlayerBoard.Player5.ForeColor = Control.DefaultForeColor
             End Select
         ElseIf Player2.BackColor = Color.Orange Or player = 2 Then
             Player2.BackColor = Color.Red
             Player2.ForeColor = Color.White
+            PlayerBoard.Player2.BackColor = Color.Red
+            PlayerBoard.Player2.ForeColor = Color.White
 
             Select Case player
                 Case 1
                     Player1.BackColor = Control.DefaultBackColor
                     Player1.ForeColor = Control.DefaultForeColor
+                    PlayerBoard.Player1.BackColor = Control.DefaultBackColor
+                    PlayerBoard.Player1.ForeColor = Control.DefaultForeColor
                 Case 3
                     Player3.BackColor = Control.DefaultBackColor
                     Player3.ForeColor = Control.DefaultForeColor
+                    PlayerBoard.Player3.BackColor = Control.DefaultBackColor
+                    PlayerBoard.Player3.ForeColor = Control.DefaultForeColor
                 Case 4
                     Player4.BackColor = Control.DefaultBackColor
                     Player4.ForeColor = Control.DefaultForeColor
+                    PlayerBoard.Player4.BackColor = Control.DefaultBackColor
+                    PlayerBoard.Player4.ForeColor = Control.DefaultForeColor
                 Case 5
                     Player5.BackColor = Control.DefaultBackColor
                     Player5.ForeColor = Control.DefaultForeColor
+                    PlayerBoard.Player5.BackColor = Control.DefaultBackColor
+                    PlayerBoard.Player5.ForeColor = Control.DefaultForeColor
             End Select
         ElseIf Player3.BackColor = Color.Orange Or player = 3 Then
             Player3.BackColor = Color.Red
             Player3.ForeColor = Color.White
+            PlayerBoard.Player3.BackColor = Color.Red
+            PlayerBoard.Player3.ForeColor = Color.White
+
             Select Case player
                 Case 1
                     Player1.BackColor = Control.DefaultBackColor
                     Player1.ForeColor = Control.DefaultForeColor
+                    PlayerBoard.Player1.BackColor = Control.DefaultBackColor
+                    PlayerBoard.Player1.ForeColor = Control.DefaultForeColor
                 Case 2
                     Player2.BackColor = Control.DefaultBackColor
                     Player2.ForeColor = Control.DefaultForeColor
+                    PlayerBoard.Player2.BackColor = Control.DefaultBackColor
+                    PlayerBoard.Player2.ForeColor = Control.DefaultForeColor
                 Case 4
                     Player4.BackColor = Control.DefaultBackColor
                     Player4.ForeColor = Control.DefaultForeColor
+                    PlayerBoard.Player4.BackColor = Control.DefaultBackColor
+                    PlayerBoard.Player4.ForeColor = Control.DefaultForeColor
                 Case 5
                     Player5.BackColor = Control.DefaultBackColor
                     Player5.ForeColor = Control.DefaultForeColor
+                    PlayerBoard.Player5.BackColor = Control.DefaultBackColor
+                    PlayerBoard.Player5.ForeColor = Control.DefaultForeColor
             End Select
         ElseIf Player4.BackColor = Color.Orange Or player = 4 Then
             Player4.BackColor = Color.Red
             Player4.ForeColor = Color.White
+            PlayerBoard.Player4.BackColor = Color.Red
+            PlayerBoard.Player4.ForeColor = Color.White
+
             Select Case player
                 Case 1
                     Player1.BackColor = Control.DefaultBackColor
                     Player1.ForeColor = Control.DefaultForeColor
+                    PlayerBoard.Player1.BackColor = Control.DefaultBackColor
+                    PlayerBoard.Player1.ForeColor = Control.DefaultForeColor
                 Case 2
                     Player2.BackColor = Control.DefaultBackColor
                     Player2.ForeColor = Control.DefaultForeColor
+                    PlayerBoard.Player2.BackColor = Control.DefaultBackColor
+                    PlayerBoard.Player2.ForeColor = Control.DefaultForeColor
                 Case 3
                     Player3.BackColor = Control.DefaultBackColor
                     Player3.ForeColor = Control.DefaultForeColor
+                    PlayerBoard.Player3.BackColor = Control.DefaultBackColor
+                    PlayerBoard.Player3.ForeColor = Control.DefaultForeColor
                 Case 5
                     Player5.BackColor = Control.DefaultBackColor
                     Player5.ForeColor = Control.DefaultForeColor
+                    PlayerBoard.Player5.BackColor = Control.DefaultBackColor
+                    PlayerBoard.Player5.ForeColor = Control.DefaultForeColor
             End Select
         ElseIf Player5.BackColor = Color.Orange Or player = 5 Then
             Player5.BackColor = Color.Red
             Player5.ForeColor = Color.White
+            PlayerBoard.Player5.BackColor = Color.Red
+            PlayerBoard.Player5.ForeColor = Color.White
+
             Select Case player
                 Case 1
                     Player1.BackColor = Control.DefaultBackColor
                     Player1.ForeColor = Control.DefaultForeColor
+                    PlayerBoard.Player1.BackColor = Control.DefaultBackColor
+                    PlayerBoard.Player1.ForeColor = Control.DefaultForeColor
                 Case 2
                     Player2.BackColor = Control.DefaultBackColor
                     Player2.ForeColor = Control.DefaultForeColor
+                    PlayerBoard.Player2.BackColor = Control.DefaultBackColor
+                    PlayerBoard.Player2.ForeColor = Control.DefaultForeColor
                 Case 3
                     Player3.BackColor = Control.DefaultBackColor
                     Player3.ForeColor = Control.DefaultForeColor
+                    PlayerBoard.Player3.BackColor = Control.DefaultBackColor
+                    PlayerBoard.Player3.ForeColor = Control.DefaultForeColor
                 Case 4
                     Player4.BackColor = Control.DefaultBackColor
                     Player4.ForeColor = Control.DefaultForeColor
+                    PlayerBoard.Player4.BackColor = Control.DefaultBackColor
+                    PlayerBoard.Player4.ForeColor = Control.DefaultForeColor
             End Select
         End If
 
@@ -848,18 +1018,26 @@
                         player = 2
                         Player2.BackColor = Color.Green
                         Player2.ForeColor = Color.White
+                        PlayerBoard.Player2.BackColor = Color.Green
+                        PlayerBoard.Player2.ForeColor = Color.White
                     ElseIf Player3.Visible = True Then
                         player = 3
                         Player3.BackColor = Color.Green
                         Player3.ForeColor = Color.White
+                        PlayerBoard.Player3.BackColor = Color.Green
+                        PlayerBoard.Player3.ForeColor = Color.White
                     ElseIf Player4.Visible = True Then
                         player = 4
                         Player4.BackColor = Color.Green
                         Player4.ForeColor = Color.White
+                        PlayerBoard.Player4.BackColor = Color.Green
+                        PlayerBoard.Player4.ForeColor = Color.White
                     End If
                 Else
                     Player1.BackColor = Color.Green
                     Player1.ForeColor = Color.White
+                    PlayerBoard.Player1.BackColor = Color.Green
+                    PlayerBoard.Player1.ForeColor = Color.White
                 End If
             Case 2
                 If Player2.Visible = False Then
@@ -867,18 +1045,26 @@
                         player = 3
                         Player3.BackColor = Color.Green
                         Player3.ForeColor = Color.White
+                        PlayerBoard.Player3.BackColor = Color.Green
+                        PlayerBoard.Player3.ForeColor = Color.White
                     ElseIf Player4.Visible = True Then
                         player = 4
                         Player4.BackColor = Color.Green
                         Player4.ForeColor = Color.White
+                        PlayerBoard.Player4.BackColor = Color.Green
+                        PlayerBoard.Player4.ForeColor = Color.White
                     ElseIf Player5.Visible = True Then
                         player = 5
                         Player5.BackColor = Color.Green
                         Player5.ForeColor = Color.White
+                        PlayerBoard.Player5.BackColor = Color.Green
+                        PlayerBoard.Player5.ForeColor = Color.White
                     End If
                 Else
                     Player2.BackColor = Color.Green
                     Player2.ForeColor = Color.White
+                    PlayerBoard.Player2.BackColor = Color.Green
+                    PlayerBoard.Player2.ForeColor = Color.White
                 End If
             Case 3
                 If Player3.Visible = False Then
@@ -886,18 +1072,26 @@
                         player = 4
                         Player4.BackColor = Color.Green
                         Player4.ForeColor = Color.White
+                        PlayerBoard.Player4.BackColor = Color.Green
+                        PlayerBoard.Player4.ForeColor = Color.White
                     ElseIf Player5.Visible = True Then
                         player = 5
                         Player5.BackColor = Color.Green
                         Player5.ForeColor = Color.White
+                        PlayerBoard.Player5.BackColor = Color.Green
+                        PlayerBoard.Player5.ForeColor = Color.White
                     ElseIf Player1.Visible = True Then
                         player = 1
                         Player1.BackColor = Color.Green
                         Player1.ForeColor = Color.White
+                        PlayerBoard.Player1.BackColor = Color.Green
+                        PlayerBoard.Player1.ForeColor = Color.White
                     End If
                 Else
                     Player3.BackColor = Color.Green
                     Player3.ForeColor = Color.White
+                    PlayerBoard.Player3.BackColor = Color.Green
+                    PlayerBoard.Player3.ForeColor = Color.White
                 End If
             Case 4
                 If Player4.Visible = False Then
@@ -905,18 +1099,26 @@
                         player = 5
                         Player5.BackColor = Color.Green
                         Player5.ForeColor = Color.White
+                        PlayerBoard.Player5.BackColor = Color.Green
+                        PlayerBoard.Player5.ForeColor = Color.White
                     ElseIf Player1.Visible = True Then
                         player = 1
                         Player1.BackColor = Color.Green
                         Player1.ForeColor = Color.White
+                        PlayerBoard.Player1.BackColor = Color.Green
+                        PlayerBoard.Player1.ForeColor = Color.White
                     ElseIf Player2.Visible = True Then
                         player = 2
                         Player2.BackColor = Color.Green
                         Player2.ForeColor = Color.White
+                        PlayerBoard.Player2.BackColor = Color.Green
+                        PlayerBoard.Player2.ForeColor = Color.White
                     End If
                 Else
                     Player4.BackColor = Color.Green
                     Player4.ForeColor = Color.White
+                    PlayerBoard.Player4.BackColor = Color.Green
+                    PlayerBoard.Player4.ForeColor = Color.White
                 End If
             Case 5
                 If Player5.Visible = False Then
@@ -924,18 +1126,26 @@
                         player = 1
                         Player1.BackColor = Color.Green
                         Player1.ForeColor = Color.White
+                        PlayerBoard.Player1.BackColor = Color.Green
+                        PlayerBoard.Player1.ForeColor = Color.White
                     ElseIf Player2.Visible = True Then
                         player = 2
                         Player2.BackColor = Color.Green
                         Player2.ForeColor = Color.White
+                        PlayerBoard.Player2.BackColor = Color.Green
+                        PlayerBoard.Player2.ForeColor = Color.White
                     ElseIf Player3.Visible = True Then
                         player = 3
                         Player3.BackColor = Color.Green
                         Player3.ForeColor = Color.White
+                        PlayerBoard.Player3.BackColor = Color.Green
+                        PlayerBoard.Player3.ForeColor = Color.White
                     End If
                 Else
                     Player5.BackColor = Color.Green
                     Player5.ForeColor = Color.White
+                    PlayerBoard.Player5.BackColor = Color.Green
+                    PlayerBoard.Player5.ForeColor = Color.White
                 End If
         End Select
 
@@ -953,6 +1163,9 @@
         Else
             'take one away from the QuestionsRemaining
             QuestionsRemaining.Text = CInt(QuestionsRemaining.Text) - 1
+
+            'add one to PlayerBoard count
+            PlayerBoard.count += 1
         End If
     End Sub
 

@@ -10,10 +10,18 @@
         Player3.Text = contestants(2)
         Player4.Text = contestants(3)
         Player5.Text = contestants(4)
+        PlayerBoard.Player1.Text = Player1.Text
+        PlayerBoard.Player2.Text = Player2.Text
+        PlayerBoard.Player3.Text = Player3.Text
+        PlayerBoard.Player4.Text = Player4.Text
+        PlayerBoard.Player5.Text = Player5.Text
     End Sub
 
     Private Sub StartRound1_Click(sender As Object, e As EventArgs) Handles StartRound1.Click
         'start Round 1
         InTheRed.Show()
+
+        'hide the Enter Host form
+        Me.Hide()
     End Sub
 End Class

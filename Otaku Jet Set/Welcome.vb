@@ -2,9 +2,6 @@
     Private Sub btnStart_Click(sender As Object, e As EventArgs) Handles btnStart.Click
         'load Player Data
         PlayerLoader.ShowDialog()
-
-        'openingtheme windows
-        OpeningTheme.Show()
     End Sub
 
     Private Sub PlayerLoader_FileOk(sender As Object, e As System.ComponentModel.CancelEventArgs) Handles PlayerLoader.FileOk
@@ -31,5 +28,9 @@
 
     Private Sub Round3Loader_FileOk(sender As Object, e As System.ComponentModel.CancelEventArgs) Handles Round3Loader.FileOk
         InTheRed.round3Answer = IO.File.ReadAllLines(Round3Loader.FileName)
+
+        'show the Opening Theme
+        OpeningTheme.Show()
+        PlayerBoard.Show()
     End Sub
 End Class

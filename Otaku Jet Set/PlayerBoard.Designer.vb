@@ -57,8 +57,8 @@ Partial Class PlayerBoard
         Me.Player1YenScore = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Label3 = New System.Windows.Forms.Label()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.Label5 = New System.Windows.Forms.Label()
+        Me.Player2FinalScore = New System.Windows.Forms.Label()
+        Me.Player1FinalScore = New System.Windows.Forms.Label()
         Me.Label6 = New System.Windows.Forms.Label()
         Me.Label7 = New System.Windows.Forms.Label()
         Me.Label8 = New System.Windows.Forms.Label()
@@ -428,27 +428,27 @@ Partial Class PlayerBoard
         Me.Label3.Text = "¥"
         Me.Label3.Visible = False
         '
-        'Label4
+        'Player2FinalScore
         '
-        Me.Label4.AutoSize = True
-        Me.Label4.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label4.Location = New System.Drawing.Point(865, 401)
-        Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(31, 33)
-        Me.Label4.TabIndex = 85
-        Me.Label4.Text = "0"
-        Me.Label4.Visible = False
+        Me.Player2FinalScore.AutoSize = True
+        Me.Player2FinalScore.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player2FinalScore.Location = New System.Drawing.Point(865, 401)
+        Me.Player2FinalScore.Name = "Player2FinalScore"
+        Me.Player2FinalScore.Size = New System.Drawing.Size(31, 33)
+        Me.Player2FinalScore.TabIndex = 85
+        Me.Player2FinalScore.Text = "0"
+        Me.Player2FinalScore.Visible = False
         '
-        'Label5
+        'Player1FinalScore
         '
-        Me.Label5.AutoSize = True
-        Me.Label5.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label5.Location = New System.Drawing.Point(261, 401)
-        Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(31, 33)
-        Me.Label5.TabIndex = 84
-        Me.Label5.Text = "0"
-        Me.Label5.Visible = False
+        Me.Player1FinalScore.AutoSize = True
+        Me.Player1FinalScore.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player1FinalScore.Location = New System.Drawing.Point(261, 401)
+        Me.Player1FinalScore.Name = "Player1FinalScore"
+        Me.Player1FinalScore.Size = New System.Drawing.Size(31, 33)
+        Me.Player1FinalScore.TabIndex = 84
+        Me.Player1FinalScore.Text = "0"
+        Me.Player1FinalScore.Visible = False
         '
         'Label6
         '
@@ -500,7 +500,7 @@ Partial Class PlayerBoard
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1008, 537)
         Me.ControlBox = False
-        Me.Controls.Add(Me.Label9)
+        Me.Controls.Add(Me.Player2)
         Me.Controls.Add(Me.Topic9)
         Me.Controls.Add(Me.Topic8)
         Me.Controls.Add(Me.Topic7)
@@ -527,19 +527,19 @@ Partial Class PlayerBoard
         Me.Controls.Add(Me.Player3Yen)
         Me.Controls.Add(Me.Player2Yen)
         Me.Controls.Add(Me.Player1Yen)
-        Me.Controls.Add(Me.Player5)
         Me.Controls.Add(Me.Player4)
         Me.Controls.Add(Me.Player3)
-        Me.Controls.Add(Me.Player2)
         Me.Controls.Add(Me.Player1)
         Me.Controls.Add(Me.Player2YenScore)
         Me.Controls.Add(Me.Player1YenScore)
         Me.Controls.Add(Me.Label2)
         Me.Controls.Add(Me.Label3)
-        Me.Controls.Add(Me.Label4)
-        Me.Controls.Add(Me.Label5)
+        Me.Controls.Add(Me.Player1FinalScore)
         Me.Controls.Add(Me.Label6)
         Me.Controls.Add(Me.Label7)
+        Me.Controls.Add(Me.Label9)
+        Me.Controls.Add(Me.Player5)
+        Me.Controls.Add(Me.Player2FinalScore)
         Me.Controls.Add(Me.Label8)
         Me.MaximizeBox = False
         Me.MinimizeBox = False
@@ -585,8 +585,8 @@ Partial Class PlayerBoard
     Friend WithEvents Player1YenScore As Label
     Friend WithEvents Label2 As Label
     Friend WithEvents Label3 As Label
-    Friend WithEvents Label4 As Label
-    Friend WithEvents Label5 As Label
+    Friend WithEvents Player2FinalScore As Label
+    Friend WithEvents Player1FinalScore As Label
     Friend WithEvents Label6 As Label
     Friend WithEvents Label7 As Label
     Friend WithEvents Label8 As Label
