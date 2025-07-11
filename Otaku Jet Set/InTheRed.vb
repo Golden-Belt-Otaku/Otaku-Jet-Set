@@ -685,8 +685,8 @@
                     End If
                 Else
                     Player3.BackColor = Color.Green
-                        Player3.ForeColor = Color.White
-                    End If
+                    Player3.ForeColor = Color.White
+                End If
             Case 4
                 If Player4.BackColor = Color.Red Or Player4.Visible = False Then
                     If Player5.Visible = True Then
@@ -704,8 +704,8 @@
                     End If
                 Else
                     Player4.BackColor = Color.Green
-                        Player4.ForeColor = Color.White
-                    End If
+                    Player4.ForeColor = Color.White
+                End If
             Case 5
                 If Player5.BackColor = Color.Red Or Player5.Visible = False Then
                     If Player1.Visible = True Then
@@ -726,6 +726,23 @@
                     Player5.ForeColor = Color.White
                 End If
         End Select
+
+        If currentQuestion = 9 Then
+            Round.Stop()
+
+            'set RoundClock to zero
+            RoundClock.Text = "0"
+
+            'set the QuestionsRemaining to 0
+            QuestionsRemaining.Text = "0"
+        ElseIf RoundClock.Text = 0 Then
+            'set the QuestionsRemaining to 0
+            QuestionsRemaining.Text = "0"
+        Else
+            'take one away from the QuestionsRemaining
+            QuestionsRemaining.Text = CInt(QuestionsRemaining.Text) - 1
+        End If
+
     End Sub
 
     Sub Incorrect()
@@ -925,6 +942,9 @@
         If currentQuestion = 9 Then
             Round.Stop()
 
+            'set RoundClock to zero
+            RoundClock.Text = "0"
+
             'set the QuestionsRemaining to 0
             QuestionsRemaining.Text = "0"
         ElseIf RoundClock.Text = 0 Then
@@ -977,11 +997,11 @@
         Else
             Select Case currentRound
                 Case 1
-                    'set the QuestionValue to 100
-                    QuestionValue.Text = "100"
+                    'set the QuestionValue to 75
+                    QuestionValue.Text = "75"
                 Case 2
-                    'set the QuestionValue to 200
-                    QuestionValue.Text = "200"
+                    'set the QuestionValue to 150
+                    QuestionValue.Text = "150"
                 Case 3
                     'set the QuestionValue to 300
                     QuestionValue.Text = "300"

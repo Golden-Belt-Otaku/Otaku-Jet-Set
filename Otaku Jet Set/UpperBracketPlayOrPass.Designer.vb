@@ -26,16 +26,16 @@ Partial Class UpperBracketPlayOrPass
         Me.Player1 = New System.Windows.Forms.Label()
         Me.Player1Score = New System.Windows.Forms.Label()
         Me.Player2Score = New System.Windows.Forms.Label()
-        Me.Button3 = New System.Windows.Forms.Button()
+        Me.LowerBracketFinal = New System.Windows.Forms.Button()
         Me.Player2YenScore = New System.Windows.Forms.Label()
         Me.Player1YenScore = New System.Windows.Forms.Label()
         Me.Player2Yen = New System.Windows.Forms.Label()
         Me.Player1Yen = New System.Windows.Forms.Label()
         Me.PassButton = New System.Windows.Forms.Button()
         Me.PlayButton = New System.Windows.Forms.Button()
-        Me.Button2 = New System.Windows.Forms.Button()
-        Me.Button1 = New System.Windows.Forms.Button()
-        Me.Button4 = New System.Windows.Forms.Button()
+        Me.Choice2 = New System.Windows.Forms.Button()
+        Me.Choice1 = New System.Windows.Forms.Button()
+        Me.StartUpperBracket = New System.Windows.Forms.Button()
         Me.SuspendLayout()
         '
         'Player2
@@ -78,14 +78,15 @@ Partial Class UpperBracketPlayOrPass
         Me.Player2Score.TabIndex = 23
         Me.Player2Score.Text = "0"
         '
-        'Button3
+        'LowerBracketFinal
         '
-        Me.Button3.Location = New System.Drawing.Point(423, 433)
-        Me.Button3.Name = "Button3"
-        Me.Button3.Size = New System.Drawing.Size(211, 23)
-        Me.Button3.TabIndex = 24
-        Me.Button3.Text = "Lower Bracket Final"
-        Me.Button3.UseVisualStyleBackColor = True
+        Me.LowerBracketFinal.Location = New System.Drawing.Point(423, 433)
+        Me.LowerBracketFinal.Name = "LowerBracketFinal"
+        Me.LowerBracketFinal.Size = New System.Drawing.Size(211, 23)
+        Me.LowerBracketFinal.TabIndex = 24
+        Me.LowerBracketFinal.Text = "Lower Bracket Final"
+        Me.LowerBracketFinal.UseVisualStyleBackColor = True
+        Me.LowerBracketFinal.Visible = False
         '
         'Player2YenScore
         '
@@ -145,32 +146,36 @@ Partial Class UpperBracketPlayOrPass
         Me.PlayButton.Text = "Play"
         Me.PlayButton.UseVisualStyleBackColor = True
         '
-        'Button2
+        'Choice2
         '
-        Me.Button2.Location = New System.Drawing.Point(694, 269)
-        Me.Button2.Name = "Button2"
-        Me.Button2.Size = New System.Drawing.Size(267, 76)
-        Me.Button2.TabIndex = 53
-        Me.Button2.Text = "Button2"
-        Me.Button2.UseVisualStyleBackColor = True
+        Me.Choice2.Enabled = False
+        Me.Choice2.Location = New System.Drawing.Point(694, 269)
+        Me.Choice2.Name = "Choice2"
+        Me.Choice2.Size = New System.Drawing.Size(267, 76)
+        Me.Choice2.TabIndex = 53
+        Me.Choice2.Text = "After"
+        Me.Choice2.UseVisualStyleBackColor = True
+        Me.Choice2.Visible = False
         '
-        'Button1
+        'Choice1
         '
-        Me.Button1.Location = New System.Drawing.Point(105, 269)
-        Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(267, 76)
-        Me.Button1.TabIndex = 52
-        Me.Button1.Text = "Button1"
-        Me.Button1.UseVisualStyleBackColor = True
+        Me.Choice1.Enabled = False
+        Me.Choice1.Location = New System.Drawing.Point(105, 269)
+        Me.Choice1.Name = "Choice1"
+        Me.Choice1.Size = New System.Drawing.Size(267, 76)
+        Me.Choice1.TabIndex = 52
+        Me.Choice1.Text = "Before"
+        Me.Choice1.UseVisualStyleBackColor = True
+        Me.Choice1.Visible = False
         '
-        'Button4
+        'StartUpperBracket
         '
-        Me.Button4.Location = New System.Drawing.Point(298, 146)
-        Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(501, 117)
-        Me.Button4.TabIndex = 56
-        Me.Button4.Text = "Start Upper Bracket"
-        Me.Button4.UseVisualStyleBackColor = True
+        Me.StartUpperBracket.Location = New System.Drawing.Point(298, 146)
+        Me.StartUpperBracket.Name = "StartUpperBracket"
+        Me.StartUpperBracket.Size = New System.Drawing.Size(501, 117)
+        Me.StartUpperBracket.TabIndex = 56
+        Me.StartUpperBracket.Text = "Start Upper Bracket"
+        Me.StartUpperBracket.UseVisualStyleBackColor = True
         '
         'UpperBracketPlayOrPass
         '
@@ -179,14 +184,14 @@ Partial Class UpperBracketPlayOrPass
         Me.ClientSize = New System.Drawing.Size(1068, 537)
         Me.Controls.Add(Me.PassButton)
         Me.Controls.Add(Me.PlayButton)
-        Me.Controls.Add(Me.Button2)
-        Me.Controls.Add(Me.Button1)
-        Me.Controls.Add(Me.Button4)
+        Me.Controls.Add(Me.Choice2)
+        Me.Controls.Add(Me.Choice1)
+        Me.Controls.Add(Me.StartUpperBracket)
         Me.Controls.Add(Me.Player2YenScore)
         Me.Controls.Add(Me.Player1YenScore)
         Me.Controls.Add(Me.Player2Yen)
         Me.Controls.Add(Me.Player1Yen)
-        Me.Controls.Add(Me.Button3)
+        Me.Controls.Add(Me.LowerBracketFinal)
         Me.Controls.Add(Me.Player2Score)
         Me.Controls.Add(Me.Player1Score)
         Me.Controls.Add(Me.Player2)
@@ -202,14 +207,14 @@ Partial Class UpperBracketPlayOrPass
     Friend WithEvents Player1 As Label
     Friend WithEvents Player1Score As Label
     Friend WithEvents Player2Score As Label
-    Friend WithEvents Button3 As Button
+    Friend WithEvents LowerBracketFinal As Button
     Friend WithEvents Player2YenScore As Label
     Friend WithEvents Player1YenScore As Label
     Friend WithEvents Player2Yen As Label
     Friend WithEvents Player1Yen As Label
     Friend WithEvents PassButton As Button
     Friend WithEvents PlayButton As Button
-    Friend WithEvents Button2 As Button
-    Friend WithEvents Button1 As Button
-    Friend WithEvents Button4 As Button
+    Friend WithEvents Choice2 As Button
+    Friend WithEvents Choice1 As Button
+    Friend WithEvents StartUpperBracket As Button
 End Class

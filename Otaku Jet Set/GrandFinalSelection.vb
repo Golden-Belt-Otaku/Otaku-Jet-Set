@@ -1,3 +1,59 @@
 ﻿Public Class GrandFinalSelection
 
+    Private Sub SetAButton_Click(sender As Object, e As EventArgs) Handles SetAButton.Click
+        'load up Grand Final Board with Set A
+        GrandFinalBoard.GrandFinal(0) = 3
+        GrandFinalBoard.GrandFinal(1) = 2
+        GrandFinalBoard.GrandFinal(2) = 9
+        GrandFinalBoard.GrandFinal(3) = 5
+        GrandFinalBoard.GrandFinal(4) = 4
+        GrandFinalBoard.GrandFinal(5) = 7
+        GrandFinalBoard.GrandFinal(6) = 1
+        GrandFinalBoard.GrandFinal(7) = 6
+        GrandFinalBoard.GrandFinal(8) = 8
+
+        'show the Grand Final Board
+        GrandFinalBoard.Show()
+
+        'hide the selection form
+        Me.Hide()
+    End Sub
+
+    Private Sub SetBButton_Click(sender As Object, e As EventArgs) Handles SetBButton.Click
+        'load up Grand Final Board with Set B
+        GrandFinalBoard.GrandFinal(0) = 7
+        GrandFinalBoard.GrandFinal(1) = 2
+        GrandFinalBoard.GrandFinal(2) = 5
+        GrandFinalBoard.GrandFinal(3) = 1
+        GrandFinalBoard.GrandFinal(4) = 6
+        GrandFinalBoard.GrandFinal(5) = 9
+        GrandFinalBoard.GrandFinal(6) = 4
+        GrandFinalBoard.GrandFinal(7) = 3
+        GrandFinalBoard.GrandFinal(8) = 8
+
+        'show the Grand Final Board
+        GrandFinalBoard.Show()
+
+        'hide the selection form
+        Me.Hide()
+    End Sub
+
+    Private Sub SetCButton_Click(sender As Object, e As EventArgs) Handles SetCButton.Click
+        'load up Grand Final Board with Set C
+        GrandFinalBoard.GrandFinal(0) = 4
+        GrandFinalBoard.GrandFinal(1) = 1
+        GrandFinalBoard.GrandFinal(2) = 9
+        GrandFinalBoard.GrandFinal(3) = 3
+        GrandFinalBoard.GrandFinal(4) = 2
+        GrandFinalBoard.GrandFinal(5) = 6
+        GrandFinalBoard.GrandFinal(6) = 5
+        GrandFinalBoard.GrandFinal(7) = 7
+        GrandFinalBoard.GrandFinal(8) = 8
+
+        'show the Grand Final Board
+        GrandFinalBoard.Show()
+
+        'hide the selection form
+        Me.Hide()
+    End Sub
 End Class

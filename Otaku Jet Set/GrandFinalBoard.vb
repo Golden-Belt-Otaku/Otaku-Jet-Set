@@ -1,5 +1,3 @@
 ﻿Public Class GrandFinalBoard
-    Private Sub MasterButton_Click(sender As Object, e As EventArgs) Handles MasterButton.Click
-
-    End Sub
+    Friend GrandFinal(9) As Integer
 End Class

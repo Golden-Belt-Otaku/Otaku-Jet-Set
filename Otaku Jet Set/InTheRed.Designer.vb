@@ -346,9 +346,9 @@ Partial Class InTheRed
         Me.QuestionsRemaining.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.QuestionsRemaining.Location = New System.Drawing.Point(319, 9)
         Me.QuestionsRemaining.Name = "QuestionsRemaining"
-        Me.QuestionsRemaining.Size = New System.Drawing.Size(47, 33)
+        Me.QuestionsRemaining.Size = New System.Drawing.Size(31, 33)
         Me.QuestionsRemaining.TabIndex = 51
-        Me.QuestionsRemaining.Text = "12"
+        Me.QuestionsRemaining.Text = "9"
         '
         'Choice1
         '

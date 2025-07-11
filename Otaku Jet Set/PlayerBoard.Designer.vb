@@ -61,6 +61,8 @@ Partial Class PlayerBoard
         Me.Label5 = New System.Windows.Forms.Label()
         Me.Label6 = New System.Windows.Forms.Label()
         Me.Label7 = New System.Windows.Forms.Label()
+        Me.Label8 = New System.Windows.Forms.Label()
+        Me.Label9 = New System.Windows.Forms.Label()
         Me.SuspendLayout()
         '
         'Player5Score
@@ -470,12 +472,35 @@ Partial Class PlayerBoard
         Me.Label7.Text = "Player 1"
         Me.Label7.Visible = False
         '
+        'Label8
+        '
+        Me.Label8.AutoSize = True
+        Me.Label8.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label8.Location = New System.Drawing.Point(865, 401)
+        Me.Label8.Name = "Label8"
+        Me.Label8.Size = New System.Drawing.Size(31, 33)
+        Me.Label8.TabIndex = 92
+        Me.Label8.Text = "0"
+        Me.Label8.Visible = False
+        '
+        'Label9
+        '
+        Me.Label9.AutoSize = True
+        Me.Label9.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label9.Location = New System.Drawing.Point(261, 401)
+        Me.Label9.Name = "Label9"
+        Me.Label9.Size = New System.Drawing.Size(31, 33)
+        Me.Label9.TabIndex = 91
+        Me.Label9.Text = "0"
+        Me.Label9.Visible = False
+        '
         'PlayerBoard
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1008, 537)
         Me.ControlBox = False
+        Me.Controls.Add(Me.Label9)
         Me.Controls.Add(Me.Topic9)
         Me.Controls.Add(Me.Topic8)
         Me.Controls.Add(Me.Topic7)
@@ -515,6 +540,7 @@ Partial Class PlayerBoard
         Me.Controls.Add(Me.Label5)
         Me.Controls.Add(Me.Label6)
         Me.Controls.Add(Me.Label7)
+        Me.Controls.Add(Me.Label8)
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "PlayerBoard"
@@ -563,4 +589,6 @@ Partial Class PlayerBoard
     Friend WithEvents Label5 As Label
     Friend WithEvents Label6 As Label
     Friend WithEvents Label7 As Label
+    Friend WithEvents Label8 As Label
+    Friend WithEvents Label9 As Label
 End Class
