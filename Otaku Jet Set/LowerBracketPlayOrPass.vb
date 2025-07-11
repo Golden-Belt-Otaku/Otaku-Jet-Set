@@ -18,6 +18,16 @@
         'set up the first choices for the final round
         Choice1.Text = "January 6, 2006"
         Choice2.Text = "January 6, 2007"
+        PlayerBoard.Topic4.Text = Choice1.Text
+        PlayerBoard.Topic5.Text = Choice2.Text
+
+        'load up the upper bracket players
+        PlayerBoard.Player1Final.Text = Player1.Text
+        PlayerBoard.Player1YenScore.Text = Player1YenScore.Text
+        PlayerBoard.Player2Final.Text = Player2.Text
+        PlayerBoard.Player2YenScore.Text = Player2YenScore.Text
+        PlayerBoard.Player1FinalScore.Text = "0"
+        PlayerBoard.Player2FinalScore.Text = "0"
 
         'set the control to the first player
         control = Player1.Text
@@ -267,6 +277,9 @@
                     Choice2.Text = "April 1, 2017"
             End Select
 
+            PlayerBoard.Topic4.Text = Choice1.Text
+            PlayerBoard.Topic5.Text = Choice2.Text
+
             'reenable the play and pass buttons
             PlayButton.Enabled = True
             PassButton.Enabled = True
@@ -482,6 +495,9 @@
                     Choice1.Text = "April 1, 2007"
                     Choice2.Text = "April 1, 2017"
             End Select
+
+            PlayerBoard.Topic4.Text = Choice1.Text
+            PlayerBoard.Topic5.Text = Choice2.Text
 
             'reenable the play and pass buttons
             PlayButton.Enabled = True

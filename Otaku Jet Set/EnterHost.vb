@@ -15,6 +15,13 @@
         PlayerBoard.Player3.Text = Player3.Text
         PlayerBoard.Player4.Text = Player4.Text
         PlayerBoard.Player5.Text = Player5.Text
+
+        'show PlayerBoard Names
+        PlayerBoard.Player1.Visible = True
+        PlayerBoard.Player2.Visible = True
+        PlayerBoard.Player3.Visible = True
+        PlayerBoard.Player4.Visible = True
+        PlayerBoard.Player5.Visible = True
     End Sub
 
     Private Sub StartRound1_Click(sender As Object, e As EventArgs) Handles StartRound1.Click

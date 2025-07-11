@@ -14,6 +14,54 @@
         UpperBracketFinal(4) = "After"
         UpperBracketFinal(5) = "After"
         UpperBracketFinal(6) = "After"
+
+        'hide the In the Red Round
+        PlayerBoard.QuestionsRemaining.Visible = False
+        PlayerBoard.QuestionValue.Visible = False
+        PlayerBoard.Player1Score.Visible = False
+        PlayerBoard.Player2Score.Visible = False
+        PlayerBoard.Player3Score.Visible = False
+        PlayerBoard.Player4Score.Visible = False
+        PlayerBoard.Player5Score.Visible = False
+        PlayerBoard.Player1Yen.Visible = False
+        PlayerBoard.Player2Yen.Visible = False
+        PlayerBoard.Player3Yen.Visible = False
+        PlayerBoard.Player4Yen.Visible = False
+        PlayerBoard.Player5Yen.Visible = False
+        PlayerBoard.QuestionSec.Visible = False
+        PlayerBoard.QuestionPoint.Visible = False
+        PlayerBoard.QuestionTenths.Visible = False
+        PlayerBoard.QuestionValueYen.Visible = False
+        PlayerBoard.RoundClock.Visible = False
+        PlayerBoard.Topic1.Visible = False
+        PlayerBoard.Topic2.Visible = False
+        PlayerBoard.Topic3.Visible = False
+        PlayerBoard.Topic4.Visible = False
+        PlayerBoard.Topic5.Visible = False
+        PlayerBoard.Topic6.Visible = False
+        PlayerBoard.Topic7.Visible = False
+        PlayerBoard.Topic8.Visible = False
+        PlayerBoard.Topic9.Visible = False
+
+        'load up the upper bracket players
+        PlayerBoard.Player1Final.Text = Player1.Text
+        PlayerBoard.Player1YenScore.Text = Player1YenScore.Text
+        PlayerBoard.Player2Final.Text = Player2.Text
+        PlayerBoard.Player2YenScore.Text = Player2YenScore.Text
+        PlayerBoard.Player1Final.Visible = True
+        PlayerBoard.Player2Final.Visible = True
+        PlayerBoard.Player1FinalScore.Visible = True
+        PlayerBoard.Player2FinalScore.Visible = True
+        PlayerBoard.Player1YenScore.Visible = True
+        PlayerBoard.Player2YenScore.Visible = True
+        PlayerBoard.Player1YenFinal.Visible = True
+        PlayerBoard.Player2YenFinal.Visible = True
+
+        'load the upper bracket choices
+        PlayerBoard.Topic4.Text = "Before"
+        PlayerBoard.Topic6.Text = "After"
+        PlayerBoard.Topic4.Visible = True
+        PlayerBoard.Topic6.Visible = True
     End Sub
 
     Private Sub StartUpperBracket_Click(sender As Object, e As EventArgs) Handles StartUpperBracket.Click

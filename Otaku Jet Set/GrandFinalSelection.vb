@@ -1,4 +1,22 @@
 ﻿Public Class GrandFinalSelection
+    Private Sub GrandFinalSelection_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        'setup playerboard
+        PlayerBoard.Topic4.Visible = False
+        PlayerBoard.Topic6.Visible = False
+
+        PlayerBoard.Player1Final.Visible = False
+        PlayerBoard.Player2Final.Visible = False
+        PlayerBoard.Player1FinalScore.Visible = False
+        PlayerBoard.Player2FinalScore.Visible = False
+        PlayerBoard.Player1YenScore.Visible = False
+        PlayerBoard.Player2YenScore.Visible = False
+        PlayerBoard.Player1YenFinal.Visible = False
+        PlayerBoard.Player2YenFinal.Visible = False
+
+        PlayerBoard.Player1FinalScore.Text = "0"
+        PlayerBoard.Player2FinalScore.Text = "0"
+
+    End Sub
 
     Private Sub SetAButton_Click(sender As Object, e As EventArgs) Handles SetAButton.Click
         'load up Grand Final Board with Set A
@@ -56,4 +74,5 @@
         'hide the selection form
         Me.Hide()
     End Sub
+
 End Class

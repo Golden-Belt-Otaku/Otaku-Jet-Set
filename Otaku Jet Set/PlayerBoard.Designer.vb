@@ -37,7 +37,7 @@ Partial Class PlayerBoard
         Me.Player3 = New System.Windows.Forms.Label()
         Me.Player2 = New System.Windows.Forms.Label()
         Me.Player1 = New System.Windows.Forms.Label()
-        Me.Label1 = New System.Windows.Forms.Label()
+        Me.QuestionsRemaining = New System.Windows.Forms.Label()
         Me.QuestionValue = New System.Windows.Forms.Label()
         Me.QuestionValueYen = New System.Windows.Forms.Label()
         Me.QuestionPoint = New System.Windows.Forms.Label()
@@ -55,14 +55,33 @@ Partial Class PlayerBoard
         Me.Topic1 = New System.Windows.Forms.Label()
         Me.Player2YenScore = New System.Windows.Forms.Label()
         Me.Player1YenScore = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.Label3 = New System.Windows.Forms.Label()
+        Me.Player2YenFinal = New System.Windows.Forms.Label()
+        Me.Player1YenFinal = New System.Windows.Forms.Label()
         Me.Player2FinalScore = New System.Windows.Forms.Label()
         Me.Player1FinalScore = New System.Windows.Forms.Label()
-        Me.Label6 = New System.Windows.Forms.Label()
-        Me.Label7 = New System.Windows.Forms.Label()
+        Me.Player2Final = New System.Windows.Forms.Label()
+        Me.Player1Final = New System.Windows.Forms.Label()
         Me.Label8 = New System.Windows.Forms.Label()
         Me.Label9 = New System.Windows.Forms.Label()
+        Me.Final1 = New System.Windows.Forms.Label()
+        Me.Final2 = New System.Windows.Forms.Label()
+        Me.Final3 = New System.Windows.Forms.Label()
+        Me.Final4 = New System.Windows.Forms.Label()
+        Me.Final5 = New System.Windows.Forms.Label()
+        Me.Final6 = New System.Windows.Forms.Label()
+        Me.Final7 = New System.Windows.Forms.Label()
+        Me.Final8 = New System.Windows.Forms.Label()
+        Me.Final9 = New System.Windows.Forms.Label()
+        Me.Language1 = New System.Windows.Forms.Label()
+        Me.Language2 = New System.Windows.Forms.Label()
+        Me.Language3 = New System.Windows.Forms.Label()
+        Me.Colin = New System.Windows.Forms.Label()
+        Me.Point = New System.Windows.Forms.Label()
+        Me.Thousandths = New System.Windows.Forms.Label()
+        Me.Hundardths = New System.Windows.Forms.Label()
+        Me.Tenths = New System.Windows.Forms.Label()
+        Me.Seconds = New System.Windows.Forms.Label()
+        Me.Mintunes = New System.Windows.Forms.Label()
         Me.SuspendLayout()
         '
         'Player5Score
@@ -74,6 +93,7 @@ Partial Class PlayerBoard
         Me.Player5Score.Size = New System.Drawing.Size(31, 33)
         Me.Player5Score.TabIndex = 65
         Me.Player5Score.Text = "0"
+        Me.Player5Score.Visible = False
         '
         'Player4Score
         '
@@ -84,6 +104,7 @@ Partial Class PlayerBoard
         Me.Player4Score.Size = New System.Drawing.Size(31, 33)
         Me.Player4Score.TabIndex = 64
         Me.Player4Score.Text = "0"
+        Me.Player4Score.Visible = False
         '
         'Player3Score
         '
@@ -94,6 +115,7 @@ Partial Class PlayerBoard
         Me.Player3Score.Size = New System.Drawing.Size(31, 33)
         Me.Player3Score.TabIndex = 63
         Me.Player3Score.Text = "0"
+        Me.Player3Score.Visible = False
         '
         'Player2Score
         '
@@ -104,6 +126,7 @@ Partial Class PlayerBoard
         Me.Player2Score.Size = New System.Drawing.Size(31, 33)
         Me.Player2Score.TabIndex = 62
         Me.Player2Score.Text = "0"
+        Me.Player2Score.Visible = False
         '
         'Player1Score
         '
@@ -114,6 +137,7 @@ Partial Class PlayerBoard
         Me.Player1Score.Size = New System.Drawing.Size(31, 33)
         Me.Player1Score.TabIndex = 61
         Me.Player1Score.Text = "0"
+        Me.Player1Score.Visible = False
         '
         'Player5Yen
         '
@@ -124,6 +148,7 @@ Partial Class PlayerBoard
         Me.Player5Yen.Size = New System.Drawing.Size(31, 33)
         Me.Player5Yen.TabIndex = 60
         Me.Player5Yen.Text = "¥"
+        Me.Player5Yen.Visible = False
         '
         'Player4Yen
         '
@@ -134,6 +159,7 @@ Partial Class PlayerBoard
         Me.Player4Yen.Size = New System.Drawing.Size(31, 33)
         Me.Player4Yen.TabIndex = 59
         Me.Player4Yen.Text = "¥"
+        Me.Player4Yen.Visible = False
         '
         'Player3Yen
         '
@@ -144,6 +170,7 @@ Partial Class PlayerBoard
         Me.Player3Yen.Size = New System.Drawing.Size(31, 33)
         Me.Player3Yen.TabIndex = 58
         Me.Player3Yen.Text = "¥"
+        Me.Player3Yen.Visible = False
         '
         'Player2Yen
         '
@@ -154,6 +181,7 @@ Partial Class PlayerBoard
         Me.Player2Yen.Size = New System.Drawing.Size(31, 33)
         Me.Player2Yen.TabIndex = 57
         Me.Player2Yen.Text = "¥"
+        Me.Player2Yen.Visible = False
         '
         'Player1Yen
         '
@@ -164,6 +192,7 @@ Partial Class PlayerBoard
         Me.Player1Yen.Size = New System.Drawing.Size(31, 33)
         Me.Player1Yen.TabIndex = 56
         Me.Player1Yen.Text = "¥"
+        Me.Player1Yen.Visible = False
         '
         'Player5
         '
@@ -174,6 +203,7 @@ Partial Class PlayerBoard
         Me.Player5.Size = New System.Drawing.Size(122, 33)
         Me.Player5.TabIndex = 55
         Me.Player5.Text = "Player 5"
+        Me.Player5.Visible = False
         '
         'Player4
         '
@@ -184,6 +214,7 @@ Partial Class PlayerBoard
         Me.Player4.Size = New System.Drawing.Size(122, 33)
         Me.Player4.TabIndex = 54
         Me.Player4.Text = "Player 4"
+        Me.Player4.Visible = False
         '
         'Player3
         '
@@ -194,6 +225,7 @@ Partial Class PlayerBoard
         Me.Player3.Size = New System.Drawing.Size(122, 33)
         Me.Player3.TabIndex = 53
         Me.Player3.Text = "Player 3"
+        Me.Player3.Visible = False
         '
         'Player2
         '
@@ -204,6 +236,7 @@ Partial Class PlayerBoard
         Me.Player2.Size = New System.Drawing.Size(122, 33)
         Me.Player2.TabIndex = 52
         Me.Player2.Text = "Player 2"
+        Me.Player2.Visible = False
         '
         'Player1
         '
@@ -214,16 +247,18 @@ Partial Class PlayerBoard
         Me.Player1.Size = New System.Drawing.Size(122, 33)
         Me.Player1.TabIndex = 51
         Me.Player1.Text = "Player 1"
+        Me.Player1.Visible = False
         '
-        'Label1
+        'QuestionsRemaining
         '
-        Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(212, 20)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(47, 33)
-        Me.Label1.TabIndex = 72
-        Me.Label1.Text = "12"
+        Me.QuestionsRemaining.AutoSize = True
+        Me.QuestionsRemaining.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.QuestionsRemaining.Location = New System.Drawing.Point(212, 20)
+        Me.QuestionsRemaining.Name = "QuestionsRemaining"
+        Me.QuestionsRemaining.Size = New System.Drawing.Size(31, 33)
+        Me.QuestionsRemaining.TabIndex = 72
+        Me.QuestionsRemaining.Text = "9"
+        Me.QuestionsRemaining.Visible = False
         '
         'QuestionValue
         '
@@ -234,6 +269,7 @@ Partial Class PlayerBoard
         Me.QuestionValue.Size = New System.Drawing.Size(47, 33)
         Me.QuestionValue.TabIndex = 71
         Me.QuestionValue.Text = "25"
+        Me.QuestionValue.Visible = False
         '
         'QuestionValueYen
         '
@@ -244,6 +280,7 @@ Partial Class PlayerBoard
         Me.QuestionValueYen.Size = New System.Drawing.Size(31, 33)
         Me.QuestionValueYen.TabIndex = 70
         Me.QuestionValueYen.Text = "¥"
+        Me.QuestionValueYen.Visible = False
         '
         'QuestionPoint
         '
@@ -254,6 +291,7 @@ Partial Class PlayerBoard
         Me.QuestionPoint.Size = New System.Drawing.Size(23, 33)
         Me.QuestionPoint.TabIndex = 69
         Me.QuestionPoint.Text = "."
+        Me.QuestionPoint.Visible = False
         '
         'QuestionTenths
         '
@@ -264,6 +302,7 @@ Partial Class PlayerBoard
         Me.QuestionTenths.Size = New System.Drawing.Size(31, 33)
         Me.QuestionTenths.TabIndex = 68
         Me.QuestionTenths.Text = "0"
+        Me.QuestionTenths.Visible = False
         '
         'QuestionSec
         '
@@ -274,6 +313,7 @@ Partial Class PlayerBoard
         Me.QuestionSec.Size = New System.Drawing.Size(31, 33)
         Me.QuestionSec.TabIndex = 67
         Me.QuestionSec.Text = "5"
+        Me.QuestionSec.Visible = False
         '
         'RoundClock
         '
@@ -284,6 +324,7 @@ Partial Class PlayerBoard
         Me.RoundClock.Size = New System.Drawing.Size(47, 33)
         Me.RoundClock.TabIndex = 66
         Me.RoundClock.Text = "60"
+        Me.RoundClock.Visible = False
         '
         'Topic9
         '
@@ -300,7 +341,7 @@ Partial Class PlayerBoard
         '
         Me.Topic8.AutoSize = True
         Me.Topic8.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Topic8.Location = New System.Drawing.Point(451, 293)
+        Me.Topic8.Location = New System.Drawing.Point(455, 293)
         Me.Topic8.Name = "Topic8"
         Me.Topic8.Size = New System.Drawing.Size(102, 33)
         Me.Topic8.TabIndex = 80
@@ -406,27 +447,27 @@ Partial Class PlayerBoard
         Me.Player1YenScore.Text = "0"
         Me.Player1YenScore.Visible = False
         '
-        'Label2
+        'Player2YenFinal
         '
-        Me.Label2.AutoSize = True
-        Me.Label2.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.Location = New System.Drawing.Point(722, 462)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(31, 33)
-        Me.Label2.TabIndex = 88
-        Me.Label2.Text = "¥"
-        Me.Label2.Visible = False
+        Me.Player2YenFinal.AutoSize = True
+        Me.Player2YenFinal.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player2YenFinal.Location = New System.Drawing.Point(722, 462)
+        Me.Player2YenFinal.Name = "Player2YenFinal"
+        Me.Player2YenFinal.Size = New System.Drawing.Size(31, 33)
+        Me.Player2YenFinal.TabIndex = 88
+        Me.Player2YenFinal.Text = "¥"
+        Me.Player2YenFinal.Visible = False
         '
-        'Label3
+        'Player1YenFinal
         '
-        Me.Label3.AutoSize = True
-        Me.Label3.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.Location = New System.Drawing.Point(171, 462)
-        Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(31, 33)
-        Me.Label3.TabIndex = 87
-        Me.Label3.Text = "¥"
-        Me.Label3.Visible = False
+        Me.Player1YenFinal.AutoSize = True
+        Me.Player1YenFinal.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player1YenFinal.Location = New System.Drawing.Point(171, 462)
+        Me.Player1YenFinal.Name = "Player1YenFinal"
+        Me.Player1YenFinal.Size = New System.Drawing.Size(31, 33)
+        Me.Player1YenFinal.TabIndex = 87
+        Me.Player1YenFinal.Text = "¥"
+        Me.Player1YenFinal.Visible = False
         '
         'Player2FinalScore
         '
@@ -450,27 +491,27 @@ Partial Class PlayerBoard
         Me.Player1FinalScore.Text = "0"
         Me.Player1FinalScore.Visible = False
         '
-        'Label6
+        'Player2Final
         '
-        Me.Label6.AutoSize = True
-        Me.Label6.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label6.Location = New System.Drawing.Point(701, 401)
-        Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(122, 33)
-        Me.Label6.TabIndex = 83
-        Me.Label6.Text = "Player 2"
-        Me.Label6.Visible = False
+        Me.Player2Final.AutoSize = True
+        Me.Player2Final.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player2Final.Location = New System.Drawing.Point(701, 401)
+        Me.Player2Final.Name = "Player2Final"
+        Me.Player2Final.Size = New System.Drawing.Size(122, 33)
+        Me.Player2Final.TabIndex = 83
+        Me.Player2Final.Text = "Player 2"
+        Me.Player2Final.Visible = False
         '
-        'Label7
+        'Player1Final
         '
-        Me.Label7.AutoSize = True
-        Me.Label7.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label7.Location = New System.Drawing.Point(133, 401)
-        Me.Label7.Name = "Label7"
-        Me.Label7.Size = New System.Drawing.Size(122, 33)
-        Me.Label7.TabIndex = 82
-        Me.Label7.Text = "Player 1"
-        Me.Label7.Visible = False
+        Me.Player1Final.AutoSize = True
+        Me.Player1Final.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player1Final.Location = New System.Drawing.Point(133, 401)
+        Me.Player1Final.Name = "Player1Final"
+        Me.Player1Final.Size = New System.Drawing.Size(122, 33)
+        Me.Player1Final.TabIndex = 82
+        Me.Player1Final.Text = "Player 1"
+        Me.Player1Final.Visible = False
         '
         'Label8
         '
@@ -494,12 +535,240 @@ Partial Class PlayerBoard
         Me.Label9.Text = "0"
         Me.Label9.Visible = False
         '
+        'Final1
+        '
+        Me.Final1.AutoSize = True
+        Me.Final1.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Final1.Location = New System.Drawing.Point(194, 110)
+        Me.Final1.Name = "Final1"
+        Me.Final1.Size = New System.Drawing.Size(31, 33)
+        Me.Final1.TabIndex = 93
+        Me.Final1.Text = "1"
+        Me.Final1.Visible = False
+        '
+        'Final2
+        '
+        Me.Final2.AutoSize = True
+        Me.Final2.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Final2.Location = New System.Drawing.Point(491, 110)
+        Me.Final2.Name = "Final2"
+        Me.Final2.Size = New System.Drawing.Size(31, 33)
+        Me.Final2.TabIndex = 94
+        Me.Final2.Text = "2"
+        Me.Final2.Visible = False
+        '
+        'Final3
+        '
+        Me.Final3.AutoSize = True
+        Me.Final3.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Final3.Location = New System.Drawing.Point(750, 110)
+        Me.Final3.Name = "Final3"
+        Me.Final3.Size = New System.Drawing.Size(31, 33)
+        Me.Final3.TabIndex = 95
+        Me.Final3.Text = "3"
+        Me.Final3.Visible = False
+        '
+        'Final4
+        '
+        Me.Final4.AutoSize = True
+        Me.Final4.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Final4.Location = New System.Drawing.Point(194, 205)
+        Me.Final4.Name = "Final4"
+        Me.Final4.Size = New System.Drawing.Size(31, 33)
+        Me.Final4.TabIndex = 96
+        Me.Final4.Text = "4"
+        Me.Final4.Visible = False
+        '
+        'Final5
+        '
+        Me.Final5.AutoSize = True
+        Me.Final5.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Final5.Location = New System.Drawing.Point(491, 205)
+        Me.Final5.Name = "Final5"
+        Me.Final5.Size = New System.Drawing.Size(31, 33)
+        Me.Final5.TabIndex = 97
+        Me.Final5.Text = "5"
+        Me.Final5.Visible = False
+        '
+        'Final6
+        '
+        Me.Final6.AutoSize = True
+        Me.Final6.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Final6.Location = New System.Drawing.Point(750, 205)
+        Me.Final6.Name = "Final6"
+        Me.Final6.Size = New System.Drawing.Size(31, 33)
+        Me.Final6.TabIndex = 98
+        Me.Final6.Text = "6"
+        Me.Final6.Visible = False
+        '
+        'Final7
+        '
+        Me.Final7.AutoSize = True
+        Me.Final7.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Final7.Location = New System.Drawing.Point(194, 293)
+        Me.Final7.Name = "Final7"
+        Me.Final7.Size = New System.Drawing.Size(31, 33)
+        Me.Final7.TabIndex = 99
+        Me.Final7.Text = "7"
+        Me.Final7.Visible = False
+        '
+        'Final8
+        '
+        Me.Final8.AutoSize = True
+        Me.Final8.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Final8.Location = New System.Drawing.Point(491, 293)
+        Me.Final8.Name = "Final8"
+        Me.Final8.Size = New System.Drawing.Size(31, 33)
+        Me.Final8.TabIndex = 100
+        Me.Final8.Text = "8"
+        Me.Final8.Visible = False
+        '
+        'Final9
+        '
+        Me.Final9.AutoSize = True
+        Me.Final9.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Final9.Location = New System.Drawing.Point(755, 293)
+        Me.Final9.Name = "Final9"
+        Me.Final9.Size = New System.Drawing.Size(31, 33)
+        Me.Final9.TabIndex = 101
+        Me.Final9.Text = "9"
+        Me.Final9.Visible = False
+        '
+        'Language1
+        '
+        Me.Language1.AutoSize = True
+        Me.Language1.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Language1.Location = New System.Drawing.Point(208, 346)
+        Me.Language1.Name = "Language1"
+        Me.Language1.Size = New System.Drawing.Size(111, 33)
+        Me.Language1.TabIndex = 102
+        Me.Language1.Text = "English"
+        Me.Language1.Visible = False
+        '
+        'Language2
+        '
+        Me.Language2.AutoSize = True
+        Me.Language2.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Language2.Location = New System.Drawing.Point(451, 346)
+        Me.Language2.Name = "Language2"
+        Me.Language2.Size = New System.Drawing.Size(141, 33)
+        Me.Language2.TabIndex = 103
+        Me.Language2.Text = "Japanese"
+        Me.Language2.Visible = False
+        '
+        'Language3
+        '
+        Me.Language3.AutoSize = True
+        Me.Language3.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Language3.Location = New System.Drawing.Point(701, 346)
+        Me.Language3.Name = "Language3"
+        Me.Language3.Size = New System.Drawing.Size(121, 33)
+        Me.Language3.TabIndex = 104
+        Me.Language3.Text = "Russain"
+        Me.Language3.Visible = False
+        '
+        'Colin
+        '
+        Me.Colin.AutoSize = True
+        Me.Colin.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Colin.Location = New System.Drawing.Point(441, 20)
+        Me.Colin.Name = "Colin"
+        Me.Colin.Size = New System.Drawing.Size(23, 33)
+        Me.Colin.TabIndex = 111
+        Me.Colin.Text = ":"
+        Me.Colin.Visible = False
+        '
+        'Point
+        '
+        Me.Point.AutoSize = True
+        Me.Point.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Point.Location = New System.Drawing.Point(503, 20)
+        Me.Point.Name = "Point"
+        Me.Point.Size = New System.Drawing.Size(23, 33)
+        Me.Point.TabIndex = 110
+        Me.Point.Text = "."
+        Me.Point.Visible = False
+        '
+        'Thousandths
+        '
+        Me.Thousandths.AutoSize = True
+        Me.Thousandths.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Thousandths.Location = New System.Drawing.Point(570, 20)
+        Me.Thousandths.Name = "Thousandths"
+        Me.Thousandths.Size = New System.Drawing.Size(31, 33)
+        Me.Thousandths.TabIndex = 109
+        Me.Thousandths.Text = "0"
+        Me.Thousandths.Visible = False
+        '
+        'Hundardths
+        '
+        Me.Hundardths.AutoSize = True
+        Me.Hundardths.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Hundardths.Location = New System.Drawing.Point(547, 20)
+        Me.Hundardths.Name = "Hundardths"
+        Me.Hundardths.Size = New System.Drawing.Size(31, 33)
+        Me.Hundardths.TabIndex = 108
+        Me.Hundardths.Text = "0"
+        Me.Hundardths.Visible = False
+        '
+        'Tenths
+        '
+        Me.Tenths.AutoSize = True
+        Me.Tenths.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Tenths.Location = New System.Drawing.Point(521, 20)
+        Me.Tenths.Name = "Tenths"
+        Me.Tenths.Size = New System.Drawing.Size(31, 33)
+        Me.Tenths.TabIndex = 107
+        Me.Tenths.Text = "0"
+        Me.Tenths.Visible = False
+        '
+        'Seconds
+        '
+        Me.Seconds.AutoSize = True
+        Me.Seconds.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Seconds.Location = New System.Drawing.Point(459, 20)
+        Me.Seconds.Name = "Seconds"
+        Me.Seconds.Size = New System.Drawing.Size(47, 33)
+        Me.Seconds.TabIndex = 106
+        Me.Seconds.Text = "00"
+        Me.Seconds.Visible = False
+        '
+        'Mintunes
+        '
+        Me.Mintunes.AutoSize = True
+        Me.Mintunes.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Mintunes.Location = New System.Drawing.Point(402, 20)
+        Me.Mintunes.Name = "Mintunes"
+        Me.Mintunes.Size = New System.Drawing.Size(47, 33)
+        Me.Mintunes.TabIndex = 105
+        Me.Mintunes.Text = "12"
+        Me.Mintunes.Visible = False
+        '
         'PlayerBoard
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1008, 537)
         Me.ControlBox = False
+        Me.Controls.Add(Me.Colin)
+        Me.Controls.Add(Me.Point)
+        Me.Controls.Add(Me.Thousandths)
+        Me.Controls.Add(Me.Hundardths)
+        Me.Controls.Add(Me.Tenths)
+        Me.Controls.Add(Me.Seconds)
+        Me.Controls.Add(Me.Mintunes)
+        Me.Controls.Add(Me.Language3)
+        Me.Controls.Add(Me.Language2)
+        Me.Controls.Add(Me.Language1)
+        Me.Controls.Add(Me.Final9)
+        Me.Controls.Add(Me.Final8)
+        Me.Controls.Add(Me.Final7)
+        Me.Controls.Add(Me.Final6)
+        Me.Controls.Add(Me.Final5)
+        Me.Controls.Add(Me.Final4)
+        Me.Controls.Add(Me.Final3)
+        Me.Controls.Add(Me.Final2)
+        Me.Controls.Add(Me.Final1)
         Me.Controls.Add(Me.Player2)
         Me.Controls.Add(Me.Topic9)
         Me.Controls.Add(Me.Topic8)
@@ -507,10 +776,9 @@ Partial Class PlayerBoard
         Me.Controls.Add(Me.Topic6)
         Me.Controls.Add(Me.Topic5)
         Me.Controls.Add(Me.Topic4)
-        Me.Controls.Add(Me.Topic3)
         Me.Controls.Add(Me.Topic2)
         Me.Controls.Add(Me.Topic1)
-        Me.Controls.Add(Me.Label1)
+        Me.Controls.Add(Me.QuestionsRemaining)
         Me.Controls.Add(Me.QuestionValue)
         Me.Controls.Add(Me.QuestionValueYen)
         Me.Controls.Add(Me.QuestionPoint)
@@ -532,15 +800,16 @@ Partial Class PlayerBoard
         Me.Controls.Add(Me.Player1)
         Me.Controls.Add(Me.Player2YenScore)
         Me.Controls.Add(Me.Player1YenScore)
-        Me.Controls.Add(Me.Label2)
-        Me.Controls.Add(Me.Label3)
+        Me.Controls.Add(Me.Player2YenFinal)
+        Me.Controls.Add(Me.Player1YenFinal)
         Me.Controls.Add(Me.Player1FinalScore)
-        Me.Controls.Add(Me.Label6)
-        Me.Controls.Add(Me.Label7)
+        Me.Controls.Add(Me.Player2Final)
+        Me.Controls.Add(Me.Player1Final)
         Me.Controls.Add(Me.Label9)
         Me.Controls.Add(Me.Player5)
         Me.Controls.Add(Me.Player2FinalScore)
         Me.Controls.Add(Me.Label8)
+        Me.Controls.Add(Me.Topic3)
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "PlayerBoard"
@@ -565,7 +834,7 @@ Partial Class PlayerBoard
     Friend WithEvents Player3 As Label
     Friend WithEvents Player2 As Label
     Friend WithEvents Player1 As Label
-    Friend WithEvents Label1 As Label
+    Friend WithEvents QuestionsRemaining As Label
     Friend WithEvents QuestionValue As Label
     Friend WithEvents QuestionValueYen As Label
     Friend WithEvents QuestionPoint As Label
@@ -583,12 +852,31 @@ Partial Class PlayerBoard
     Friend WithEvents Topic1 As Label
     Friend WithEvents Player2YenScore As Label
     Friend WithEvents Player1YenScore As Label
-    Friend WithEvents Label2 As Label
-    Friend WithEvents Label3 As Label
+    Friend WithEvents Player2YenFinal As Label
+    Friend WithEvents Player1YenFinal As Label
     Friend WithEvents Player2FinalScore As Label
     Friend WithEvents Player1FinalScore As Label
-    Friend WithEvents Label6 As Label
-    Friend WithEvents Label7 As Label
+    Friend WithEvents Player2Final As Label
+    Friend WithEvents Player1Final As Label
     Friend WithEvents Label8 As Label
     Friend WithEvents Label9 As Label
+    Friend WithEvents Final1 As Label
+    Friend WithEvents Final2 As Label
+    Friend WithEvents Final3 As Label
+    Friend WithEvents Final4 As Label
+    Friend WithEvents Final5 As Label
+    Friend WithEvents Final6 As Label
+    Friend WithEvents Final7 As Label
+    Friend WithEvents Final8 As Label
+    Friend WithEvents Final9 As Label
+    Friend WithEvents Language1 As Label
+    Friend WithEvents Language2 As Label
+    Friend WithEvents Language3 As Label
+    Friend WithEvents Colin As Label
+    Friend WithEvents Point As Label
+    Friend WithEvents Thousandths As Label
+    Friend WithEvents Hundardths As Label
+    Friend WithEvents Tenths As Label
+    Friend WithEvents Seconds As Label
+    Friend WithEvents Mintunes As Label
 End Class

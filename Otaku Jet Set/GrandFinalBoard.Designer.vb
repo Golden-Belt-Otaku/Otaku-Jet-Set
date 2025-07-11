@@ -1,9 +1,9 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class GrandFinalBoard
     Inherits System.Windows.Forms.Form
 
     'Form overrides dispose to clean up the component list.
-    <System.Diagnostics.DebuggerNonUserCode()> _
+    <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         Try
             If disposing AndAlso components IsNot Nothing Then
@@ -20,8 +20,9 @@ Partial Class GrandFinalBoard
     'NOTE: The following procedure is required by the Windows Form Designer
     'It can be modified using the Windows Form Designer.  
     'Do not modify it using the code editor.
-    <System.Diagnostics.DebuggerStepThrough()> _
+    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
+        Me.components = New System.ComponentModel.Container()
         Me.Player2YenScore = New System.Windows.Forms.Label()
         Me.Player1YenScore = New System.Windows.Forms.Label()
         Me.Player2Yen = New System.Windows.Forms.Label()
@@ -57,15 +58,13 @@ Partial Class GrandFinalBoard
         Me.Colin = New System.Windows.Forms.Label()
         Me.MasterButton = New System.Windows.Forms.Button()
         Me.PlayerInControl = New System.Windows.Forms.Label()
-        Me.QuestionPoint = New System.Windows.Forms.Label()
-        Me.QuestionTenths = New System.Windows.Forms.Label()
-        Me.QuestionSec = New System.Windows.Forms.Label()
         Me.English = New System.Windows.Forms.Button()
         Me.Japanese = New System.Windows.Forms.Button()
-        Me.Russian = New System.Windows.Forms.Button()
-        Me.Format = New System.Windows.Forms.Label()
+        Me.ThirdLanguage = New System.Windows.Forms.Button()
         Me.Player1Final = New System.Windows.Forms.Button()
         Me.Player2Final = New System.Windows.Forms.Button()
+        Me.NumberInSequence = New System.Windows.Forms.Label()
+        Me.FinalClock = New System.Windows.Forms.Timer(Me.components)
         Me.SuspendLayout()
         '
         'Player2YenScore
@@ -417,38 +416,9 @@ Partial Class GrandFinalBoard
         Me.PlayerInControl.TabIndex = 87
         Me.PlayerInControl.Text = "1"
         '
-        'QuestionPoint
-        '
-        Me.QuestionPoint.AutoSize = True
-        Me.QuestionPoint.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.QuestionPoint.Location = New System.Drawing.Point(186, 13)
-        Me.QuestionPoint.Name = "QuestionPoint"
-        Me.QuestionPoint.Size = New System.Drawing.Size(23, 33)
-        Me.QuestionPoint.TabIndex = 90
-        Me.QuestionPoint.Text = "."
-        '
-        'QuestionTenths
-        '
-        Me.QuestionTenths.AutoSize = True
-        Me.QuestionTenths.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.QuestionTenths.Location = New System.Drawing.Point(215, 13)
-        Me.QuestionTenths.Name = "QuestionTenths"
-        Me.QuestionTenths.Size = New System.Drawing.Size(31, 33)
-        Me.QuestionTenths.TabIndex = 89
-        Me.QuestionTenths.Text = "0"
-        '
-        'QuestionSec
-        '
-        Me.QuestionSec.AutoSize = True
-        Me.QuestionSec.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.QuestionSec.Location = New System.Drawing.Point(152, 13)
-        Me.QuestionSec.Name = "QuestionSec"
-        Me.QuestionSec.Size = New System.Drawing.Size(31, 33)
-        Me.QuestionSec.TabIndex = 88
-        Me.QuestionSec.Text = "5"
-        '
         'English
         '
+        Me.English.Enabled = False
         Me.English.Location = New System.Drawing.Point(852, 146)
         Me.English.Name = "English"
         Me.English.Size = New System.Drawing.Size(121, 23)
@@ -458,6 +428,7 @@ Partial Class GrandFinalBoard
         '
         'Japanese
         '
+        Me.Japanese.Enabled = False
         Me.Japanese.Location = New System.Drawing.Point(852, 217)
         Me.Japanese.Name = "Japanese"
         Me.Japanese.Size = New System.Drawing.Size(121, 23)
@@ -465,25 +436,15 @@ Partial Class GrandFinalBoard
         Me.Japanese.Text = "Japanese"
         Me.Japanese.UseVisualStyleBackColor = True
         '
-        'Russian
+        'ThirdLanguage
         '
-        Me.Russian.Location = New System.Drawing.Point(852, 290)
-        Me.Russian.Name = "Russian"
-        Me.Russian.Size = New System.Drawing.Size(121, 23)
-        Me.Russian.TabIndex = 93
-        Me.Russian.Text = "Russian"
-        Me.Russian.UseVisualStyleBackColor = True
-        '
-        'Format
-        '
-        Me.Format.AutoSize = True
-        Me.Format.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Format.Location = New System.Drawing.Point(420, 385)
-        Me.Format.Name = "Format"
-        Me.Format.Size = New System.Drawing.Size(75, 33)
-        Me.Format.TabIndex = 94
-        Me.Format.Text = "Clue"
-        Me.Format.Visible = False
+        Me.ThirdLanguage.Enabled = False
+        Me.ThirdLanguage.Location = New System.Drawing.Point(852, 290)
+        Me.ThirdLanguage.Name = "ThirdLanguage"
+        Me.ThirdLanguage.Size = New System.Drawing.Size(121, 23)
+        Me.ThirdLanguage.TabIndex = 93
+        Me.ThirdLanguage.Text = "Russian"
+        Me.ThirdLanguage.UseVisualStyleBackColor = True
         '
         'Player1Final
         '
@@ -503,19 +464,33 @@ Partial Class GrandFinalBoard
         Me.Player2Final.Text = "Player 2 Point"
         Me.Player2Final.UseVisualStyleBackColor = True
         '
+        'NumberInSequence
+        '
+        Me.NumberInSequence.AutoSize = True
+        Me.NumberInSequence.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.NumberInSequence.Location = New System.Drawing.Point(879, 13)
+        Me.NumberInSequence.Name = "NumberInSequence"
+        Me.NumberInSequence.Size = New System.Drawing.Size(31, 33)
+        Me.NumberInSequence.TabIndex = 97
+        Me.NumberInSequence.Text = "1"
+        '
+        'FinalClock
+        '
+        Me.FinalClock.Interval = 1
+        '
         'GrandFinalBoard
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1008, 537)
+        Me.Controls.Add(Me.NumberInSequence)
+        Me.Controls.Add(Me.Choice1)
         Me.Controls.Add(Me.Player2Final)
         Me.Controls.Add(Me.Player1Final)
-        Me.Controls.Add(Me.Format)
-        Me.Controls.Add(Me.Russian)
+        Me.Controls.Add(Me.ThirdLanguage)
         Me.Controls.Add(Me.Japanese)
         Me.Controls.Add(Me.English)
         Me.Controls.Add(Me.Choice2)
-        Me.Controls.Add(Me.Choice1)
         Me.Controls.Add(Me.Choice3)
         Me.Controls.Add(Me.Choice6)
         Me.Controls.Add(Me.Choice5)
@@ -523,9 +498,6 @@ Partial Class GrandFinalBoard
         Me.Controls.Add(Me.Choice7)
         Me.Controls.Add(Me.Choice8)
         Me.Controls.Add(Me.Choice9)
-        Me.Controls.Add(Me.QuestionPoint)
-        Me.Controls.Add(Me.QuestionTenths)
-        Me.Controls.Add(Me.QuestionSec)
         Me.Controls.Add(Me.PlayerInControl)
         Me.Controls.Add(Me.MasterButton)
         Me.Controls.Add(Me.Colin)
@@ -594,13 +566,11 @@ Partial Class GrandFinalBoard
     Friend WithEvents Colin As Label
     Friend WithEvents MasterButton As Button
     Friend WithEvents PlayerInControl As Label
-    Friend WithEvents QuestionPoint As Label
-    Friend WithEvents QuestionTenths As Label
-    Friend WithEvents QuestionSec As Label
     Friend WithEvents English As Button
     Friend WithEvents Japanese As Button
-    Friend WithEvents Russian As Button
-    Friend WithEvents Format As Label
+    Friend WithEvents ThirdLanguage As Button
     Friend WithEvents Player1Final As Button
     Friend WithEvents Player2Final As Button
+    Friend WithEvents NumberInSequence As Label
+    Friend WithEvents FinalClock As Timer
 End Class

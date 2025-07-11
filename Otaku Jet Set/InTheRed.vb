@@ -29,6 +29,34 @@
         answer(6) = CInt(round1Answer(6))
         answer(7) = CInt(round1Answer(7))
         answer(8) = CInt(round1Answer(8))
+
+        'show In The Red Board
+        PlayerBoard.QuestionsRemaining.Visible = True
+        PlayerBoard.QuestionValue.Visible = True
+        PlayerBoard.Player1Score.Visible = True
+        PlayerBoard.Player2Score.Visible = True
+        PlayerBoard.Player3Score.Visible = True
+        PlayerBoard.Player4Score.Visible = True
+        PlayerBoard.Player5Score.Visible = True
+        PlayerBoard.Player1Yen.Visible = True
+        PlayerBoard.Player2Yen.Visible = True
+        PlayerBoard.Player3Yen.Visible = True
+        PlayerBoard.Player4Yen.Visible = True
+        PlayerBoard.Player5Yen.Visible = True
+        PlayerBoard.QuestionSec.Visible = True
+        PlayerBoard.QuestionPoint.Visible = True
+        PlayerBoard.QuestionTenths.Visible = True
+        PlayerBoard.QuestionValueYen.Visible = True
+        PlayerBoard.RoundClock.Visible = True
+        PlayerBoard.Topic1.Visible = True
+        PlayerBoard.Topic2.Visible = True
+        PlayerBoard.Topic3.Visible = True
+        PlayerBoard.Topic4.Visible = True
+        PlayerBoard.Topic5.Visible = True
+        PlayerBoard.Topic6.Visible = True
+        PlayerBoard.Topic7.Visible = True
+        PlayerBoard.Topic8.Visible = True
+        PlayerBoard.Topic9.Visible = True
     End Sub
 
     Private Sub MasterButton_Click(sender As Object, e As EventArgs) Handles MasterButton.Click
@@ -1183,6 +1211,9 @@
             End If
         End If
 
+        'set the roundclock on playerboard
+        PlayerBoard.RoundClock.Text = RoundClock.Text
+
         If RoundClock.Text >= 40 Then
             Select Case currentRound
                 Case 1
@@ -1239,10 +1270,19 @@
             'take away one tenth of a second
             QuestionTenths.Text = CInt(QuestionTenths.Text) - 1
         End If
+
+        'set the roundquestionclock on playerboard
+        PlayerBoard.QuestionSec.Text = QuestionSec.Text
+        PlayerBoard.QuestionTenths.Text = QuestionTenths.Text
     End Sub
 
     Private Sub Reset_Click(sender As Object, e As EventArgs) Handles Reset.Click
         'reset the question clock to 5 seconds
         QuestionSec.Text = "5"
+        QuestionTenths.Text = "0"
+
+        'reset the player
+        PlayerBoard.QuestionSec.Text = QuestionSec.Text
+        PlayerBoard.QuestionTenths.Text = QuestionTenths.Text
     End Sub
 End Class
