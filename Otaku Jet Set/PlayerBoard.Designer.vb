@@ -265,7 +265,7 @@ Partial Class PlayerBoard
         Me.QuestionValue.Name = "QuestionValue"
         Me.QuestionValue.Size = New System.Drawing.Size(47, 33)
         Me.QuestionValue.TabIndex = 71
-        Me.QuestionValue.Text = "25"
+        Me.QuestionValue.Text = "50"
         Me.QuestionValue.Visible = False
         '
         'QuestionValueYen

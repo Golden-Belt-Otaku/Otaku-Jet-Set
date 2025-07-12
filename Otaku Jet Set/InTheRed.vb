@@ -1069,36 +1069,27 @@
         If RoundClock.Text >= 40 Then
             Select Case currentRound
                 Case 1
-                    'set the QuestionValue to 25
-                    QuestionValue.Text = "25"
-                Case 2
                     'set the QuestionValue to 50
                     QuestionValue.Text = "50"
-                Case 3
+                Case 2
                     'set the QuestionValue to 100
                     QuestionValue.Text = "100"
             End Select
         ElseIf RoundClock.Text >= 20 Then
             Select Case currentRound
                 Case 1
-                    'set the QuestionValue to 50
-                    QuestionValue.Text = "50"
-                Case 2
                     'set the QuestionValue to 100
                     QuestionValue.Text = "100"
-                Case 3
+                Case 2
                     'set the QuestionValue to 200
                     QuestionValue.Text = "200"
             End Select
         Else
             Select Case currentRound
                 Case 1
-                    'set the QuestionValue to 75
-                    QuestionValue.Text = "75"
-                Case 2
                     'set the QuestionValue to 150
                     QuestionValue.Text = "150"
-                Case 3
+                Case 2
                     'set the QuestionValue to 300
                     QuestionValue.Text = "300"
             End Select
