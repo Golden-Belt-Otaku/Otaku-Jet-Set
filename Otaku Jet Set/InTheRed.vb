@@ -62,7 +62,7 @@
                 'start round clock
                 Round.Start()
             Else
-                If RoundClock.Text = 0 And currentRound < 3 Then
+                If RoundClock.Text = 0 And currentRound < 2 Then
                     If Player1.BackColor = Color.Red Then
                         'hide Player1
                         Player1.Visible = False
@@ -126,15 +126,55 @@
 
                         'reset playerinred
                         playerinred = 0
-                    Else
-                        'add nine to questions remaining
-                        QuestionsRemaining.Text = QuestionsRemaining.Text + 9
-                        PlayerBoard.QuestionsRemaining.Text = QuestionsRemaining.Text
-
-                        'reset playerinred
-                        playerinred = 0
                     End If
                 Else
+                    If Player1.BackColor = Color.Red Then
+                        'hide Player1
+                        Player1.Visible = False
+                        Player1Score.Visible = False
+                        Player1Yen.Visible = False
+                        Player1Button.Visible = False
+                        PlayerBoard.Player1.Visible = False
+                        PlayerBoard.Player1Score.Visible = False
+                        PlayerBoard.Player1Yen.Visible = False
+                    ElseIf Player2.BackColor = Color.Red Then
+                        'hide Player2
+                        Player2.Visible = False
+                        Player2Score.Visible = False
+                        Player2Yen.Visible = False
+                        Player2Button.Visible = False
+                        PlayerBoard.Player2.Visible = False
+                        PlayerBoard.Player2Score.Visible = False
+                        PlayerBoard.Player2Yen.Visible = False
+                    ElseIf Player3.BackColor = Color.Red Then
+                        'hide Player3
+                        Player3.Visible = False
+                        Player3Score.Visible = False
+                        Player3Yen.Visible = False
+                        Player3Button.Visible = False
+                        PlayerBoard.Player3.Visible = False
+                        PlayerBoard.Player3Score.Visible = False
+                        PlayerBoard.Player3Yen.Visible = False
+                    ElseIf Player4.BackColor = Color.Red Then
+                        'hide Player4
+                        Player4.Visible = False
+                        Player4Score.Visible = False
+                        Player4Yen.Visible = False
+                        Player4Button.Visible = False
+                        PlayerBoard.Player4.Visible = False
+                        PlayerBoard.Player4Score.Visible = False
+                        PlayerBoard.Player4Yen.Visible = False
+                    Else
+                        'hide Player5
+                        Player5.Visible = False
+                        Player5Score.Visible = False
+                        Player5Yen.Visible = False
+                        Player5Button.Visible = False
+                        PlayerBoard.Player5.Visible = False
+                        PlayerBoard.Player5Score.Visible = False
+                        PlayerBoard.Player5Yen.Visible = False
+                    End If
+
                     'put Player1 in the LowerBracketPlay
                     LowerBracketPlayOrPass.Player2.Text = InputBox("Enter Name that goes to Lower Bracket Play or Pass", "Lower Bracket Play or Pass")
                     LowerBracketPlayOrPass.Player2YenScore.Text = InputBox("Enter Yen Score", "Lower Bracket Play or Pass")
@@ -157,10 +197,10 @@
             'Change Player1's background color to orange
             Player1.BackColor = Color.Orange
             PlayerBoard.Player1.BackColor = Color.Orange
-
-            'set current player to 1
-            currentPlayer = 1
         End If
+
+        'set current player to 1
+        currentPlayer = 1
 
         'add one to currentQuestion
         currentQuestion += 1
@@ -202,24 +242,6 @@
                 currentAnswer = answer(16)
             Case 18
                 currentAnswer = answer(17)
-            Case 19
-                currentAnswer = answer(18)
-            Case 20
-                currentAnswer = answer(19)
-            Case 21
-                currentAnswer = answer(20)
-            Case 22
-                currentAnswer = answer(21)
-            Case 23
-                currentAnswer = answer(22)
-            Case 24
-                currentAnswer = answer(23)
-            Case 25
-                currentAnswer = answer(24)
-            Case 26
-                currentAnswer = answer(25)
-            Case 27
-                currentAnswer = answer(26)
         End Select
     End Sub
 
@@ -228,10 +250,10 @@
             'Change Player2's background color to orange
             Player2.BackColor = Color.Orange
             PlayerBoard.Player2.BackColor = Color.Orange
-
-            'set current player to 2
-            currentPlayer = 2
         End If
+
+        'set current player to 2
+        currentPlayer = 2
 
         'add one to currentQuestion
         currentQuestion += 1
@@ -273,24 +295,6 @@
                 currentAnswer = answer(16)
             Case 18
                 currentAnswer = answer(17)
-            Case 19
-                currentAnswer = answer(18)
-            Case 20
-                currentAnswer = answer(19)
-            Case 21
-                currentAnswer = answer(20)
-            Case 22
-                currentAnswer = answer(21)
-            Case 23
-                currentAnswer = answer(22)
-            Case 24
-                currentAnswer = answer(23)
-            Case 25
-                currentAnswer = answer(24)
-            Case 26
-                currentAnswer = answer(25)
-            Case 27
-                currentAnswer = answer(26)
         End Select
     End Sub
 
@@ -299,10 +303,10 @@
             'Change Player3's background color to orange
             Player3.BackColor = Color.Orange
             PlayerBoard.Player3.BackColor = Color.Orange
-
-            'set current player to 3
-            currentPlayer = 3
         End If
+
+        'set current player to 3
+        currentPlayer = 3
 
         'add one to currentQuestion
         currentQuestion += 1
@@ -344,24 +348,6 @@
                 currentAnswer = answer(16)
             Case 18
                 currentAnswer = answer(17)
-            Case 19
-                currentAnswer = answer(18)
-            Case 20
-                currentAnswer = answer(19)
-            Case 21
-                currentAnswer = answer(20)
-            Case 22
-                currentAnswer = answer(21)
-            Case 23
-                currentAnswer = answer(22)
-            Case 24
-                currentAnswer = answer(23)
-            Case 25
-                currentAnswer = answer(24)
-            Case 26
-                currentAnswer = answer(25)
-            Case 27
-                currentAnswer = answer(26)
         End Select
     End Sub
 
@@ -370,10 +356,10 @@
             'Change Player4's background color to orange
             Player4.BackColor = Color.Orange
             PlayerBoard.Player4.BackColor = Color.Orange
-
-            'set current player to 4
-            currentPlayer = 4
         End If
+
+        'set current player to 4
+        currentPlayer = 4
 
         'add one to currentQuestion
         currentQuestion += 1
@@ -415,24 +401,6 @@
                 currentAnswer = answer(16)
             Case 18
                 currentAnswer = answer(17)
-            Case 19
-                currentAnswer = answer(18)
-            Case 20
-                currentAnswer = answer(19)
-            Case 21
-                currentAnswer = answer(20)
-            Case 22
-                currentAnswer = answer(21)
-            Case 23
-                currentAnswer = answer(22)
-            Case 24
-                currentAnswer = answer(23)
-            Case 25
-                currentAnswer = answer(24)
-            Case 26
-                currentAnswer = answer(25)
-            Case 27
-                currentAnswer = answer(26)
         End Select
     End Sub
 
@@ -441,10 +409,10 @@
             'Change Player5's background color to orange
             Player5.BackColor = Color.Orange
             PlayerBoard.Player5.BackColor = Color.Orange
-
-            'set current player to 5
-            currentPlayer = 5
         End If
+
+        'set current player to 5
+        currentPlayer = 5
 
         'add one to currentQuestion
         currentQuestion += 1
@@ -486,24 +454,6 @@
                 currentAnswer = answer(16)
             Case 18
                 currentAnswer = answer(17)
-            Case 19
-                currentAnswer = answer(18)
-            Case 20
-                currentAnswer = answer(19)
-            Case 21
-                currentAnswer = answer(20)
-            Case 22
-                currentAnswer = answer(21)
-            Case 23
-                currentAnswer = answer(22)
-            Case 24
-                currentAnswer = answer(23)
-            Case 25
-                currentAnswer = answer(24)
-            Case 26
-                currentAnswer = answer(25)
-            Case 27
-                currentAnswer = answer(26)
         End Select
     End Sub
 
@@ -1682,5 +1632,30 @@
             'set playerinred to five
             playerinred = 5
         End If
+    End Sub
+
+    Private Sub Player1Score_Click(sender As Object, e As EventArgs) Handles Player1Score.Click
+        'correct score
+        Player1Score.Text = InputBox("Enter the new score for Player 1:", "Update Score", Player1Score.Text)
+    End Sub
+
+    Private Sub Player2Score_Click(sender As Object, e As EventArgs) Handles Player2Score.Click
+        'correct score
+        Player2Score.Text = InputBox("Enter the new score for Player 2:", "Update Score", Player2Score.Text)
+    End Sub
+
+    Private Sub Player3Score_Click(sender As Object, e As EventArgs) Handles Player3Score.Click
+        'correct score
+        Player3Score.Text = InputBox("Enter the new score for Player 3:", "Update Score", Player3Score.Text)
+    End Sub
+
+    Private Sub Player4Score_Click(sender As Object, e As EventArgs) Handles Player4Score.Click
+        'correct score
+        Player4Score.Text = InputBox("Enter the new score for Player 4:", "Update Score", Player4Score.Text)
+    End Sub
+
+    Private Sub Player5Score_Click(sender As Object, e As EventArgs) Handles Player5Score.Click
+        'correct score
+        Player5Score.Text = InputBox("Enter the new score for Player 5:", "Update Score", Player5Score.Text)
     End Sub
 End Class

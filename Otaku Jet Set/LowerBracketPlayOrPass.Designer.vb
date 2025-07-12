@@ -24,9 +24,7 @@ Partial Class LowerBracketPlayOrPass
     Private Sub InitializeComponent()
         Me.PassButton = New System.Windows.Forms.Button()
         Me.PlayButton = New System.Windows.Forms.Button()
-        Me.Choice2 = New System.Windows.Forms.Button()
-        Me.Choice1 = New System.Windows.Forms.Button()
-        Me.GrandFinalSelection = New System.Windows.Forms.Button()
+        Me.GrandFinalSelectionButton = New System.Windows.Forms.Button()
         Me.StartLowerBracket = New System.Windows.Forms.Button()
         Me.Player2YenScore = New System.Windows.Forms.Label()
         Me.Player2Yen = New System.Windows.Forms.Label()
@@ -36,6 +34,8 @@ Partial Class LowerBracketPlayOrPass
         Me.Player1Yen = New System.Windows.Forms.Label()
         Me.Player1Score = New System.Windows.Forms.Label()
         Me.Player1 = New System.Windows.Forms.Label()
+        Me.Player1Point = New System.Windows.Forms.Button()
+        Me.Player2Point = New System.Windows.Forms.Button()
         Me.SuspendLayout()
         '
         'PassButton
@@ -56,37 +56,15 @@ Partial Class LowerBracketPlayOrPass
         Me.PlayButton.Text = "Play"
         Me.PlayButton.UseVisualStyleBackColor = True
         '
-        'Choice2
+        'GrandFinalSelectionButton
         '
-        Me.Choice2.Enabled = False
-        Me.Choice2.Location = New System.Drawing.Point(657, 300)
-        Me.Choice2.Name = "Choice2"
-        Me.Choice2.Size = New System.Drawing.Size(267, 76)
-        Me.Choice2.TabIndex = 27
-        Me.Choice2.Text = "Button2"
-        Me.Choice2.UseVisualStyleBackColor = True
-        Me.Choice2.Visible = False
-        '
-        'Choice1
-        '
-        Me.Choice1.Enabled = False
-        Me.Choice1.Location = New System.Drawing.Point(68, 300)
-        Me.Choice1.Name = "Choice1"
-        Me.Choice1.Size = New System.Drawing.Size(267, 76)
-        Me.Choice1.TabIndex = 26
-        Me.Choice1.Text = "Button1"
-        Me.Choice1.UseVisualStyleBackColor = True
-        Me.Choice1.Visible = False
-        '
-        'GrandFinalSelection
-        '
-        Me.GrandFinalSelection.Location = New System.Drawing.Point(402, 440)
-        Me.GrandFinalSelection.Name = "GrandFinalSelection"
-        Me.GrandFinalSelection.Size = New System.Drawing.Size(211, 23)
-        Me.GrandFinalSelection.TabIndex = 32
-        Me.GrandFinalSelection.Text = "Grand Final Selection"
-        Me.GrandFinalSelection.UseVisualStyleBackColor = True
-        Me.GrandFinalSelection.Visible = False
+        Me.GrandFinalSelectionButton.Location = New System.Drawing.Point(402, 440)
+        Me.GrandFinalSelectionButton.Name = "GrandFinalSelectionButton"
+        Me.GrandFinalSelectionButton.Size = New System.Drawing.Size(211, 23)
+        Me.GrandFinalSelectionButton.TabIndex = 32
+        Me.GrandFinalSelectionButton.Text = "Grand Final Selection"
+        Me.GrandFinalSelectionButton.UseVisualStyleBackColor = True
+        Me.GrandFinalSelectionButton.Visible = False
         '
         'StartLowerBracket
         '
@@ -177,11 +155,35 @@ Partial Class LowerBracketPlayOrPass
         Me.Player1.TabIndex = 56
         Me.Player1.Text = "Player 1"
         '
+        'Player1Point
+        '
+        Me.Player1Point.Enabled = False
+        Me.Player1Point.Location = New System.Drawing.Point(140, 311)
+        Me.Player1Point.Name = "Player1Point"
+        Me.Player1Point.Size = New System.Drawing.Size(198, 53)
+        Me.Player1Point.TabIndex = 60
+        Me.Player1Point.Text = "Player 1 Point"
+        Me.Player1Point.UseVisualStyleBackColor = True
+        Me.Player1Point.Visible = False
+        '
+        'Player2Point
+        '
+        Me.Player2Point.Enabled = False
+        Me.Player2Point.Location = New System.Drawing.Point(672, 311)
+        Me.Player2Point.Name = "Player2Point"
+        Me.Player2Point.Size = New System.Drawing.Size(198, 53)
+        Me.Player2Point.TabIndex = 61
+        Me.Player2Point.Text = "Player 2 Point"
+        Me.Player2Point.UseVisualStyleBackColor = True
+        Me.Player2Point.Visible = False
+        '
         'LowerBracketPlayOrPass
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1008, 537)
+        Me.Controls.Add(Me.Player2Point)
+        Me.Controls.Add(Me.Player1Point)
         Me.Controls.Add(Me.Player1YenScore)
         Me.Controls.Add(Me.Player1Yen)
         Me.Controls.Add(Me.Player1Score)
@@ -190,11 +192,9 @@ Partial Class LowerBracketPlayOrPass
         Me.Controls.Add(Me.Player2Yen)
         Me.Controls.Add(Me.Player2Score)
         Me.Controls.Add(Me.Player2)
-        Me.Controls.Add(Me.GrandFinalSelection)
+        Me.Controls.Add(Me.GrandFinalSelectionButton)
         Me.Controls.Add(Me.PassButton)
         Me.Controls.Add(Me.PlayButton)
-        Me.Controls.Add(Me.Choice2)
-        Me.Controls.Add(Me.Choice1)
         Me.Controls.Add(Me.StartLowerBracket)
         Me.Name = "LowerBracketPlayOrPass"
         Me.Text = "Lower Bracket Play Or Pass"
@@ -204,9 +204,7 @@ Partial Class LowerBracketPlayOrPass
     End Sub
     Friend WithEvents PassButton As Button
     Friend WithEvents PlayButton As Button
-    Friend WithEvents Choice2 As Button
-    Friend WithEvents Choice1 As Button
-    Friend WithEvents GrandFinalSelection As Button
+    Friend WithEvents GrandFinalSelectionButton As Button
     Friend WithEvents StartLowerBracket As Button
     Friend WithEvents Player2YenScore As Label
     Friend WithEvents Player2Yen As Label
@@ -216,4 +214,6 @@ Partial Class LowerBracketPlayOrPass
     Friend WithEvents Player1Yen As Label
     Friend WithEvents Player1Score As Label
     Friend WithEvents Player1 As Label
+    Friend WithEvents Player1Point As Button
+    Friend WithEvents Player2Point As Button
 End Class
