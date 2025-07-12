@@ -1,5 +1,5 @@
 ﻿Public Class PlayerBoard
-    Friend count As Integer = 0
+    Friend count As Integer = 1
 
     Private Sub PlayerBoard_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         'Load the nine topics
@@ -95,5 +95,7 @@
                 'replace the correct answer with another answer
                 Topic8.Text = "Pokémon poaching"
         End Select
+
+        count += 1
     End Sub
 End Class

@@ -6,7 +6,7 @@
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
         'play opening theme
-        'openingtheme
+        My.Computer.Audio.Play(My.Resources.Otaku_Jet_Set_Theme, AudioPlayMode.Background)
 
         'show Enter Host
         EnterHost.Show()

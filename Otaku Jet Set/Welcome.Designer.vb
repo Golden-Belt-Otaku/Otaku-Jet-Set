@@ -23,10 +23,10 @@ Partial Class Welcome
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.btnStart = New System.Windows.Forms.Button()
-        Me.Round1Loader = New System.Windows.Forms.OpenFileDialog()
-        Me.Round2Loader = New System.Windows.Forms.OpenFileDialog()
-        Me.Round3Loader = New System.Windows.Forms.OpenFileDialog()
+        Me.AnswerLoader = New System.Windows.Forms.OpenFileDialog()
         Me.PlayerLoader = New System.Windows.Forms.OpenFileDialog()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'btnStart
@@ -38,37 +38,40 @@ Partial Class Welcome
         Me.btnStart.Text = "Start Game"
         Me.btnStart.UseVisualStyleBackColor = True
         '
-        'Round1Loader
+        'AnswerLoader
         '
-        Me.Round1Loader.FileName = "OpenFileDialog1"
-        '
-        'Round2Loader
-        '
-        Me.Round2Loader.FileName = "OpenFileDialog1"
-        '
-        'Round3Loader
-        '
-        Me.Round3Loader.FileName = "OpenFileDialog1"
+        Me.AnswerLoader.FileName = "OpenFileDialog1"
         '
         'PlayerLoader
         '
         Me.PlayerLoader.FileName = "OpenFileDialog1"
+        '
+        'PictureBox1
+        '
+        Me.PictureBox1.Image = Global.Otaku_Jet_Set.My.Resources.Resources.Otaku_Jet_Set
+        Me.PictureBox1.Location = New System.Drawing.Point(51, 154)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(576, 192)
+        Me.PictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
+        Me.PictureBox1.TabIndex = 1
+        Me.PictureBox1.TabStop = False
         '
         'Welcome
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1008, 537)
+        Me.Controls.Add(Me.PictureBox1)
         Me.Controls.Add(Me.btnStart)
         Me.Name = "Welcome"
         Me.Text = "Welcome"
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 
     End Sub
 
     Friend WithEvents btnStart As Button
-    Friend WithEvents Round1Loader As OpenFileDialog
-    Friend WithEvents Round2Loader As OpenFileDialog
-    Friend WithEvents Round3Loader As OpenFileDialog
+    Friend WithEvents AnswerLoader As OpenFileDialog
     Friend WithEvents PlayerLoader As OpenFileDialog
+    Friend WithEvents PictureBox1 As PictureBox
 End Class

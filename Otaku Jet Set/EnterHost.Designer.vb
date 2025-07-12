@@ -28,6 +28,8 @@ Partial Class EnterHost
         Me.Player2 = New System.Windows.Forms.Label()
         Me.Player1 = New System.Windows.Forms.Label()
         Me.StartRound1 = New System.Windows.Forms.Button()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Player5
@@ -89,11 +91,22 @@ Partial Class EnterHost
         Me.StartRound1.Text = "Start Round 1"
         Me.StartRound1.UseVisualStyleBackColor = True
         '
+        'PictureBox1
+        '
+        Me.PictureBox1.Image = Global.Otaku_Jet_Set.My.Resources.Resources.Otaku_Jet_Set
+        Me.PictureBox1.Location = New System.Drawing.Point(60, 86)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(576, 192)
+        Me.PictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
+        Me.PictureBox1.TabIndex = 25
+        Me.PictureBox1.TabStop = False
+        '
         'EnterHost
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1068, 537)
+        Me.Controls.Add(Me.PictureBox1)
         Me.Controls.Add(Me.StartRound1)
         Me.Controls.Add(Me.Player5)
         Me.Controls.Add(Me.Player4)
@@ -102,6 +115,7 @@ Partial Class EnterHost
         Me.Controls.Add(Me.Player1)
         Me.Name = "EnterHost"
         Me.Text = "Enter Host"
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -113,4 +127,5 @@ Partial Class EnterHost
     Friend WithEvents Player2 As Label
     Friend WithEvents Player1 As Label
     Friend WithEvents StartRound1 As Button
+    Friend WithEvents PictureBox1 As PictureBox
 End Class

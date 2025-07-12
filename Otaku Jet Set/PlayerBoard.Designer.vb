@@ -40,9 +40,6 @@ Partial Class PlayerBoard
         Me.QuestionsRemaining = New System.Windows.Forms.Label()
         Me.QuestionValue = New System.Windows.Forms.Label()
         Me.QuestionValueYen = New System.Windows.Forms.Label()
-        Me.QuestionPoint = New System.Windows.Forms.Label()
-        Me.QuestionTenths = New System.Windows.Forms.Label()
-        Me.QuestionSec = New System.Windows.Forms.Label()
         Me.RoundClock = New System.Windows.Forms.Label()
         Me.Topic9 = New System.Windows.Forms.Label()
         Me.Topic8 = New System.Windows.Forms.Label()
@@ -82,6 +79,8 @@ Partial Class PlayerBoard
         Me.Tenths = New System.Windows.Forms.Label()
         Me.Seconds = New System.Windows.Forms.Label()
         Me.Mintunes = New System.Windows.Forms.Label()
+        Me.Logo = New System.Windows.Forms.PictureBox()
+        CType(Me.Logo, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Player5Score
@@ -281,39 +280,6 @@ Partial Class PlayerBoard
         Me.QuestionValueYen.TabIndex = 70
         Me.QuestionValueYen.Text = "¥"
         Me.QuestionValueYen.Visible = False
-        '
-        'QuestionPoint
-        '
-        Me.QuestionPoint.AutoSize = True
-        Me.QuestionPoint.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.QuestionPoint.Location = New System.Drawing.Point(560, 20)
-        Me.QuestionPoint.Name = "QuestionPoint"
-        Me.QuestionPoint.Size = New System.Drawing.Size(23, 33)
-        Me.QuestionPoint.TabIndex = 69
-        Me.QuestionPoint.Text = "."
-        Me.QuestionPoint.Visible = False
-        '
-        'QuestionTenths
-        '
-        Me.QuestionTenths.AutoSize = True
-        Me.QuestionTenths.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.QuestionTenths.Location = New System.Drawing.Point(589, 20)
-        Me.QuestionTenths.Name = "QuestionTenths"
-        Me.QuestionTenths.Size = New System.Drawing.Size(31, 33)
-        Me.QuestionTenths.TabIndex = 68
-        Me.QuestionTenths.Text = "0"
-        Me.QuestionTenths.Visible = False
-        '
-        'QuestionSec
-        '
-        Me.QuestionSec.AutoSize = True
-        Me.QuestionSec.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.QuestionSec.Location = New System.Drawing.Point(526, 20)
-        Me.QuestionSec.Name = "QuestionSec"
-        Me.QuestionSec.Size = New System.Drawing.Size(31, 33)
-        Me.QuestionSec.TabIndex = 67
-        Me.QuestionSec.Text = "5"
-        Me.QuestionSec.Visible = False
         '
         'RoundClock
         '
@@ -744,17 +710,24 @@ Partial Class PlayerBoard
         Me.Mintunes.Text = "12"
         Me.Mintunes.Visible = False
         '
+        'Logo
+        '
+        Me.Logo.Image = Global.Otaku_Jet_Set.My.Resources.Resources.Otaku_Jet_Set
+        Me.Logo.Location = New System.Drawing.Point(93, 123)
+        Me.Logo.Name = "Logo"
+        Me.Logo.Size = New System.Drawing.Size(836, 220)
+        Me.Logo.TabIndex = 112
+        Me.Logo.TabStop = False
+        '
         'PlayerBoard
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1008, 537)
         Me.ControlBox = False
+        Me.Controls.Add(Me.Logo)
         Me.Controls.Add(Me.Colin)
         Me.Controls.Add(Me.Point)
-        Me.Controls.Add(Me.Thousandths)
-        Me.Controls.Add(Me.Hundardths)
-        Me.Controls.Add(Me.Tenths)
         Me.Controls.Add(Me.Seconds)
         Me.Controls.Add(Me.Mintunes)
         Me.Controls.Add(Me.Language3)
@@ -781,9 +754,6 @@ Partial Class PlayerBoard
         Me.Controls.Add(Me.QuestionsRemaining)
         Me.Controls.Add(Me.QuestionValue)
         Me.Controls.Add(Me.QuestionValueYen)
-        Me.Controls.Add(Me.QuestionPoint)
-        Me.Controls.Add(Me.QuestionTenths)
-        Me.Controls.Add(Me.QuestionSec)
         Me.Controls.Add(Me.RoundClock)
         Me.Controls.Add(Me.Player5Score)
         Me.Controls.Add(Me.Player4Score)
@@ -810,10 +780,14 @@ Partial Class PlayerBoard
         Me.Controls.Add(Me.Player2FinalScore)
         Me.Controls.Add(Me.Label8)
         Me.Controls.Add(Me.Topic3)
+        Me.Controls.Add(Me.Hundardths)
+        Me.Controls.Add(Me.Tenths)
+        Me.Controls.Add(Me.Thousandths)
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "PlayerBoard"
         Me.Text = "Player Board"
+        CType(Me.Logo, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -837,9 +811,6 @@ Partial Class PlayerBoard
     Friend WithEvents QuestionsRemaining As Label
     Friend WithEvents QuestionValue As Label
     Friend WithEvents QuestionValueYen As Label
-    Friend WithEvents QuestionPoint As Label
-    Friend WithEvents QuestionTenths As Label
-    Friend WithEvents QuestionSec As Label
     Friend WithEvents RoundClock As Label
     Friend WithEvents Topic9 As Label
     Friend WithEvents Topic8 As Label
@@ -879,4 +850,5 @@ Partial Class PlayerBoard
     Friend WithEvents Tenths As Label
     Friend WithEvents Seconds As Label
     Friend WithEvents Mintunes As Label
+    Friend WithEvents Logo As PictureBox
 End Class

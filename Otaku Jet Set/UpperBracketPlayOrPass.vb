@@ -28,9 +28,6 @@
         PlayerBoard.Player3Yen.Visible = False
         PlayerBoard.Player4Yen.Visible = False
         PlayerBoard.Player5Yen.Visible = False
-        PlayerBoard.QuestionSec.Visible = False
-        PlayerBoard.QuestionPoint.Visible = False
-        PlayerBoard.QuestionTenths.Visible = False
         PlayerBoard.QuestionValueYen.Visible = False
         PlayerBoard.RoundClock.Visible = False
         PlayerBoard.Topic1.Visible = False
@@ -62,6 +59,9 @@
         PlayerBoard.Topic6.Text = "After"
         PlayerBoard.Topic4.Visible = True
         PlayerBoard.Topic6.Visible = True
+
+        'hide inthered
+        InTheRed.Visible = False
     End Sub
 
     Private Sub StartUpperBracket_Click(sender As Object, e As EventArgs) Handles StartUpperBracket.Click
@@ -285,6 +285,9 @@
             Choice2.Visible = False
             PlayButton.Visible = False
             PassButton.Visible = False
+
+            'show the LowerBracketFinal button
+            LowerBracketFinal.Visible = True
         ElseIf Player2Score.Text = 4 Then
             'transfer content to proper positions
             GrandFinalBoard.Player1.Text = Player2.Text
@@ -297,6 +300,9 @@
             Choice2.Visible = False
             PlayButton.Visible = False
             PassButton.Visible = False
+
+            'show the LowerBracketFinal button
+            LowerBracketFinal.Visible = True
         Else
             'add one to the question number
             questionNumber += 1
@@ -484,6 +490,9 @@
             Choice2.Visible = False
             PlayButton.Visible = False
             PassButton.Visible = False
+
+            'show the LowerBracketFinal button
+            LowerBracketFinal.Visible = True
         ElseIf Player2Score.Text = 4 Then
             'transfer content to proper positions
             GrandFinalBoard.Player1.Text = Player2.Text
@@ -496,6 +505,9 @@
             Choice2.Visible = False
             PlayButton.Visible = False
             PassButton.Visible = False
+
+            'show the LowerBracketFinal button
+            LowerBracketFinal.Visible = True
         Else
             'add one to the question number
             questionNumber += 1

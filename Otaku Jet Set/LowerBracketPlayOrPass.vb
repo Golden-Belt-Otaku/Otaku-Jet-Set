@@ -237,6 +237,9 @@
             Choice2.Visible = False
             PlayButton.Visible = False
             PassButton.Visible = False
+
+            'show the Grand Final Selection button
+            GrandFinalSelection.Visible = True
         ElseIf Player2Score.Text = 4 Then
             'transfer content to proper positions
             GrandFinalBoard.Player2.Text = Player2.Text
@@ -247,6 +250,9 @@
             Choice2.Visible = False
             PlayButton.Visible = False
             PassButton.Visible = False
+
+            'show the Grand Final Selection button
+            GrandFinalSelection.Visible = True
         Else
             'add one to the question number
             questionNumber += 1
@@ -456,6 +462,9 @@
             Choice2.Visible = False
             PlayButton.Visible = False
             PassButton.Visible = False
+
+            'show the Grand Final Selection button
+            GrandFinalSelection.Visible = True
         ElseIf Player2Score.Text = 4 Then
             'transfer content to proper positions
             GrandFinalBoard.Player2.Text = Player2.Text
@@ -466,6 +475,9 @@
             Choice2.Visible = False
             PlayButton.Visible = False
             PassButton.Visible = False
+
+            'show the Grand Final Selection button
+            GrandFinalSelection.Visible = True
         Else
             'add one to the question number
             questionNumber += 1

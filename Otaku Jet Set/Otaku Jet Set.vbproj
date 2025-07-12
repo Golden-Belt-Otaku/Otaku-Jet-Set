@@ -192,5 +192,11 @@
     </None>
     <None Include="App.config" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Otaku Jet Set Theme.wav" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Otaku Jet Set.jpg" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
 </Project>

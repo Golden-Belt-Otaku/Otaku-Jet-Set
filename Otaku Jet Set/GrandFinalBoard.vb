@@ -74,6 +74,9 @@
             'add one to count
             count += 1
         Else
+            'play ending theme
+            My.Computer.Audio.Play(My.Resources.Otaku_Jet_Set_Theme, AudioPlayMode.WaitToComplete)
+
             End
         End If
     End Sub

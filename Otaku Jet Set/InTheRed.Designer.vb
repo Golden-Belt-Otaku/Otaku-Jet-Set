@@ -36,9 +36,6 @@ Partial Class InTheRed
         Me.RoundClock = New System.Windows.Forms.Label()
         Me.MasterButton = New System.Windows.Forms.Button()
         Me.Reset = New System.Windows.Forms.Button()
-        Me.QuestionSec = New System.Windows.Forms.Label()
-        Me.QuestionTenths = New System.Windows.Forms.Label()
-        Me.QuestionPoint = New System.Windows.Forms.Label()
         Me.Player1Yen = New System.Windows.Forms.Label()
         Me.Player2Yen = New System.Windows.Forms.Label()
         Me.Player3Yen = New System.Windows.Forms.Label()
@@ -62,7 +59,6 @@ Partial Class InTheRed
         Me.Choice8 = New System.Windows.Forms.Button()
         Me.Choice9 = New System.Windows.Forms.Button()
         Me.Round = New System.Windows.Forms.Timer(Me.components)
-        Me.Question = New System.Windows.Forms.Timer(Me.components)
         Me.SuspendLayout()
         '
         'Player1Button
@@ -189,36 +185,6 @@ Partial Class InTheRed
         Me.Reset.TabIndex = 34
         Me.Reset.Text = "Reset"
         Me.Reset.UseVisualStyleBackColor = True
-        '
-        'QuestionSec
-        '
-        Me.QuestionSec.AutoSize = True
-        Me.QuestionSec.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.QuestionSec.Location = New System.Drawing.Point(633, 9)
-        Me.QuestionSec.Name = "QuestionSec"
-        Me.QuestionSec.Size = New System.Drawing.Size(31, 33)
-        Me.QuestionSec.TabIndex = 36
-        Me.QuestionSec.Text = "5"
-        '
-        'QuestionTenths
-        '
-        Me.QuestionTenths.AutoSize = True
-        Me.QuestionTenths.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.QuestionTenths.Location = New System.Drawing.Point(696, 9)
-        Me.QuestionTenths.Name = "QuestionTenths"
-        Me.QuestionTenths.Size = New System.Drawing.Size(31, 33)
-        Me.QuestionTenths.TabIndex = 37
-        Me.QuestionTenths.Text = "0"
-        '
-        'QuestionPoint
-        '
-        Me.QuestionPoint.AutoSize = True
-        Me.QuestionPoint.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.QuestionPoint.Location = New System.Drawing.Point(667, 9)
-        Me.QuestionPoint.Name = "QuestionPoint"
-        Me.QuestionPoint.Size = New System.Drawing.Size(23, 33)
-        Me.QuestionPoint.TabIndex = 38
-        Me.QuestionPoint.Text = "."
         '
         'Player1Yen
         '
@@ -435,9 +401,6 @@ Partial Class InTheRed
         '
         Me.Round.Interval = 1000
         '
-        'Question
-        '
-        '
         'InTheRed
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -456,9 +419,6 @@ Partial Class InTheRed
         Me.Controls.Add(Me.Player3Yen)
         Me.Controls.Add(Me.Player2Yen)
         Me.Controls.Add(Me.Player1Yen)
-        Me.Controls.Add(Me.QuestionPoint)
-        Me.Controls.Add(Me.QuestionTenths)
-        Me.Controls.Add(Me.QuestionSec)
         Me.Controls.Add(Me.Reset)
         Me.Controls.Add(Me.MasterButton)
         Me.Controls.Add(Me.RoundClock)
@@ -500,9 +460,6 @@ Partial Class InTheRed
     Friend WithEvents RoundClock As Label
     Friend WithEvents MasterButton As Button
     Friend WithEvents Reset As Button
-    Friend WithEvents QuestionSec As Label
-    Friend WithEvents QuestionTenths As Label
-    Friend WithEvents QuestionPoint As Label
     Friend WithEvents Player1Yen As Label
     Friend WithEvents Player2Yen As Label
     Friend WithEvents Player3Yen As Label
@@ -526,5 +483,4 @@ Partial Class InTheRed
     Friend WithEvents Choice8 As Button
     Friend WithEvents Choice9 As Button
     Friend WithEvents Round As Timer
-    Friend WithEvents Question As Timer
 End Class
