@@ -74,8 +74,6 @@ Partial Class PlayerBoard
         Me.Language3 = New System.Windows.Forms.Label()
         Me.Colin = New System.Windows.Forms.Label()
         Me.Point = New System.Windows.Forms.Label()
-        Me.Thousandths = New System.Windows.Forms.Label()
-        Me.Hundardths = New System.Windows.Forms.Label()
         Me.Tenths = New System.Windows.Forms.Label()
         Me.Seconds = New System.Windows.Forms.Label()
         Me.Mintunes = New System.Windows.Forms.Label()
@@ -655,28 +653,6 @@ Partial Class PlayerBoard
         Me.Point.Text = "."
         Me.Point.Visible = False
         '
-        'Thousandths
-        '
-        Me.Thousandths.AutoSize = True
-        Me.Thousandths.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Thousandths.Location = New System.Drawing.Point(570, 20)
-        Me.Thousandths.Name = "Thousandths"
-        Me.Thousandths.Size = New System.Drawing.Size(31, 33)
-        Me.Thousandths.TabIndex = 109
-        Me.Thousandths.Text = "0"
-        Me.Thousandths.Visible = False
-        '
-        'Hundardths
-        '
-        Me.Hundardths.AutoSize = True
-        Me.Hundardths.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Hundardths.Location = New System.Drawing.Point(547, 20)
-        Me.Hundardths.Name = "Hundardths"
-        Me.Hundardths.Size = New System.Drawing.Size(31, 33)
-        Me.Hundardths.TabIndex = 108
-        Me.Hundardths.Text = "0"
-        Me.Hundardths.Visible = False
-        '
         'Tenths
         '
         Me.Tenths.AutoSize = True
@@ -780,9 +756,7 @@ Partial Class PlayerBoard
         Me.Controls.Add(Me.Player2FinalScore)
         Me.Controls.Add(Me.Label8)
         Me.Controls.Add(Me.Topic3)
-        Me.Controls.Add(Me.Hundardths)
         Me.Controls.Add(Me.Tenths)
-        Me.Controls.Add(Me.Thousandths)
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "PlayerBoard"
@@ -845,8 +819,6 @@ Partial Class PlayerBoard
     Friend WithEvents Language3 As Label
     Friend WithEvents Colin As Label
     Friend WithEvents Point As Label
-    Friend WithEvents Thousandths As Label
-    Friend WithEvents Hundardths As Label
     Friend WithEvents Tenths As Label
     Friend WithEvents Seconds As Label
     Friend WithEvents Mintunes As Label

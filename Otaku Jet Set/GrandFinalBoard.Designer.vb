@@ -52,8 +52,6 @@ Partial Class GrandFinalBoard
         Me.Mintunes = New System.Windows.Forms.Label()
         Me.Seconds = New System.Windows.Forms.Label()
         Me.Tenths = New System.Windows.Forms.Label()
-        Me.Hundardths = New System.Windows.Forms.Label()
-        Me.Thousandths = New System.Windows.Forms.Label()
         Me.Point = New System.Windows.Forms.Label()
         Me.Colin = New System.Windows.Forms.Label()
         Me.MasterButton = New System.Windows.Forms.Button()
@@ -357,26 +355,6 @@ Partial Class GrandFinalBoard
         Me.Tenths.TabIndex = 81
         Me.Tenths.Text = "0"
         '
-        'Hundardths
-        '
-        Me.Hundardths.AutoSize = True
-        Me.Hundardths.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Hundardths.Location = New System.Drawing.Point(497, 13)
-        Me.Hundardths.Name = "Hundardths"
-        Me.Hundardths.Size = New System.Drawing.Size(31, 33)
-        Me.Hundardths.TabIndex = 82
-        Me.Hundardths.Text = "0"
-        '
-        'Thousandths
-        '
-        Me.Thousandths.AutoSize = True
-        Me.Thousandths.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Thousandths.Location = New System.Drawing.Point(520, 13)
-        Me.Thousandths.Name = "Thousandths"
-        Me.Thousandths.Size = New System.Drawing.Size(31, 33)
-        Me.Thousandths.TabIndex = 83
-        Me.Thousandths.Text = "0"
-        '
         'Point
         '
         Me.Point.AutoSize = True
@@ -476,7 +454,6 @@ Partial Class GrandFinalBoard
         '
         'FinalClock
         '
-        Me.FinalClock.Interval = 1
         '
         'GrandFinalBoard
         '
@@ -502,8 +479,6 @@ Partial Class GrandFinalBoard
         Me.Controls.Add(Me.MasterButton)
         Me.Controls.Add(Me.Colin)
         Me.Controls.Add(Me.Point)
-        Me.Controls.Add(Me.Thousandths)
-        Me.Controls.Add(Me.Hundardths)
         Me.Controls.Add(Me.Tenths)
         Me.Controls.Add(Me.Seconds)
         Me.Controls.Add(Me.Mintunes)
@@ -560,8 +535,6 @@ Partial Class GrandFinalBoard
     Friend WithEvents Mintunes As Label
     Friend WithEvents Seconds As Label
     Friend WithEvents Tenths As Label
-    Friend WithEvents Hundardths As Label
-    Friend WithEvents Thousandths As Label
     Friend WithEvents Point As Label
     Friend WithEvents Colin As Label
     Friend WithEvents MasterButton As Button

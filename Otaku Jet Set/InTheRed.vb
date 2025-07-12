@@ -45,149 +45,145 @@
         PlayerBoard.Topic8.Visible = True
         PlayerBoard.Topic9.Visible = True
 
+        'set Player1 to green on PlayerBoard
+        PlayerBoard.Player1.BackColor = Color.Green
+        PlayerBoard.Player1.ForeColor = Color.White
+
         'close EnterHost
         EnterHost.Hide()
     End Sub
 
     Private Sub MasterButton_Click(sender As Object, e As EventArgs) Handles MasterButton.Click
         'check if round clock is running
-        If Round.Enabled = True Then
-            If currentRound = 1 Then
-                'set Player1 to green on PlayerBoard
-                PlayerBoard.Player1.BackColor = Color.Green
-                PlayerBoard.Player1.ForeColor = Color.White
-            End If
+        If RoundClock.Text = 60 Then
+            'start round clock
+            Round.Start()
         Else
-            If RoundClock.Text = 60 Then
-                'start round clock
-                Round.Start()
-            Else
-                If RoundClock.Text = 0 And currentRound < 2 Then
-                    If Player1.BackColor = Color.Red Then
-                        'hide Player1
-                        Player1.Visible = False
-                        Player1Score.Visible = False
-                        Player1Yen.Visible = False
-                        Player1Button.Visible = False
-                        PlayerBoard.Player1.Visible = False
-                        PlayerBoard.Player1Score.Visible = False
-                        PlayerBoard.Player1Yen.Visible = False
-                    ElseIf Player2.BackColor = Color.Red Then
-                        'hide Player2
-                        Player2.Visible = False
-                        Player2Score.Visible = False
-                        Player2Yen.Visible = False
-                        Player2Button.Visible = False
-                        PlayerBoard.Player2.Visible = False
-                        PlayerBoard.Player2Score.Visible = False
-                        PlayerBoard.Player2Yen.Visible = False
-                    ElseIf Player3.BackColor = Color.Red Then
-                        'hide Player3
-                        Player3.Visible = False
-                        Player3Score.Visible = False
-                        Player3Yen.Visible = False
-                        Player3Button.Visible = False
-                        PlayerBoard.Player3.Visible = False
-                        PlayerBoard.Player3Score.Visible = False
-                        PlayerBoard.Player3Yen.Visible = False
-                    ElseIf Player4.BackColor = Color.Red Then
-                        'hide Player4
-                        Player4.Visible = False
-                        Player4Score.Visible = False
-                        Player4Yen.Visible = False
-                        Player4Button.Visible = False
-                        PlayerBoard.Player4.Visible = False
-                        PlayerBoard.Player4Score.Visible = False
-                        PlayerBoard.Player4Yen.Visible = False
-                    Else
-                        'hide Player5
-                        Player5.Visible = False
-                        Player5Score.Visible = False
-                        Player5Yen.Visible = False
-                        Player5Button.Visible = False
-                        PlayerBoard.Player5.Visible = False
-                        PlayerBoard.Player5Score.Visible = False
-                        PlayerBoard.Player5Yen.Visible = False
-                    End If
-
-                    'takeway one from playersingame
-                    playersingame -= 1
-
-                    'reset round clock
-                    RoundClock.Text = 60
-                    PlayerBoard.RoundClock.Text = RoundClock.Text
-
-                    currentRound += 1
-
-                    If currentRound = 2 Then
-                        'add nine to questions remaining
-                        QuestionsRemaining.Text = QuestionsRemaining.Text + 9
-                        PlayerBoard.QuestionsRemaining.Text = QuestionsRemaining.Text
-
-                        'reset playerinred
-                        playerinred = 0
-                    End If
+            If RoundClock.Text = 0 And currentRound < 2 Then
+                If Player1.BackColor = Color.Red Then
+                    'hide Player1
+                    Player1.Visible = False
+                    Player1Score.Visible = False
+                    Player1Yen.Visible = False
+                    Player1Button.Visible = False
+                    PlayerBoard.Player1.Visible = False
+                    PlayerBoard.Player1Score.Visible = False
+                    PlayerBoard.Player1Yen.Visible = False
+                ElseIf Player2.BackColor = Color.Red Then
+                    'hide Player2
+                    Player2.Visible = False
+                    Player2Score.Visible = False
+                    Player2Yen.Visible = False
+                    Player2Button.Visible = False
+                    PlayerBoard.Player2.Visible = False
+                    PlayerBoard.Player2Score.Visible = False
+                    PlayerBoard.Player2Yen.Visible = False
+                ElseIf Player3.BackColor = Color.Red Then
+                    'hide Player3
+                    Player3.Visible = False
+                    Player3Score.Visible = False
+                    Player3Yen.Visible = False
+                    Player3Button.Visible = False
+                    PlayerBoard.Player3.Visible = False
+                    PlayerBoard.Player3Score.Visible = False
+                    PlayerBoard.Player3Yen.Visible = False
+                ElseIf Player4.BackColor = Color.Red Then
+                    'hide Player4
+                    Player4.Visible = False
+                    Player4Score.Visible = False
+                    Player4Yen.Visible = False
+                    Player4Button.Visible = False
+                    PlayerBoard.Player4.Visible = False
+                    PlayerBoard.Player4Score.Visible = False
+                    PlayerBoard.Player4Yen.Visible = False
                 Else
-                    If Player1.BackColor = Color.Red Then
-                        'hide Player1
-                        Player1.Visible = False
-                        Player1Score.Visible = False
-                        Player1Yen.Visible = False
-                        Player1Button.Visible = False
-                        PlayerBoard.Player1.Visible = False
-                        PlayerBoard.Player1Score.Visible = False
-                        PlayerBoard.Player1Yen.Visible = False
-                    ElseIf Player2.BackColor = Color.Red Then
-                        'hide Player2
-                        Player2.Visible = False
-                        Player2Score.Visible = False
-                        Player2Yen.Visible = False
-                        Player2Button.Visible = False
-                        PlayerBoard.Player2.Visible = False
-                        PlayerBoard.Player2Score.Visible = False
-                        PlayerBoard.Player2Yen.Visible = False
-                    ElseIf Player3.BackColor = Color.Red Then
-                        'hide Player3
-                        Player3.Visible = False
-                        Player3Score.Visible = False
-                        Player3Yen.Visible = False
-                        Player3Button.Visible = False
-                        PlayerBoard.Player3.Visible = False
-                        PlayerBoard.Player3Score.Visible = False
-                        PlayerBoard.Player3Yen.Visible = False
-                    ElseIf Player4.BackColor = Color.Red Then
-                        'hide Player4
-                        Player4.Visible = False
-                        Player4Score.Visible = False
-                        Player4Yen.Visible = False
-                        Player4Button.Visible = False
-                        PlayerBoard.Player4.Visible = False
-                        PlayerBoard.Player4Score.Visible = False
-                        PlayerBoard.Player4Yen.Visible = False
-                    Else
-                        'hide Player5
-                        Player5.Visible = False
-                        Player5Score.Visible = False
-                        Player5Yen.Visible = False
-                        Player5Button.Visible = False
-                        PlayerBoard.Player5.Visible = False
-                        PlayerBoard.Player5Score.Visible = False
-                        PlayerBoard.Player5Yen.Visible = False
-                    End If
-
-                    'put Player1 in the LowerBracketPlay
-                    LowerBracketPlayOrPass.Player2.Text = InputBox("Enter Name that goes to Lower Bracket Play or Pass", "Lower Bracket Play or Pass")
-                    LowerBracketPlayOrPass.Player2YenScore.Text = InputBox("Enter Yen Score", "Lower Bracket Play or Pass")
-
-                    'transfer other players to UpperBracketPlayOrPass
-                    UpperBracketPlayOrPass.Player1.Text = InputBox("Enter First Player Name that goes to Upper Bracket Play or Pass", "Upper Bracket Play or Pass")
-                    UpperBracketPlayOrPass.Player1YenScore.Text = InputBox("Enter First Player Yen Score", "Upper Bracket Play or Pass")
-                    UpperBracketPlayOrPass.Player2.Text = InputBox("Enter Second Player Name that goes to Upper Bracket Play or Pass", "Upper Bracket Play or Pass")
-                    UpperBracketPlayOrPass.Player2YenScore.Text = InputBox("Enter Second Player Yen Score", "Upper Bracket Play or Pass")
-
-                    'open UpperBracketPlayOrPass
-                    UpperBracketPlayOrPass.Show()
+                    'hide Player5
+                    Player5.Visible = False
+                    Player5Score.Visible = False
+                    Player5Yen.Visible = False
+                    Player5Button.Visible = False
+                    PlayerBoard.Player5.Visible = False
+                    PlayerBoard.Player5Score.Visible = False
+                    PlayerBoard.Player5Yen.Visible = False
                 End If
+
+                'takeway one from playersingame
+                playersingame -= 1
+
+                'reset round clock
+                RoundClock.Text = 60
+                PlayerBoard.RoundClock.Text = RoundClock.Text
+
+                currentRound += 1
+
+                If currentRound = 2 Then
+                    'add nine to questions remaining
+                    QuestionsRemaining.Text = QuestionsRemaining.Text + 9
+                    PlayerBoard.QuestionsRemaining.Text = QuestionsRemaining.Text
+
+                    'reset playerinred
+                    playerinred = 0
+                End If
+            Else
+                If Player1.BackColor = Color.Red Then
+                    'hide Player1
+                    Player1.Visible = False
+                    Player1Score.Visible = False
+                    Player1Yen.Visible = False
+                    Player1Button.Visible = False
+                    PlayerBoard.Player1.Visible = False
+                    PlayerBoard.Player1Score.Visible = False
+                    PlayerBoard.Player1Yen.Visible = False
+                ElseIf Player2.BackColor = Color.Red Then
+                    'hide Player2
+                    Player2.Visible = False
+                    Player2Score.Visible = False
+                    Player2Yen.Visible = False
+                    Player2Button.Visible = False
+                    PlayerBoard.Player2.Visible = False
+                    PlayerBoard.Player2Score.Visible = False
+                    PlayerBoard.Player2Yen.Visible = False
+                ElseIf Player3.BackColor = Color.Red Then
+                    'hide Player3
+                    Player3.Visible = False
+                    Player3Score.Visible = False
+                    Player3Yen.Visible = False
+                    Player3Button.Visible = False
+                    PlayerBoard.Player3.Visible = False
+                    PlayerBoard.Player3Score.Visible = False
+                    PlayerBoard.Player3Yen.Visible = False
+                ElseIf Player4.BackColor = Color.Red Then
+                    'hide Player4
+                    Player4.Visible = False
+                    Player4Score.Visible = False
+                    Player4Yen.Visible = False
+                    Player4Button.Visible = False
+                    PlayerBoard.Player4.Visible = False
+                    PlayerBoard.Player4Score.Visible = False
+                    PlayerBoard.Player4Yen.Visible = False
+                Else
+                    'hide Player5
+                    Player5.Visible = False
+                    Player5Score.Visible = False
+                    Player5Yen.Visible = False
+                    Player5Button.Visible = False
+                    PlayerBoard.Player5.Visible = False
+                    PlayerBoard.Player5Score.Visible = False
+                    PlayerBoard.Player5Yen.Visible = False
+                End If
+
+                'put Player1 in the LowerBracketPlay
+                LowerBracketPlayOrPass.Player2.Text = InputBox("Enter Name that goes to Lower Bracket Play or Pass", "Lower Bracket Play or Pass")
+                LowerBracketPlayOrPass.Player2YenScore.Text = InputBox("Enter Yen Score", "Lower Bracket Play or Pass")
+
+                'transfer other players to UpperBracketPlayOrPass
+                UpperBracketPlayOrPass.Player1.Text = InputBox("Enter First Player Name that goes to Upper Bracket Play or Pass", "Upper Bracket Play or Pass")
+                UpperBracketPlayOrPass.Player1YenScore.Text = InputBox("Enter First Player Yen Score", "Upper Bracket Play or Pass")
+                UpperBracketPlayOrPass.Player2.Text = InputBox("Enter Second Player Name that goes to Upper Bracket Play or Pass", "Upper Bracket Play or Pass")
+                UpperBracketPlayOrPass.Player2YenScore.Text = InputBox("Enter Second Player Yen Score", "Upper Bracket Play or Pass")
+
+                'open UpperBracketPlayOrPass
+                UpperBracketPlayOrPass.Show()
             End If
         End If
     End Sub

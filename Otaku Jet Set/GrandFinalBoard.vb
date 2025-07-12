@@ -5,6 +5,7 @@
     Dim JapaneseCount As Integer = 0
     Dim ThirdLanguageCount As Integer = 0
     Dim count As Integer = 0
+    Dim question As Integer = 0
 
     Private Sub GrandFinalBoard_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         'load the Grand Final topics
@@ -43,8 +44,6 @@
         PlayerBoard.Seconds.Visible = True
         PlayerBoard.Point.Visible = True
         PlayerBoard.Tenths.Visible = True
-        PlayerBoard.Hundardths.Visible = True
-        PlayerBoard.Thousandths.Visible = True
 
         PlayerBoard.Player1Final.Text = Player1.Text
         PlayerBoard.Player1YenScore.Text = Player1YenScore.Text
@@ -61,6 +60,7 @@
 
         'load up the first topic
         NumberInSequence.Text = GrandFinal(0)
+        question = 1
     End Sub
 
     Private Sub MasterButton_Click(sender As Object, e As EventArgs) Handles MasterButton.Click
@@ -82,52 +82,31 @@
     End Sub
 
     Private Sub FinalClock_Tick(sender As Object, e As EventArgs) Handles FinalClock.Tick
-        If Thousandths.Text = 0 Then
-            If Hundardths.Text = 0 Then
-                If Tenths.Text = 0 Then
-                    If Seconds.Text = 0 Then
-                        If Mintunes.Text = 0 Then
-                            'stop the FinalClock
-                            FinalClock.Stop()
-                        Else
-                            'take away one form mintune
-                            Mintunes.Text -= 1
-
-                            'put seconds to 59
-                            Seconds.Text = 59
-
-                            'put tenths, hundardths, and thousands to 9
-                            Tenths.Text = 9
-                            Hundardths.Text = 9
-                            Thousandths.Text = 9
-                        End If
-                    Else
-                        'take away one from second
-                        Seconds.Text -= 1
-
-                        'put tenths, hundardths, and thousands to 9
-                        Tenths.Text = 9
-                        Hundardths.Text = 9
-                        Thousandths.Text = 9
-                    End If
+        If Tenths.Text = 0 Then
+            If Seconds.Text = 0 Then
+                If Mintunes.Text = 0 Then
+                    'stop the FinalClock
+                    FinalClock.Stop()
                 Else
-                    'take away one from tenths
-                    Tenths.Text -= 1
+                    'take away one form mintune
+                    Mintunes.Text -= 1
 
-                    'put hundarths and thousands to 9
-                    Hundardths.Text = 9
-                    Thousandths.Text = 9
+                    'put seconds to 59
+                    Seconds.Text = 59
+
+                    'put tenths, hundardths, and thousands to 9
+                    Tenths.Text = 9
                 End If
             Else
-                'take away one from hundarths
-                Hundardths.Text -= 1
+                'take away one from second
+                Seconds.Text -= 1
 
-                'put thousands to 9
-                Thousandths.Text = 9
+                'put tenths, hundardths, and thousands to 9
+                Tenths.Text = 9
             End If
         Else
-            'take away one from thousandths
-            Thousandths.Text -= 1
+            'take away one from tenths
+            Tenths.Text -= 1
         End If
     End Sub
 
@@ -708,6 +687,17 @@
             PlayerBoard.Language1.Visible = False
         End If
 
+        'hide the topics
+        PlayerBoard.Topic1.Visible = False
+        PlayerBoard.Topic2.Visible = False
+        PlayerBoard.Topic3.Visible = False
+        PlayerBoard.Topic4.Visible = False
+        PlayerBoard.Topic5.Visible = False
+        PlayerBoard.Topic6.Visible = False
+        PlayerBoard.Topic7.Visible = False
+        PlayerBoard.Topic8.Visible = False
+        PlayerBoard.Topic9.Visible = False
+
         'enable scordboard
         Player1Final.Enabled = True
         Player2Final.Enabled = True
@@ -727,6 +717,17 @@
             Japanese.Visible = False
             PlayerBoard.Language2.Visible = False
         End If
+
+        'hide the topics
+        PlayerBoard.Topic1.Visible = False
+        PlayerBoard.Topic2.Visible = False
+        PlayerBoard.Topic3.Visible = False
+        PlayerBoard.Topic4.Visible = False
+        PlayerBoard.Topic5.Visible = False
+        PlayerBoard.Topic6.Visible = False
+        PlayerBoard.Topic7.Visible = False
+        PlayerBoard.Topic8.Visible = False
+        PlayerBoard.Topic9.Visible = False
 
         'enable scordboard
         Player1Final.Enabled = True
@@ -748,6 +749,17 @@
             PlayerBoard.Language3.Visible = False
         End If
 
+        'hide the topics
+        PlayerBoard.Topic1.Visible = False
+        PlayerBoard.Topic2.Visible = False
+        PlayerBoard.Topic3.Visible = False
+        PlayerBoard.Topic4.Visible = False
+        PlayerBoard.Topic5.Visible = False
+        PlayerBoard.Topic6.Visible = False
+        PlayerBoard.Topic7.Visible = False
+        PlayerBoard.Topic8.Visible = False
+        PlayerBoard.Topic9.Visible = False
+
         'enable scordboard
         Player1Final.Enabled = True
         Player2Final.Enabled = True
@@ -762,7 +774,7 @@
         'add one point to the Player 1 score
         Player1Score.Text += 1
 
-        If Player1Score.Text = 5 Or (Mintunes.Text = 0 And Seconds.Text = 0 And Tenths.Text = 0 And Hundardths.Text = 0 And Thousandths.Text = 0 And (Player1Score.Text > Player2Score.Text)) Then
+        If Player1Score.Text = 5 Or (Mintunes.Text = 0 And Seconds.Text = 0 And Tenths.Text = 0 And (Player1Score.Text > Player2Score.Text)) Then
             If Player1Score.Text = 5 Then
                 'stop the finalclock
                 FinalClock.Stop()
@@ -792,6 +804,12 @@
             Choice8.Enabled = True
             Choice9.Enabled = True
 
+            'set the next number in sequence
+            NumberInSequence.Text = GrandFinal(question)
+
+            'add one to question
+            question += 1
+
             'disable the score
             Player1Final.Enabled = False
             Player2Final.Enabled = False
@@ -802,7 +820,7 @@
         'add one point to the Player 2 score
         Player2Score.Text += 1
 
-        If Player2Score.Text = 5 Or (Mintunes.Text = 0 And Seconds.Text = 0 And Tenths.Text = 0 And Hundardths.Text = 0 And Thousandths.Text = 0 And (Player2Score.Text > Player1Score.Text)) Then
+        If Player2Score.Text = 5 Or (Mintunes.Text = 0 And Seconds.Text = 0 And Tenths.Text = 0 And (Player2Score.Text > Player1Score.Text)) Then
             If Player2Score.Text = 5 Then
                 'stop the finalclock
                 FinalClock.Stop()
@@ -831,6 +849,12 @@
             Choice7.Enabled = True
             Choice8.Enabled = True
             Choice9.Enabled = True
+
+            'set the next number in sequence
+            NumberInSequence.Text = GrandFinal(question)
+
+            'add one to question
+            question += 1
 
             'disable the score
             Player1Final.Enabled = False
