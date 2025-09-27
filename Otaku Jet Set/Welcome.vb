@@ -9,12 +9,6 @@
         EnterHost.contestants = IO.File.ReadAllLines(PlayerLoader.FileName)
         InTheRed.contestants = IO.File.ReadAllLines(PlayerLoader.FileName)
 
-        'load Round1
-        AnswerLoader.ShowDialog()
-    End Sub
-
-    Private Sub AnswerLoader_FileOk(sender As Object, e As System.ComponentModel.CancelEventArgs) Handles AnswerLoader.FileOk
-        InTheRed.answer = IO.File.ReadAllLines(AnswerLoader.FileName)
 
         'show the Opening Theme
         OpeningTheme.Show()

@@ -23,7 +23,6 @@ Partial Class Welcome
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.btnStart = New System.Windows.Forms.Button()
-        Me.AnswerLoader = New System.Windows.Forms.OpenFileDialog()
         Me.PlayerLoader = New System.Windows.Forms.OpenFileDialog()
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -37,10 +36,6 @@ Partial Class Welcome
         Me.btnStart.TabIndex = 0
         Me.btnStart.Text = "Start Game"
         Me.btnStart.UseVisualStyleBackColor = True
-        '
-        'AnswerLoader
-        '
-        Me.AnswerLoader.FileName = "OpenFileDialog1"
         '
         'PlayerLoader
         '
@@ -71,7 +66,6 @@ Partial Class Welcome
     End Sub
 
     Friend WithEvents btnStart As Button
-    Friend WithEvents AnswerLoader As OpenFileDialog
     Friend WithEvents PlayerLoader As OpenFileDialog
     Friend WithEvents PictureBox1 As PictureBox
 End Class
