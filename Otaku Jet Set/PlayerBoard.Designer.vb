@@ -265,7 +265,7 @@ Partial Class PlayerBoard
         Me.QuestionValue.Name = "QuestionValue"
         Me.QuestionValue.Size = New System.Drawing.Size(47, 33)
         Me.QuestionValue.TabIndex = 71
-        Me.QuestionValue.Text = "50"
+        Me.QuestionValue.Text = "25"
         Me.QuestionValue.Visible = False
         '
         'QuestionValueYen
@@ -285,9 +285,9 @@ Partial Class PlayerBoard
         Me.RoundClock.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.RoundClock.Location = New System.Drawing.Point(365, 20)
         Me.RoundClock.Name = "RoundClock"
-        Me.RoundClock.Size = New System.Drawing.Size(47, 33)
+        Me.RoundClock.Size = New System.Drawing.Size(63, 33)
         Me.RoundClock.TabIndex = 66
-        Me.RoundClock.Text = "60"
+        Me.RoundClock.Text = "180"
         Me.RoundClock.Visible = False
         '
         'Topic9
