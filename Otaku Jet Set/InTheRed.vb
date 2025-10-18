@@ -2,7 +2,7 @@
     Friend contestants(5) As String
     Dim currentQuestion As Integer = 0
     Dim player As Integer = 1
-    Dim currentPlayer As Integer = 1
+    Dim currentPlayer As Integer = 0
     Dim playerinred As Integer = 0
     Dim playersingame As Integer = 5
     Dim currentRound As Integer = 1
@@ -48,6 +48,17 @@
             Case 0, 2, 4
                 'start timer
                 Round.Start()
+
+                If count = 0 Then
+                    'set player1 to green
+                    Player1.BackColor = Color.Green
+                    PlayerBoard.Player1.BackColor = Color.Green
+                    Player1.ForeColor = Color.White
+                    PlayerBoard.Player1.ForeColor = Color.White
+
+                    'set current player
+                    currentPlayer = 1
+                End If
             Case 1, 3
                 'check to see if player is in the red
                 If playerinred = 1 Then
@@ -194,5 +205,259 @@
                 'open UpperBracketPlayOrPass
                 UpperBracketPlayOrPass.Show()
         End Select
+    End Sub
+
+    Private Sub Player1Button_Click(sender As Object, e As EventArgs) Handles Player1Button.Click
+        'turn Player1 to orange
+        Player1.BackColor = Color.Orange
+        PlayerBoard.Player1.BackColor = Color.Orange
+    End Sub
+
+    Private Sub Player2Button_Click(sender As Object, e As EventArgs) Handles Player2Button.Click
+        'turn Player2 to orange
+        Player2.BackColor = Color.Orange
+        PlayerBoard.Player2.BackColor = Color.Orange
+    End Sub
+
+    Private Sub Player3Button_Click(sender As Object, e As EventArgs) Handles Player3Button.Click
+        'turn Player3 to orange
+        Player3.BackColor = Color.Orange
+        PlayerBoard.Player3.BackColor = Color.Orange
+    End Sub
+
+    Private Sub Player4Button_Click(sender As Object, e As EventArgs) Handles Player4Button.Click
+        'turn Player4 to orange
+        Player4.BackColor = Color.Orange
+        PlayerBoard.Player4.BackColor = Color.Orange
+    End Sub
+
+    Private Sub Player5Button_Click(sender As Object, e As EventArgs) Handles Player5Button.Click
+        'turn Player5 to orange
+        Player5.BackColor = Color.Orange
+        PlayerBoard.Player5.BackColor = Color.Orange
+    End Sub
+
+    Private Sub Player1Correct_Click(sender As Object, e As EventArgs) Handles Player1Correct.Click
+        If Player1.BackColor = Color.Orange Then
+            'reset Player1 backcolor to default
+            Player1.BackColor = Control.DefaultBackColor
+            PlayerBoard.Player1.BackColor = Control.DefaultBackColor
+            Player1.ForeColor = Control.DefaultForeColor
+            PlayerBoard.Player1.ForeColor = Control.DefaultForeColor
+        End If
+
+        'add question value to Player1 score
+        Player1Score.Text = CInt(Player1Score.Text) + CInt(QuestionValueYen.Text)
+        PlayerBoard.Player1Score.Text = Player1Score.Text
+
+        'check to see if other players are in green for bad pass
+        If Player2.BackColor = BackColor.Green Then
+            'turn Player2 to red
+            Player2.BackColor = Color.Red
+            PlayerBoard.Player2.BackColor = Color.Red
+            playerinred = 2
+        ElseIf Player3.BackColor = BackColor.Green Then
+            'turn Player3 to red
+            Player3.BackColor = Color.Red
+            PlayerBoard.Player3.BackColor = Color.Red
+            playerinred = 3
+        ElseIf Player4.BackColor = BackColor.Green Then
+            'turn Player4 to red
+            Player4.BackColor = Color.Red
+            PlayerBoard.Player4.BackColor = Color.Red
+            playerinred = 4
+        ElseIf Player5.BackColor = BackColor.Green Then
+            'turn Player5 to red
+            Player5.BackColor = Color.Red
+            PlayerBoard.Player5.BackColor = Color.Red
+            playerinred = 5
+        End If
+
+        'perform NextPlayer
+        NextPlayer()
+    End Sub
+
+    Private Sub Player2Correct_Click(sender As Object, e As EventArgs) Handles Player2Correct.Click
+        If Player2.BackColor = Color.Orange Then
+            'reset Player2 backcolor to default
+            Player2.BackColor = Control.DefaultBackColor
+            PlayerBoard.Player2.BackColor = Control.DefaultBackColor
+            Player2.ForeColor = Control.DefaultForeColor
+            PlayerBoard.Player2.ForeColor = Control.DefaultForeColor
+        End If
+
+        'add question value to Player2 score
+        Player2Score.Text = CInt(Player2Score.Text) + CInt(QuestionValueYen.Text)
+        PlayerBoard.Player2Score.Text = Player2Score.Text
+
+        'check to see if other players are in green for bad pass
+        If Player1.BackColor = BackColor.Green Then
+            'turn Player1 to red
+            Player1.BackColor = Color.Red
+            PlayerBoard.Player1.BackColor = Color.Red
+            playerinred = 1
+        ElseIf Player3.BackColor = BackColor.Green Then
+            'turn Player3 to red
+            Player3.BackColor = Color.Red
+            PlayerBoard.Player3.BackColor = Color.Red
+            playerinred = 3
+        ElseIf Player4.BackColor = BackColor.Green Then
+            'turn Player4 to red
+            Player4.BackColor = Color.Red
+            PlayerBoard.Player4.BackColor = Color.Red
+            playerinred = 4
+        ElseIf Player5.BackColor = BackColor.Green Then
+            'turn Player5 to red
+            Player5.BackColor = Color.Red
+            PlayerBoard.Player5.BackColor = Color.Red
+            playerinred = 5
+        End If
+
+        'perform NextPlayer
+        NextPlayer()
+    End Sub
+
+    Private Sub Player3Correct_Click(sender As Object, e As EventArgs) Handles Player3Correct.Click
+        If Player3.BackColor = Color.Orange Then
+            'reset Player3 backcolor to default
+            Player3.BackColor = Control.DefaultBackColor
+            PlayerBoard.Player3.BackColor = Control.DefaultBackColor
+            Player3.ForeColor = Control.DefaultForeColor
+            PlayerBoard.Player3.ForeColor = Control.DefaultForeColor
+        End If
+
+        'add question value to Player3 score
+        Player3Score.Text = CInt(Player3Score.Text) + CInt(QuestionValueYen.Text)
+        PlayerBoard.Player3Score.Text = Player3Score.Text
+
+        'check to see if other players are in green for bad pass
+        If Player1.BackColor = BackColor.Green Then
+            'turn Player1 to red
+            Player1.BackColor = Color.Red
+            PlayerBoard.Player1.BackColor = Color.Red
+            playerinred = 1
+        ElseIf Player2.BackColor = BackColor.Green Then
+            'turn Player2 to red
+            Player2.BackColor = Color.Red
+            PlayerBoard.Player2.BackColor = Color.Red
+            playerinred = 2
+        ElseIf Player4.BackColor = BackColor.Green Then
+            'turn Player4 to red
+            Player4.BackColor = Color.Red
+            PlayerBoard.Player4.BackColor = Color.Red
+            playerinred = 4
+        ElseIf Player5.BackColor = BackColor.Green Then
+            'turn Player5 to red
+            Player5.BackColor = Color.Red
+            PlayerBoard.Player5.BackColor = Color.Red
+            playerinred = 5
+        End If
+
+        'perform NextPlayer
+        NextPlayer()
+    End Sub
+
+    Private Sub Player4Correct_Click(sender As Object, e As EventArgs) Handles Player4Correct.Click
+        If Player4.BackColor = Color.Orange Then
+            'reset Player4 backcolor to default
+            Player4.BackColor = Control.DefaultBackColor
+            PlayerBoard.Player4.BackColor = Control.DefaultBackColor
+            Player4.ForeColor = Control.DefaultForeColor
+            PlayerBoard.Player4.ForeColor = Control.DefaultForeColor
+        End If
+
+        'add question value to Player4 score
+        Player4Score.Text = CInt(Player4Score.Text) + CInt(QuestionValueYen.Text)
+        PlayerBoard.Player4Score.Text = Player4Score.Text
+
+        'check to see if other players are in green for bad pass
+        If Player1.BackColor = BackColor.Green Then
+            'turn Player1 to red
+            Player1.BackColor = Color.Red
+            PlayerBoard.Player1.BackColor = Color.Red
+            playerinred = 1
+        ElseIf Player2.BackColor = BackColor.Green Then
+            'turn Player2 to red
+            Player2.BackColor = Color.Red
+            PlayerBoard.Player2.BackColor = Color.Red
+            playerinred = 2
+        ElseIf Player3.BackColor = BackColor.Green Then
+            'turn Player3 to red
+            Player3.BackColor = Color.Red
+            PlayerBoard.Player3.BackColor = Color.Red
+            playerinred = 3
+        ElseIf Player5.BackColor = BackColor.Green Then
+            'turn Player5 to red
+            Player5.BackColor = Color.Red
+            PlayerBoard.Player5.BackColor = Color.Red
+            playerinred = 5
+        End If
+
+        'perform NextPlayer
+        NextPlayer()
+    End Sub
+
+    Private Sub Player5Correct_Click(sender As Object, e As EventArgs) Handles Player5Correct.Click
+        If Player5.BackColor = Color.Orange Then
+            'reset Player5 backcolor to default
+            Player5.BackColor = Control.DefaultBackColor
+            PlayerBoard.Player5.BackColor = Control.DefaultBackColor
+            Player5.ForeColor = Control.DefaultForeColor
+            PlayerBoard.Player5.ForeColor = Control.DefaultForeColor
+        End If
+
+        'add question value to Player5 score
+        Player5Score.Text = CInt(Player5Score.Text) + CInt(QuestionValueYen.Text)
+        PlayerBoard.Player5Score.Text = Player5Score.Text
+
+        'check to see if other players are in green for bad pass
+        If Player1.BackColor = BackColor.Green Then
+            'turn Player1 to red
+            Player1.BackColor = Color.Red
+            PlayerBoard.Player1.BackColor = Color.Red
+            playerinred = 1
+        ElseIf Player2.BackColor = BackColor.Green Then
+            'turn Player2 to red
+            Player2.BackColor = Color.Red
+            PlayerBoard.Player2.BackColor = Color.Red
+            playerinred = 2
+        ElseIf Player3.BackColor = BackColor.Green Then
+            'turn Player3 to red
+            Player3.BackColor = Color.Red
+            PlayerBoard.Player3.BackColor = Color.Red
+            playerinred = 3
+        ElseIf Player4.BackColor = BackColor.Green Then
+            'turn Player4 to red
+            Player4.BackColor = Color.Red
+            PlayerBoard.Player4.BackColor = Color.Red
+            playerinred = 4
+        End If
+
+        'perform NextPlayer
+        NextPlayer()
+    End Sub
+
+    Private Sub Player1Incorrect_Click(sender As Object, e As EventArgs) Handles Player1Incorrect.Click
+
+    End Sub
+
+    Private Sub Player2Incorrect_Click(sender As Object, e As EventArgs) Handles Player2Incorrect.Click
+
+    End Sub
+
+    Private Sub Player3Incorrect_Click(sender As Object, e As EventArgs) Handles Player3Incorrect.Click
+
+    End Sub
+
+    Private Sub Player4Incorrect_Click(sender As Object, e As EventArgs) Handles Player4Incorrect.Click
+
+    End Sub
+
+    Private Sub Player5Incorrect_Click(sender As Object, e As EventArgs) Handles Player5Incorrect.Click
+
+    End Sub
+
+    Sub NextPlayer()
+
     End Sub
 End Class

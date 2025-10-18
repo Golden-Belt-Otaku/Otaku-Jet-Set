@@ -28,7 +28,6 @@ Partial Class InTheRed
         Me.Player3Button = New System.Windows.Forms.Button()
         Me.Player4Button = New System.Windows.Forms.Button()
         Me.Player5Button = New System.Windows.Forms.Button()
-        Me.Player1 = New System.Windows.Forms.Label()
         Me.Player2 = New System.Windows.Forms.Label()
         Me.Player3 = New System.Windows.Forms.Label()
         Me.Player4 = New System.Windows.Forms.Label()
@@ -59,6 +58,7 @@ Partial Class InTheRed
         Me.Player4Incorrect = New System.Windows.Forms.Button()
         Me.Round = New System.Windows.Forms.Timer(Me.components)
         Me.Player5Incorrect = New System.Windows.Forms.Button()
+        Me.Player1 = New System.Windows.Forms.Label()
         Me.SuspendLayout()
         '
         'Player1Button
@@ -105,18 +105,6 @@ Partial Class InTheRed
         Me.Player5Button.TabIndex = 13
         Me.Player5Button.Text = "Player 5"
         Me.Player5Button.UseVisualStyleBackColor = True
-        '
-        'Player1
-        '
-        Me.Player1.AutoSize = True
-        Me.Player1.BackColor = System.Drawing.Color.Green
-        Me.Player1.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Player1.ForeColor = System.Drawing.Color.White
-        Me.Player1.Location = New System.Drawing.Point(80, 418)
-        Me.Player1.Name = "Player1"
-        Me.Player1.Size = New System.Drawing.Size(122, 33)
-        Me.Player1.TabIndex = 14
-        Me.Player1.Text = "Player 1"
         '
         'Player2
         '
@@ -401,11 +389,23 @@ Partial Class InTheRed
         Me.Player5Incorrect.Text = "Player 5 Incorrect"
         Me.Player5Incorrect.UseVisualStyleBackColor = True
         '
+        'Player1
+        '
+        Me.Player1.AutoSize = True
+        Me.Player1.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Player1.Location = New System.Drawing.Point(80, 418)
+        Me.Player1.Name = "Player1"
+        Me.Player1.Size = New System.Drawing.Size(122, 33)
+        Me.Player1.TabIndex = 53
+        Me.Player1.Text = "Player 1"
+        Me.Player1.Visible = False
+        '
         'InTheRed
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1008, 537)
+        Me.Controls.Add(Me.Player1)
         Me.Controls.Add(Me.Player5Incorrect)
         Me.Controls.Add(Me.QuestionsRemaining)
         Me.Controls.Add(Me.Player5Score)
@@ -426,7 +426,6 @@ Partial Class InTheRed
         Me.Controls.Add(Me.Player4)
         Me.Controls.Add(Me.Player3)
         Me.Controls.Add(Me.Player2)
-        Me.Controls.Add(Me.Player1)
         Me.Controls.Add(Me.Player1Button)
         Me.Controls.Add(Me.Player4Incorrect)
         Me.Controls.Add(Me.Player3Incorrect)
@@ -452,7 +451,6 @@ Partial Class InTheRed
     Friend WithEvents Player3Button As Button
     Friend WithEvents Player4Button As Button
     Friend WithEvents Player5Button As Button
-    Friend WithEvents Player1 As Label
     Friend WithEvents Player2 As Label
     Friend WithEvents Player3 As Label
     Friend WithEvents Player4 As Label
@@ -483,4 +481,5 @@ Partial Class InTheRed
     Friend WithEvents Player4Incorrect As Button
     Friend WithEvents Round As Timer
     Friend WithEvents Player5Incorrect As Button
+    Friend WithEvents Player1 As Label
 End Class
