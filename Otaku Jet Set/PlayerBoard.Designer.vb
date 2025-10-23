@@ -626,9 +626,9 @@ Partial Class PlayerBoard
         Me.Language3.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Language3.Location = New System.Drawing.Point(701, 346)
         Me.Language3.Name = "Language3"
-        Me.Language3.Size = New System.Drawing.Size(121, 33)
+        Me.Language3.Size = New System.Drawing.Size(120, 33)
         Me.Language3.TabIndex = 104
-        Me.Language3.Text = "Russain"
+        Me.Language3.Text = "Spanish"
         Me.Language3.Visible = False
         '
         'Colin

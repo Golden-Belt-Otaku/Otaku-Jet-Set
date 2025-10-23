@@ -421,7 +421,7 @@ Partial Class GrandFinalBoard
         Me.ThirdLanguage.Name = "ThirdLanguage"
         Me.ThirdLanguage.Size = New System.Drawing.Size(121, 23)
         Me.ThirdLanguage.TabIndex = 93
-        Me.ThirdLanguage.Text = "Russian"
+        Me.ThirdLanguage.Text = "Spanish"
         Me.ThirdLanguage.UseVisualStyleBackColor = True
         '
         'Player1Final
