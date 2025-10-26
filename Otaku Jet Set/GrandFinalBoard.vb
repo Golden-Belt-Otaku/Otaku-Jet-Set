@@ -9,15 +9,15 @@
 
     Private Sub GrandFinalBoard_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         'load the Grand Final topics
-        Topic1.Text = "Girls with Guns"
-        Topic2.Text = "Sword Art Online"
-        Topic3.Text = "Bodacious Space Pirates"
-        Topic4.Text = ".hack//Roots"
-        Topic5.Text = "Eren Jaeger"
-        Topic6.Text = "Officer Jenny"
-        Topic7.Text = "Kamiya Kaoru"
-        Topic8.Text = "Outlaw Star"
-        Topic9.Text = "Keiko Kitagawa"
+        Topic1.Text = "Amuro Ray"
+        Topic2.Text = "Murrue Ramius"
+        Topic3.Text = "Cherami Leigh"
+        Topic4.Text = "UC 0079"
+        Topic5.Text = "Duo Maxwell"
+        Topic6.Text = "Atra Mixta"
+        Topic7.Text = "Lisa Ann Beley"
+        Topic8.Text = "∀ Gundam"
+        Topic9.Text = "Mu La Flaga"
 
         PlayerBoard.Topic1.Text = Topic1.Text
         PlayerBoard.Topic2.Text = Topic2.Text
