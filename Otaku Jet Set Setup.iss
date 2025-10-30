@@ -2,7 +2,7 @@
 ; SEE THE DOCUMENTATION FOR DETAILS ON CREATING INNO SETUP SCRIPT FILES!
 
 #define MyAppName "Otaku Jet Set"
-#define MyAppVersion "1.1"
+#define MyAppVersion "2.0"
 #define MyAppPublisher "Golden Belt Otaku"
 #define MyAppURL "https://otakujetset.com"
 #define MyAppExeName "Otaku Jet Set.exe"

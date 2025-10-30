@@ -59,6 +59,9 @@
                     'set current player
                     currentPlayer = 1
                 End If
+
+                'disable MasterButton
+                MasterButton.Enabled = False
             Case 1, 3
                 'check to see if player is in the red
                 If playerinred = 1 Then
@@ -617,7 +620,27 @@
         End If
 
         'see who the next player is
-        ChoiceMaker()
+        choiceMaker()
+
+        'take one away from QuestionsRemaining
+        QuestionsRemaining.Text = CInt(QuestionsRemaining.Text) - 1
+
+        'check to see if there is only one player left
+        If QuestionsRemaining.Text = 0 Then
+            'stop the clock
+            Round.Stop()
+
+            'enable MasterButton
+            MasterButton.Enabled = True
+
+            If count = 1 Then
+                'reset value to round 2 first mintune value
+                QuestionValue.Text = "50"
+            ElseIf count = 3 Then
+                'reset value to round 3 first mintune value
+                QuestionValue.Text = "100"
+            End If
+        End If
     End Sub
 
     Sub choiceMaker()
@@ -683,5 +706,44 @@
                     PlayerBoard.Player5.ForeColor = Color.White
                 End If
         End Select
+    End Sub
+
+    Private Sub Round_Tick(sender As Object, e As EventArgs) Handles Round.Tick
+        If RoundClock.Text = 0 Then
+            'stop timer
+            Round.Stop()
+
+            'enable MasterButton
+            MasterButton.Enabled = True
+        Else
+            'take one away from RoundClock
+            RoundClock.Text = CInt(RoundClock.Text) - 1
+
+            If RoundClock.Text = "120" Then
+                Select Case count
+                    Case 1
+                        'set question value to 50
+                        QuestionValue.Text = "50"
+                    Case 3
+                        'set question value to 100
+                        QuestionValue.Text = "100"
+                    Case 5
+                        'set question value to 200
+                        QuestionValue.Text = "200"
+                End Select
+            ElseIf RoundClock.Text = "60" Then
+                Select Case count
+                    Case 1
+                        'set question value to 75
+                        QuestionValue.Text = "75"
+                    Case 3
+                        'set question value to 150
+                        QuestionValue.Text = "150"
+                    Case 5
+                        'set question value to 300
+                        QuestionValue.Text = "300"
+                End Select
+            End If
+        End If
     End Sub
 End Class
