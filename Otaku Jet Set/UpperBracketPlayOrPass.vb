@@ -7,13 +7,13 @@
 
     Private Sub UpperBracketPlayOrPass_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         'load up the UpperBracketFinal array with the answers
-        UpperBracketFinal(0) = "Before"
+        UpperBracketFinal(0) = "After"
         UpperBracketFinal(1) = "After"
         UpperBracketFinal(2) = "Before"
         UpperBracketFinal(3) = "Before"
         UpperBracketFinal(4) = "After"
         UpperBracketFinal(5) = "After"
-        UpperBracketFinal(6) = "After"
+        UpperBracketFinal(6) = "Before"
 
         'hide the In the Red Round
         PlayerBoard.QuestionsRemaining.Visible = False
@@ -84,8 +84,14 @@
         'set question number to 1
         questionNumber = 1
 
-        'Player 1 play first
-        control = Player1.Text
+        'check who plays first
+        If Player1YenScore.Text > Player2YenScore.Text Then
+            'Player 1 has higher yen score, so Player 1 plays first
+            control = Player1.Text
+        Else
+            'Player 2 play first
+            control = Player2.Text
+        End If
 
         'set the original control to the current control
         originalControl = control
@@ -176,8 +182,8 @@
             'transfer content to proper positions
             GrandFinalBoard.Player1.Text = Player2.Text
             GrandFinalBoard.Player1YenScore.Text = Player2YenScore.Text
-            LowerBracketPlayOrPass.Player1.Text = Player2.Text
-            LowerBracketPlayOrPass.Player1YenScore.Text = Player2YenScore.Text
+            LowerBracketPlayOrPass.Player1.Text = Player1.Text
+            LowerBracketPlayOrPass.Player1YenScore.Text = Player1YenScore.Text
 
             'hide the choices and Play/Pass buttons
             PlayButton.Visible = False

@@ -20,15 +20,15 @@
 
     Private Sub SetAButton_Click(sender As Object, e As EventArgs) Handles SetAButton.Click
         'load up Grand Final Board with Set A
-        GrandFinalBoard.GrandFinal(0) = 3
+        GrandFinalBoard.GrandFinal(0) = 4
         GrandFinalBoard.GrandFinal(1) = 2
-        GrandFinalBoard.GrandFinal(2) = 9
-        GrandFinalBoard.GrandFinal(3) = 5
-        GrandFinalBoard.GrandFinal(4) = 4
-        GrandFinalBoard.GrandFinal(5) = 7
-        GrandFinalBoard.GrandFinal(6) = 1
-        GrandFinalBoard.GrandFinal(7) = 6
-        GrandFinalBoard.GrandFinal(8) = 8
+        GrandFinalBoard.GrandFinal(2) = 1
+        GrandFinalBoard.GrandFinal(3) = 8
+        GrandFinalBoard.GrandFinal(4) = 6
+        GrandFinalBoard.GrandFinal(5) = 5
+        GrandFinalBoard.GrandFinal(6) = 7
+        GrandFinalBoard.GrandFinal(7) = 3
+        GrandFinalBoard.GrandFinal(8) = 9
 
         'show the Grand Final Board
         GrandFinalBoard.Show()
@@ -39,15 +39,15 @@
 
     Private Sub SetBButton_Click(sender As Object, e As EventArgs) Handles SetBButton.Click
         'load up Grand Final Board with Set B
-        GrandFinalBoard.GrandFinal(0) = 7
-        GrandFinalBoard.GrandFinal(1) = 2
-        GrandFinalBoard.GrandFinal(2) = 5
-        GrandFinalBoard.GrandFinal(3) = 1
-        GrandFinalBoard.GrandFinal(4) = 6
-        GrandFinalBoard.GrandFinal(5) = 9
-        GrandFinalBoard.GrandFinal(6) = 4
-        GrandFinalBoard.GrandFinal(7) = 3
-        GrandFinalBoard.GrandFinal(8) = 8
+        GrandFinalBoard.GrandFinal(0) = 2
+        GrandFinalBoard.GrandFinal(1) = 7
+        GrandFinalBoard.GrandFinal(2) = 9
+        GrandFinalBoard.GrandFinal(3) = 6
+        GrandFinalBoard.GrandFinal(4) = 8
+        GrandFinalBoard.GrandFinal(5) = 1
+        GrandFinalBoard.GrandFinal(6) = 3
+        GrandFinalBoard.GrandFinal(7) = 5
+        GrandFinalBoard.GrandFinal(8) = 4
 
         'show the Grand Final Board
         GrandFinalBoard.Show()
@@ -58,15 +58,15 @@
 
     Private Sub SetCButton_Click(sender As Object, e As EventArgs) Handles SetCButton.Click
         'load up Grand Final Board with Set C
-        GrandFinalBoard.GrandFinal(0) = 4
-        GrandFinalBoard.GrandFinal(1) = 1
-        GrandFinalBoard.GrandFinal(2) = 9
-        GrandFinalBoard.GrandFinal(3) = 3
-        GrandFinalBoard.GrandFinal(4) = 2
-        GrandFinalBoard.GrandFinal(5) = 6
-        GrandFinalBoard.GrandFinal(6) = 5
-        GrandFinalBoard.GrandFinal(7) = 7
-        GrandFinalBoard.GrandFinal(8) = 8
+        GrandFinalBoard.GrandFinal(0) = 3
+        GrandFinalBoard.GrandFinal(1) = 8
+        GrandFinalBoard.GrandFinal(2) = 5
+        GrandFinalBoard.GrandFinal(3) = 6
+        GrandFinalBoard.GrandFinal(4) = 4
+        GrandFinalBoard.GrandFinal(5) = 2
+        GrandFinalBoard.GrandFinal(6) = 9
+        GrandFinalBoard.GrandFinal(7) = 1
+        GrandFinalBoard.GrandFinal(8) = 7
 
         'show the Grand Final Board
         GrandFinalBoard.Show()

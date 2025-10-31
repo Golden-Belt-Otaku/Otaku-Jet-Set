@@ -63,6 +63,7 @@ Partial Class InTheRed
         '
         'Player1Button
         '
+        Me.Player1Button.Enabled = False
         Me.Player1Button.Location = New System.Drawing.Point(28, 81)
         Me.Player1Button.Name = "Player1Button"
         Me.Player1Button.Size = New System.Drawing.Size(156, 40)
@@ -72,6 +73,7 @@ Partial Class InTheRed
         '
         'Player2Button
         '
+        Me.Player2Button.Enabled = False
         Me.Player2Button.Location = New System.Drawing.Point(209, 81)
         Me.Player2Button.Name = "Player2Button"
         Me.Player2Button.Size = New System.Drawing.Size(156, 40)
@@ -81,6 +83,7 @@ Partial Class InTheRed
         '
         'Player3Button
         '
+        Me.Player3Button.Enabled = False
         Me.Player3Button.Location = New System.Drawing.Point(395, 81)
         Me.Player3Button.Name = "Player3Button"
         Me.Player3Button.Size = New System.Drawing.Size(156, 40)
@@ -90,6 +93,7 @@ Partial Class InTheRed
         '
         'Player4Button
         '
+        Me.Player4Button.Enabled = False
         Me.Player4Button.Location = New System.Drawing.Point(578, 81)
         Me.Player4Button.Name = "Player4Button"
         Me.Player4Button.Size = New System.Drawing.Size(156, 40)
@@ -99,6 +103,7 @@ Partial Class InTheRed
         '
         'Player5Button
         '
+        Me.Player5Button.Enabled = False
         Me.Player5Button.Location = New System.Drawing.Point(771, 81)
         Me.Player5Button.Name = "Player5Button"
         Me.Player5Button.Size = New System.Drawing.Size(156, 40)
@@ -297,6 +302,7 @@ Partial Class InTheRed
         '
         'Player1Correct
         '
+        Me.Player1Correct.Enabled = False
         Me.Player1Correct.Location = New System.Drawing.Point(28, 172)
         Me.Player1Correct.Name = "Player1Correct"
         Me.Player1Correct.Size = New System.Drawing.Size(156, 40)
@@ -306,6 +312,7 @@ Partial Class InTheRed
         '
         'Player2Correct
         '
+        Me.Player2Correct.Enabled = False
         Me.Player2Correct.Location = New System.Drawing.Point(209, 172)
         Me.Player2Correct.Name = "Player2Correct"
         Me.Player2Correct.Size = New System.Drawing.Size(156, 40)
@@ -315,6 +322,7 @@ Partial Class InTheRed
         '
         'Player3Correct
         '
+        Me.Player3Correct.Enabled = False
         Me.Player3Correct.Location = New System.Drawing.Point(395, 172)
         Me.Player3Correct.Name = "Player3Correct"
         Me.Player3Correct.Size = New System.Drawing.Size(156, 40)
@@ -324,6 +332,7 @@ Partial Class InTheRed
         '
         'Player4Correct
         '
+        Me.Player4Correct.Enabled = False
         Me.Player4Correct.Location = New System.Drawing.Point(578, 172)
         Me.Player4Correct.Name = "Player4Correct"
         Me.Player4Correct.Size = New System.Drawing.Size(156, 40)
@@ -333,6 +342,7 @@ Partial Class InTheRed
         '
         'Player5Correct
         '
+        Me.Player5Correct.Enabled = False
         Me.Player5Correct.Location = New System.Drawing.Point(771, 172)
         Me.Player5Correct.Name = "Player5Correct"
         Me.Player5Correct.Size = New System.Drawing.Size(156, 40)
@@ -342,6 +352,7 @@ Partial Class InTheRed
         '
         'Player1Incorrect
         '
+        Me.Player1Incorrect.Enabled = False
         Me.Player1Incorrect.Location = New System.Drawing.Point(28, 274)
         Me.Player1Incorrect.Name = "Player1Incorrect"
         Me.Player1Incorrect.Size = New System.Drawing.Size(156, 40)
@@ -351,6 +362,7 @@ Partial Class InTheRed
         '
         'Player2Incorrect
         '
+        Me.Player2Incorrect.Enabled = False
         Me.Player2Incorrect.Location = New System.Drawing.Point(209, 274)
         Me.Player2Incorrect.Name = "Player2Incorrect"
         Me.Player2Incorrect.Size = New System.Drawing.Size(156, 40)
@@ -360,6 +372,7 @@ Partial Class InTheRed
         '
         'Player3Incorrect
         '
+        Me.Player3Incorrect.Enabled = False
         Me.Player3Incorrect.Location = New System.Drawing.Point(395, 274)
         Me.Player3Incorrect.Name = "Player3Incorrect"
         Me.Player3Incorrect.Size = New System.Drawing.Size(156, 40)
@@ -369,6 +382,7 @@ Partial Class InTheRed
         '
         'Player4Incorrect
         '
+        Me.Player4Incorrect.Enabled = False
         Me.Player4Incorrect.Location = New System.Drawing.Point(578, 274)
         Me.Player4Incorrect.Name = "Player4Incorrect"
         Me.Player4Incorrect.Size = New System.Drawing.Size(156, 40)
@@ -382,6 +396,7 @@ Partial Class InTheRed
         '
         'Player5Incorrect
         '
+        Me.Player5Incorrect.Enabled = False
         Me.Player5Incorrect.Location = New System.Drawing.Point(771, 274)
         Me.Player5Incorrect.Name = "Player5Incorrect"
         Me.Player5Incorrect.Size = New System.Drawing.Size(156, 40)
@@ -398,7 +413,6 @@ Partial Class InTheRed
         Me.Player1.Size = New System.Drawing.Size(122, 33)
         Me.Player1.TabIndex = 53
         Me.Player1.Text = "Player 1"
-        Me.Player1.Visible = False
         '
         'InTheRed
         '

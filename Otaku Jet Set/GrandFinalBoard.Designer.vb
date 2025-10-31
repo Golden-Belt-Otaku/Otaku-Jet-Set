@@ -460,6 +460,7 @@ Partial Class GrandFinalBoard
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1008, 537)
+        Me.Controls.Add(Me.Choice1)
         Me.Controls.Add(Me.NumberInSequence)
         Me.Controls.Add(Me.Player2Final)
         Me.Controls.Add(Me.Player1Final)
@@ -481,7 +482,6 @@ Partial Class GrandFinalBoard
         Me.Controls.Add(Me.Player1Score)
         Me.Controls.Add(Me.Player2)
         Me.Controls.Add(Me.Player1)
-        Me.Controls.Add(Me.Choice1)
         Me.Controls.Add(Me.Choice2)
         Me.Controls.Add(Me.Choice3)
         Me.Controls.Add(Me.Choice6)

@@ -2,6 +2,7 @@
     Friend contestants(5) As String
     Dim currentQuestion As Integer = 0
     Dim player As Integer = 1
+    Dim money As Integer = 25
     Dim currentPlayer As Integer = 0
     Dim playerinred As Integer = 0
     Dim playersingame As Integer = 5
@@ -62,6 +63,23 @@
 
                 'disable MasterButton
                 MasterButton.Enabled = False
+
+                'enable player buttons
+                If Player1.Visible = True Then
+                    Player1Button.Enabled = True
+                End If
+                If Player2.Visible = True Then
+                    Player2Button.Enabled = True
+                End If
+                If Player3.Visible = True Then
+                    Player3Button.Enabled = True
+                End If
+                If Player4.Visible = True Then
+                    Player4Button.Enabled = True
+                End If
+                If Player5.Visible = True Then
+                    Player5Button.Enabled = True
+                End If
             Case 1, 3
                 'check to see if player is in the red
                 If playerinred = 1 Then
@@ -133,114 +151,147 @@
 
                 'reset RoundClock to 180
                 RoundClock.Text = "180"
+
+                'reset QuestionsRemaining to 9
+                QuestionsRemaining.Text = "9"
             Case 5
                 'check to see if there is a player in the red
                 If playerinred = 1 Then
                     'put player1 in lower play or pass
                     LowerBracketPlayOrPass.Player2.Text = Player1.Text
-                    LowerBracketPlayOrPass.Player2Score.Text = Player1Score.Text
+                    LowerBracketPlayOrPass.Player2YenScore.Text = Player1Score.Text
+
+                    'hide the player
+                    Player1.Visible = False
                 ElseIf playerinred = 2 Then
                     'put player2 in lower play or pass
                     LowerBracketPlayOrPass.Player2.Text = Player2.Text
-                    LowerBracketPlayOrPass.Player2Score.Text = Player2Score.Text
+                    LowerBracketPlayOrPass.Player2YenScore.Text = Player2Score.Text
+
+                    'hide the player
+                    Player2.Visible = False
                 ElseIf playerinred = 3 Then
                     'put player3 in lower play or pass
                     LowerBracketPlayOrPass.Player2.Text = Player3.Text
-                    LowerBracketPlayOrPass.Player2Score.Text = Player3Score.Text
+                    LowerBracketPlayOrPass.Player2YenScore.Text = Player3Score.Text
+
+                    'hide the player
+                    Player3.Visible = False
                 ElseIf playerinred = 4 Then
                     'put player4 in lower play or pass
                     LowerBracketPlayOrPass.Player2.Text = Player4.Text
-                    LowerBracketPlayOrPass.Player2Score.Text = Player4Score.Text
+                    LowerBracketPlayOrPass.Player2YenScore.Text = Player4Score.Text
+
+                    'hide the player
+                    Player4.Visible = False
                 ElseIf playerinred = 5 Then
                     'put player5 in lower play or pass
                     LowerBracketPlayOrPass.Player2.Text = Player5.Text
-                    LowerBracketPlayOrPass.Player2Score.Text = Player5Score.Text
+                    LowerBracketPlayOrPass.Player2YenScore.Text = Player5Score.Text
+
+                    'hide the player
+                    Player5.Visible = False
                 End If
 
                 'put player not in red in upper play or pass
                 If playerinred <> 1 And Player1.Visible = True Then
-                    If (Player1Score.Text > Player2Score.Text) Or (Player1Score.Text > Player3Score.Text) Or (Player1Score.Text > Player4Score.Text) Or (Player1Score.Text > Player5Score.Text) Then
-                        UpperBracketPlayOrPass.Player1.Text = Player1.Text
-                        UpperBracketPlayOrPass.Player1Score.Text = Player1Score.Text
-                    Else
-                        UpperBracketPlayOrPass.Player2.Text = Player1.Text
-                        UpperBracketPlayOrPass.Player2Score.Text = Player1Score.Text
-                    End If
+                    UpperBracketPlayOrPass.Player1.Text = Player1.Text
+                    UpperBracketPlayOrPass.Player1YenScore.Text = Player1Score.Text
                 End If
 
                 If playerinred <> 2 And Player2.Visible = True Then
-                    If (Player2Score.Text > Player1Score.Text) Or (Player2Score.Text > Player3Score.Text) Or (Player2Score.Text > Player4Score.Text) Or (Player2Score.Text > Player5Score.Text) Then
+                    If Player1.Visible = False Then
                         UpperBracketPlayOrPass.Player1.Text = Player2.Text
-                        UpperBracketPlayOrPass.Player1Score.Text = Player2Score.Text
+                        UpperBracketPlayOrPass.Player1YenScore.Text = Player2Score.Text
                     Else
                         UpperBracketPlayOrPass.Player2.Text = Player2.Text
-                        UpperBracketPlayOrPass.Player2Score.Text = Player2Score.Text
+                        UpperBracketPlayOrPass.Player2YenScore.Text = Player2Score.Text
                     End If
                 End If
 
                 If playerinred <> 3 And Player3.Visible = True Then
-                    If (Player3Score.Text > Player1Score.Text) Or (Player3Score.Text > Player2Score.Text) Or (Player3Score.Text > Player4Score.Text) Or (Player3Score.Text > Player5Score.Text) Then
+                    If Player1.Visible = False And Player2.Visible = False Then
                         UpperBracketPlayOrPass.Player1.Text = Player3.Text
-                        UpperBracketPlayOrPass.Player1Score.Text = Player3Score.Text
+                        UpperBracketPlayOrPass.Player1YenScore.Text = Player3Score.Text
                     Else
                         UpperBracketPlayOrPass.Player2.Text = Player3.Text
-                        UpperBracketPlayOrPass.Player2Score.Text = Player3Score.Text
+                        UpperBracketPlayOrPass.Player2YenScore.Text = Player3Score.Text
                     End If
                 End If
 
                 If playerinred <> 4 And Player4.Visible = True Then
-                    If (Player4Score.Text > Player1Score.Text) Or (Player4Score.Text > Player2Score.Text) Or (Player4Score.Text > Player3Score.Text) Or (Player4Score.Text > Player5Score.Text) Then
+                    If Player1.Visible = False And Player2.Visible = False And Player3.Visible = False Then
                         UpperBracketPlayOrPass.Player1.Text = Player4.Text
-                        UpperBracketPlayOrPass.Player1Score.Text = Player4Score.Text
+                        UpperBracketPlayOrPass.Player1YenScore.Text = Player4Score.Text
                     Else
                         UpperBracketPlayOrPass.Player2.Text = Player4.Text
-                        UpperBracketPlayOrPass.Player2Score.Text = Player4Score.Text
+                        UpperBracketPlayOrPass.Player2YenScore.Text = Player4Score.Text
                     End If
                 End If
 
                 If playerinred <> 5 And Player5.Visible = True Then
-                    If (Player5Score.Text > Player1Score.Text) Or (Player5Score.Text > Player2Score.Text) Or (Player5Score.Text > Player3Score.Text) Or (Player5Score.Text > Player4Score.Text) Then
-                        UpperBracketPlayOrPass.Player1.Text = Player5.Text
-                        UpperBracketPlayOrPass.Player1Score.Text = Player5Score.Text
-                    Else
-                        UpperBracketPlayOrPass.Player2.Text = Player5.Text
-                        UpperBracketPlayOrPass.Player2Score.Text = Player5Score.Text
-                    End If
+                    UpperBracketPlayOrPass.Player2.Text = Player5.Text
+                    UpperBracketPlayOrPass.Player2YenScore.Text = Player5Score.Text
                 End If
 
                 'open UpperBracketPlayOrPass
                 UpperBracketPlayOrPass.Show()
+
+                Exit Sub
         End Select
+
+        'add one to count
+        count = count + 1
     End Sub
 
     Private Sub Player1Button_Click(sender As Object, e As EventArgs) Handles Player1Button.Click
         'turn Player1 to orange
         Player1.BackColor = Color.Orange
         PlayerBoard.Player1.BackColor = Color.Orange
+
+        'enable Player1Correct and Player1Incorrect
+        Player1Correct.Enabled = True
+        Player1Incorrect.Enabled = True
     End Sub
 
     Private Sub Player2Button_Click(sender As Object, e As EventArgs) Handles Player2Button.Click
         'turn Player2 to orange
         Player2.BackColor = Color.Orange
         PlayerBoard.Player2.BackColor = Color.Orange
+
+        'enable Player2Correct and Player2Incorrect
+        Player2Correct.Enabled = True
+        Player2Incorrect.Enabled = True
     End Sub
 
     Private Sub Player3Button_Click(sender As Object, e As EventArgs) Handles Player3Button.Click
         'turn Player3 to orange
         Player3.BackColor = Color.Orange
         PlayerBoard.Player3.BackColor = Color.Orange
+
+        'enable Player3Correct and Player3Incorrect
+        Player3Correct.Enabled = True
+        Player3Incorrect.Enabled = True
     End Sub
 
     Private Sub Player4Button_Click(sender As Object, e As EventArgs) Handles Player4Button.Click
         'turn Player4 to orange
         Player4.BackColor = Color.Orange
         PlayerBoard.Player4.BackColor = Color.Orange
+
+        'enable Player4Correct and Player4Incorrect
+        Player4Correct.Enabled = True
+        Player4Incorrect.Enabled = True
     End Sub
 
     Private Sub Player5Button_Click(sender As Object, e As EventArgs) Handles Player5Button.Click
         'turn Player5 to orange
         Player5.BackColor = Color.Orange
         PlayerBoard.Player5.BackColor = Color.Orange
+
+        'enable Player5Correct and Player5Incorrect
+        Player5Correct.Enabled = True
+        Player5Incorrect.Enabled = True
     End Sub
 
     Private Sub Player1Correct_Click(sender As Object, e As EventArgs) Handles Player1Correct.Click
@@ -253,7 +304,7 @@
         End If
 
         'add question value to Player1 score
-        Player1Score.Text = CInt(Player1Score.Text) + CInt(QuestionValueYen.Text)
+        Player1Score.Text = CInt(Player1Score.Text) + money
         PlayerBoard.Player1Score.Text = Player1Score.Text
 
         'check to see if other players are in green for bad pass
@@ -262,22 +313,97 @@
             Player2.BackColor = Color.Red
             PlayerBoard.Player2.BackColor = Color.Red
             playerinred = 2
+
+            If Player3.BackColor = Color.Red Then
+                Player3.BackColor = Control.DefaultBackColor
+                Player3.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player3.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player3.ForeColor = Control.DefaultForeColor
+            ElseIf Player4.BackColor = Color.Red Then
+                Player4.BackColor = Control.DefaultBackColor
+                Player4.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player4.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player4.ForeColor = Control.DefaultForeColor
+            ElseIf Player5.BackColor = Color.Red Then
+                Player5.BackColor = Control.DefaultBackColor
+                Player5.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player5.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player5.ForeColor = Control.DefaultForeColor
+            End If
         ElseIf Player3.BackColor = Color.Green Then
             'turn Player3 to red
             Player3.BackColor = Color.Red
             PlayerBoard.Player3.BackColor = Color.Red
             playerinred = 3
+
+            If Player2.BackColor = Color.Red Then
+                Player2.BackColor = Control.DefaultBackColor
+                Player2.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player2.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player2.ForeColor = Control.DefaultForeColor
+            ElseIf Player4.BackColor = Color.Red Then
+                Player4.BackColor = Control.DefaultBackColor
+                Player4.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player4.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player4.ForeColor = Control.DefaultForeColor
+            ElseIf Player5.BackColor = Color.Red Then
+                Player5.BackColor = Control.DefaultBackColor
+                Player5.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player5.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player5.ForeColor = Control.DefaultForeColor
+            End If
         ElseIf Player4.BackColor = Color.Green Then
             'turn Player4 to red
             Player4.BackColor = Color.Red
             PlayerBoard.Player4.BackColor = Color.Red
             playerinred = 4
+
+            If Player2.BackColor = Color.Red Then
+                Player2.BackColor = Control.DefaultBackColor
+                Player2.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player2.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player2.ForeColor = Control.DefaultForeColor
+            ElseIf Player3.BackColor = Color.Red Then
+                Player3.BackColor = Control.DefaultBackColor
+                Player3.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player3.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player3.ForeColor = Control.DefaultForeColor
+            ElseIf Player5.BackColor = Color.Red Then
+                Player5.BackColor = Control.DefaultBackColor
+                Player5.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player5.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player5.ForeColor = Control.DefaultForeColor
+            End If
         ElseIf Player5.BackColor = Color.Green Then
             'turn Player5 to red
             Player5.BackColor = Color.Red
             PlayerBoard.Player5.BackColor = Color.Red
             playerinred = 5
+
+            If Player2.BackColor = Color.Red Then
+                Player2.BackColor = Control.DefaultBackColor
+                Player2.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player2.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player2.ForeColor = Control.DefaultForeColor
+            ElseIf Player3.BackColor = Color.Red Then
+                Player3.BackColor = Control.DefaultBackColor
+                Player3.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player3.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player3.ForeColor = Control.DefaultForeColor
+            ElseIf Player4.BackColor = Color.Red Then
+                Player4.BackColor = Control.DefaultBackColor
+                Player4.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player4.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player4.ForeColor = Control.DefaultForeColor
+            End If
         End If
+
+        'disable Player1Correct and Player1Incorrect
+        Player1Correct.Enabled = False
+        Player1Incorrect.Enabled = False
+
+        'take one away from QuestionsRemaining
+        QuestionsRemaining.Text = CInt(QuestionsRemaining.Text) - 1
 
         'perform NextPlayer
         NextPlayer()
@@ -293,7 +419,7 @@
         End If
 
         'add question value to Player2 score
-        Player2Score.Text = CInt(Player2Score.Text) + CInt(QuestionValueYen.Text)
+        Player2Score.Text = CInt(Player2Score.Text) + money
         PlayerBoard.Player2Score.Text = Player2Score.Text
 
         'check to see if other players are in green for bad pass
@@ -302,22 +428,97 @@
             Player1.BackColor = Color.Red
             PlayerBoard.Player1.BackColor = Color.Red
             playerinred = 1
+
+            If Player3.BackColor = Color.Red Then
+                Player3.BackColor = Control.DefaultBackColor
+                Player3.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player3.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player3.ForeColor = Control.DefaultForeColor
+            ElseIf Player4.BackColor = Color.Red Then
+                Player4.BackColor = Control.DefaultBackColor
+                Player4.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player4.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player4.ForeColor = Control.DefaultForeColor
+            ElseIf Player5.BackColor = Color.Red Then
+                Player5.BackColor = Control.DefaultBackColor
+                Player5.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player5.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player5.ForeColor = Control.DefaultForeColor
+            End If
         ElseIf Player3.BackColor = Color.Green Then
             'turn Player3 to red
             Player3.BackColor = Color.Red
             PlayerBoard.Player3.BackColor = Color.Red
             playerinred = 3
+
+            If Player1.BackColor = Color.Red Then
+                Player1.BackColor = Control.DefaultBackColor
+                Player1.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player1.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player1.ForeColor = Control.DefaultForeColor
+            ElseIf Player4.BackColor = Color.Red Then
+                Player4.BackColor = Control.DefaultBackColor
+                Player4.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player4.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player4.ForeColor = Control.DefaultForeColor
+            ElseIf Player5.BackColor = Color.Red Then
+                Player5.BackColor = Control.DefaultBackColor
+                Player5.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player5.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player5.ForeColor = Control.DefaultForeColor
+            End If
         ElseIf Player4.BackColor = Color.Green Then
             'turn Player4 to red
             Player4.BackColor = Color.Red
             PlayerBoard.Player4.BackColor = Color.Red
             playerinred = 4
+
+            If Player1.BackColor = Color.Red Then
+                Player1.BackColor = Control.DefaultBackColor
+                Player1.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player1.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player1.ForeColor = Control.DefaultForeColor
+            ElseIf Player3.BackColor = Color.Red Then
+                Player3.BackColor = Control.DefaultBackColor
+                Player3.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player3.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player3.ForeColor = Control.DefaultForeColor
+            ElseIf Player5.BackColor = Color.Red Then
+                Player5.BackColor = Control.DefaultBackColor
+                Player5.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player5.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player5.ForeColor = Control.DefaultForeColor
+            End If
         ElseIf Player5.BackColor = Color.Green Then
             'turn Player5 to red
             Player5.BackColor = Color.Red
             PlayerBoard.Player5.BackColor = Color.Red
             playerinred = 5
+
+            If Player1.BackColor = Color.Red Then
+                Player1.BackColor = Control.DefaultBackColor
+                Player1.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player1.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player1.ForeColor = Control.DefaultForeColor
+            ElseIf Player3.BackColor = Color.Red Then
+                Player3.BackColor = Control.DefaultBackColor
+                Player3.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player3.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player3.ForeColor = Control.DefaultForeColor
+            ElseIf Player4.BackColor = Color.Red Then
+                Player4.BackColor = Control.DefaultBackColor
+                Player4.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player4.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player4.ForeColor = Control.DefaultForeColor
+            End If
         End If
+
+        'disable Player2Correct and Player2Incorrect
+        Player2Correct.Enabled = False
+        Player2Incorrect.Enabled = False
+
+        'take one away from QuestionsRemaining
+        QuestionsRemaining.Text = CInt(QuestionsRemaining.Text) - 1
 
         'perform NextPlayer
         NextPlayer()
@@ -333,7 +534,7 @@
         End If
 
         'add question value to Player3 score
-        Player3Score.Text = CInt(Player3Score.Text) + CInt(QuestionValueYen.Text)
+        Player3Score.Text = CInt(Player3Score.Text) + money
         PlayerBoard.Player3Score.Text = Player3Score.Text
 
         'check to see if other players are in green for bad pass
@@ -342,22 +543,97 @@
             Player1.BackColor = Color.Red
             PlayerBoard.Player1.BackColor = Color.Red
             playerinred = 1
+
+            If Player2.BackColor = Color.Red Then
+                Player2.BackColor = Control.DefaultBackColor
+                Player2.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player2.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player2.ForeColor = Control.DefaultForeColor
+            ElseIf Player4.BackColor = Color.Red Then
+                Player4.BackColor = Control.DefaultBackColor
+                Player4.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player4.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player4.ForeColor = Control.DefaultForeColor
+            ElseIf Player5.BackColor = Color.Red Then
+                Player5.BackColor = Control.DefaultBackColor
+                Player5.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player5.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player5.ForeColor = Control.DefaultForeColor
+            End If
         ElseIf Player2.BackColor = Color.Green Then
             'turn Player2 to red
             Player2.BackColor = Color.Red
             PlayerBoard.Player2.BackColor = Color.Red
             playerinred = 2
+
+            If Player1.BackColor = Color.Red Then
+                Player1.BackColor = Control.DefaultBackColor
+                Player1.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player1.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player1.ForeColor = Control.DefaultForeColor
+            ElseIf Player4.BackColor = Color.Red Then
+                Player4.BackColor = Control.DefaultBackColor
+                Player4.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player4.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player4.ForeColor = Control.DefaultForeColor
+            ElseIf Player5.BackColor = Color.Red Then
+                Player5.BackColor = Control.DefaultBackColor
+                Player5.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player5.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player5.ForeColor = Control.DefaultForeColor
+            End If
         ElseIf Player4.BackColor = Color.Green Then
             'turn Player4 to red
             Player4.BackColor = Color.Red
             PlayerBoard.Player4.BackColor = Color.Red
             playerinred = 4
+
+            If Player1.BackColor = Color.Red Then
+                Player1.BackColor = Control.DefaultBackColor
+                Player1.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player1.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player1.ForeColor = Control.DefaultForeColor
+            ElseIf Player2.BackColor = Color.Red Then
+                Player2.BackColor = Control.DefaultBackColor
+                Player2.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player2.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player2.ForeColor = Control.DefaultForeColor
+            ElseIf Player5.BackColor = Color.Red Then
+                Player5.BackColor = Control.DefaultBackColor
+                Player5.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player5.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player5.ForeColor = Control.DefaultForeColor
+            End If
         ElseIf Player5.BackColor = Color.Green Then
             'turn Player5 to red
             Player5.BackColor = Color.Red
             PlayerBoard.Player5.BackColor = Color.Red
             playerinred = 5
+
+            If Player1.BackColor = Color.Red Then
+                Player1.BackColor = Control.DefaultBackColor
+                Player1.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player1.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player1.ForeColor = Control.DefaultForeColor
+            ElseIf Player2.BackColor = Color.Red Then
+                Player2.BackColor = Control.DefaultBackColor
+                Player2.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player2.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player2.ForeColor = Control.DefaultForeColor
+            ElseIf Player4.BackColor = Color.Red Then
+                Player4.BackColor = Control.DefaultBackColor
+                Player4.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player4.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player4.ForeColor = Control.DefaultForeColor
+            End If
         End If
+
+        'disable Player3Correct and Player3Incorrect
+        Player3Correct.Enabled = False
+        Player3Incorrect.Enabled = False
+
+        'take one away from QuestionsRemaining
+        QuestionsRemaining.Text = CInt(QuestionsRemaining.Text) - 1
 
         'perform NextPlayer
         NextPlayer()
@@ -373,7 +649,7 @@
         End If
 
         'add question value to Player4 score
-        Player4Score.Text = CInt(Player4Score.Text) + CInt(QuestionValueYen.Text)
+        Player4Score.Text = CInt(Player4Score.Text) + money
         PlayerBoard.Player4Score.Text = Player4Score.Text
 
         'check to see if other players are in green for bad pass
@@ -382,22 +658,97 @@
             Player1.BackColor = Color.Red
             PlayerBoard.Player1.BackColor = Color.Red
             playerinred = 1
+
+            If Player2.BackColor = Color.Red Then
+                Player2.BackColor = Control.DefaultBackColor
+                Player2.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player2.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player2.ForeColor = Control.DefaultForeColor
+            ElseIf Player3.BackColor = Color.Red Then
+                Player3.BackColor = Control.DefaultBackColor
+                Player3.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player3.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player3.ForeColor = Control.DefaultForeColor
+            ElseIf Player5.BackColor = Color.Red Then
+                Player5.BackColor = Control.DefaultBackColor
+                Player5.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player5.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player5.ForeColor = Control.DefaultForeColor
+            End If
         ElseIf Player2.BackColor = Color.Green Then
             'turn Player2 to red
             Player2.BackColor = Color.Red
             PlayerBoard.Player2.BackColor = Color.Red
             playerinred = 2
+
+            If Player1.BackColor = Color.Red Then
+                Player1.BackColor = Control.DefaultBackColor
+                Player1.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player1.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player1.ForeColor = Control.DefaultForeColor
+            ElseIf Player3.BackColor = Color.Red Then
+                Player3.BackColor = Control.DefaultBackColor
+                Player3.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player3.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player3.ForeColor = Control.DefaultForeColor
+            ElseIf Player5.BackColor = Color.Red Then
+                Player5.BackColor = Control.DefaultBackColor
+                Player5.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player5.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player5.ForeColor = Control.DefaultForeColor
+            End If
         ElseIf Player3.BackColor = Color.Green Then
             'turn Player3 to red
             Player3.BackColor = Color.Red
             PlayerBoard.Player3.BackColor = Color.Red
             playerinred = 3
+
+            If Player1.BackColor = Color.Red Then
+                Player1.BackColor = Control.DefaultBackColor
+                Player1.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player1.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player1.ForeColor = Control.DefaultForeColor
+            ElseIf Player2.BackColor = Color.Red Then
+                Player2.BackColor = Control.DefaultBackColor
+                Player2.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player2.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player2.ForeColor = Control.DefaultForeColor
+            ElseIf Player5.BackColor = Color.Red Then
+                Player5.BackColor = Control.DefaultBackColor
+                Player5.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player5.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player5.ForeColor = Control.DefaultForeColor
+            End If
         ElseIf Player5.BackColor = Color.Green Then
             'turn Player5 to red
             Player5.BackColor = Color.Red
             PlayerBoard.Player5.BackColor = Color.Red
             playerinred = 5
+
+            If Player1.BackColor = Color.Red Then
+                Player1.BackColor = Control.DefaultBackColor
+                Player1.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player1.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player1.ForeColor = Control.DefaultForeColor
+            ElseIf Player2.BackColor = Color.Red Then
+                Player2.BackColor = Control.DefaultBackColor
+                Player2.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player2.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player2.ForeColor = Control.DefaultForeColor
+            ElseIf Player3.BackColor = Color.Red Then
+                Player3.BackColor = Control.DefaultBackColor
+                Player3.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player3.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player3.ForeColor = Control.DefaultForeColor
+            End If
         End If
+
+        'disable Player4Correct and Player4Incorrect
+        Player4Correct.Enabled = False
+        Player4Incorrect.Enabled = False
+
+        'take one away from QuestionsRemaining
+        QuestionsRemaining.Text = CInt(QuestionsRemaining.Text) - 1
 
         'perform NextPlayer
         NextPlayer()
@@ -413,7 +764,7 @@
         End If
 
         'add question value to Player5 score
-        Player5Score.Text = CInt(Player5Score.Text) + CInt(QuestionValueYen.Text)
+        Player5Score.Text = CInt(Player5Score.Text) + money
         PlayerBoard.Player5Score.Text = Player5Score.Text
 
         'check to see if other players are in green for bad pass
@@ -422,22 +773,97 @@
             Player1.BackColor = Color.Red
             PlayerBoard.Player1.BackColor = Color.Red
             playerinred = 1
+
+            If Player2.BackColor = Color.Red Then
+                Player2.BackColor = Control.DefaultBackColor
+                Player2.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player2.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player2.ForeColor = Control.DefaultForeColor
+            ElseIf Player3.BackColor = Color.Red Then
+                Player3.BackColor = Control.DefaultBackColor
+                Player3.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player3.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player3.ForeColor = Control.DefaultForeColor
+            ElseIf Player4.BackColor = Color.Red Then
+                Player4.BackColor = Control.DefaultBackColor
+                Player4.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player4.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player4.ForeColor = Control.DefaultForeColor
+            End If
         ElseIf Player2.BackColor = Color.Green Then
             'turn Player2 to red
             Player2.BackColor = Color.Red
             PlayerBoard.Player2.BackColor = Color.Red
             playerinred = 2
+
+            If Player1.BackColor = Color.Red Then
+                Player1.BackColor = Control.DefaultBackColor
+                Player1.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player1.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player1.ForeColor = Control.DefaultForeColor
+            ElseIf Player3.BackColor = Color.Red Then
+                Player3.BackColor = Control.DefaultBackColor
+                Player3.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player3.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player3.ForeColor = Control.DefaultForeColor
+            ElseIf Player4.BackColor = Color.Red Then
+                Player4.BackColor = Control.DefaultBackColor
+                Player4.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player4.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player4.ForeColor = Control.DefaultForeColor
+            End If
         ElseIf Player3.BackColor = Color.Green Then
             'turn Player3 to red
             Player3.BackColor = Color.Red
             PlayerBoard.Player3.BackColor = Color.Red
             playerinred = 3
+
+            If Player1.BackColor = Color.Red Then
+                Player1.BackColor = Control.DefaultBackColor
+                Player1.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player1.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player1.ForeColor = Control.DefaultForeColor
+            ElseIf Player2.BackColor = Color.Red Then
+                Player2.BackColor = Control.DefaultBackColor
+                Player2.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player2.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player2.ForeColor = Control.DefaultForeColor
+            ElseIf Player4.BackColor = Color.Red Then
+                Player4.BackColor = Control.DefaultBackColor
+                Player4.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player4.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player4.ForeColor = Control.DefaultForeColor
+            End If
         ElseIf Player4.BackColor = Color.Green Then
             'turn Player4 to red
             Player4.BackColor = Color.Red
             PlayerBoard.Player4.BackColor = Color.Red
             playerinred = 4
+
+            If Player1.BackColor = Color.Red Then
+                Player1.BackColor = Control.DefaultBackColor
+                Player1.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player1.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player1.ForeColor = Control.DefaultForeColor
+            ElseIf Player2.BackColor = Color.Red Then
+                Player2.BackColor = Control.DefaultBackColor
+                Player2.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player2.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player2.ForeColor = Control.DefaultForeColor
+            ElseIf Player3.BackColor = Color.Red Then
+                Player3.BackColor = Control.DefaultBackColor
+                Player3.ForeColor = Control.DefaultForeColor
+                PlayerBoard.Player3.BackColor = Control.DefaultBackColor
+                PlayerBoard.Player3.ForeColor = Control.DefaultForeColor
+            End If
         End If
+
+        'disable Player5Correct and Player5Incorrect
+        Player5Correct.Enabled = False
+        Player5Incorrect.Enabled = False
+
+        'take one away from QuestionsRemaining
+        QuestionsRemaining.Text = CInt(QuestionsRemaining.Text) - 1
 
         'perform NextPlayer
         NextPlayer()
@@ -449,6 +875,7 @@
         Player1.ForeColor = Color.White
         PlayerBoard.Player1.BackColor = Color.Red
         PlayerBoard.Player1.ForeColor = Color.White
+        playerinred = 1
 
         'reset other players backcolor if red
         If Player2.BackColor = Color.Red Then
@@ -473,6 +900,35 @@
             PlayerBoard.Player5.ForeColor = Control.DefaultForeColor
         End If
 
+        'reset other players backcolor if green
+        If Player2.BackColor = Color.Green Then
+            Player2.BackColor = Control.DefaultBackColor
+            Player2.ForeColor = Control.DefaultForeColor
+            PlayerBoard.Player2.BackColor = Control.DefaultBackColor
+            PlayerBoard.Player2.ForeColor = Control.DefaultForeColor
+        ElseIf Player3.BackColor = Color.green Then
+            Player3.BackColor = Control.DefaultBackColor
+            Player3.ForeColor = Control.DefaultForeColor
+            PlayerBoard.Player3.BackColor = Control.DefaultBackColor
+            PlayerBoard.Player3.ForeColor = Control.DefaultForeColor
+        ElseIf Player4.BackColor = Color.green Then
+            Player4.BackColor = Control.DefaultBackColor
+            Player4.ForeColor = Control.DefaultForeColor
+            PlayerBoard.Player4.BackColor = Control.DefaultBackColor
+            PlayerBoard.Player4.ForeColor = Control.DefaultForeColor
+        ElseIf Player5.BackColor = Color.green Then
+            Player5.BackColor = Control.DefaultBackColor
+            Player5.ForeColor = Control.DefaultForeColor
+            PlayerBoard.Player5.BackColor = Control.DefaultBackColor
+            PlayerBoard.Player5.ForeColor = Control.DefaultForeColor
+        End If
+
+        'disable Player1Correct and Player1Incorrect
+        Player1Correct.Enabled = False
+        Player1Incorrect.Enabled = False
+
+        'take one away from QuestionsRemaining
+        QuestionsRemaining.Text = CInt(QuestionsRemaining.Text) - 1
 
         'perform NextPlayer
         NextPlayer()
@@ -484,6 +940,7 @@
         Player2.ForeColor = Color.White
         PlayerBoard.Player2.BackColor = Color.Red
         PlayerBoard.Player2.ForeColor = Color.White
+        playerinred = 2
 
         'reset other players backcolor if red
         If Player1.BackColor = Color.Red Then
@@ -507,6 +964,36 @@
             PlayerBoard.Player5.BackColor = Control.DefaultBackColor
             PlayerBoard.Player5.ForeColor = Control.DefaultForeColor
         End If
+
+        'reset other players backcolor if green
+        If Player1.BackColor = Color.Green Then
+            Player1.BackColor = Control.DefaultBackColor
+            Player1.ForeColor = Control.DefaultForeColor
+            PlayerBoard.Player1.BackColor = Control.DefaultBackColor
+            PlayerBoard.Player1.ForeColor = Control.DefaultForeColor
+        ElseIf Player3.BackColor = Color.green Then
+            Player3.BackColor = Control.DefaultBackColor
+            Player3.ForeColor = Control.DefaultForeColor
+            PlayerBoard.Player3.BackColor = Control.DefaultBackColor
+            PlayerBoard.Player3.ForeColor = Control.DefaultForeColor
+        ElseIf Player4.BackColor = Color.green Then
+            Player4.BackColor = Control.DefaultBackColor
+            Player4.ForeColor = Control.DefaultForeColor
+            PlayerBoard.Player4.BackColor = Control.DefaultBackColor
+            PlayerBoard.Player4.ForeColor = Control.DefaultForeColor
+        ElseIf Player5.BackColor = Color.green Then
+            Player5.BackColor = Control.DefaultBackColor
+            Player5.ForeColor = Control.DefaultForeColor
+            PlayerBoard.Player5.BackColor = Control.DefaultBackColor
+            PlayerBoard.Player5.ForeColor = Control.DefaultForeColor
+        End If
+
+        'disable Player2Correct and Player2Incorrect
+        Player2Correct.Enabled = False
+        Player2Incorrect.Enabled = False
+
+        'take one away from QuestionsRemaining
+        QuestionsRemaining.Text = CInt(QuestionsRemaining.Text) - 1
 
         'perform NextPlayer
         NextPlayer()
@@ -518,6 +1005,7 @@
         Player3.ForeColor = Color.White
         PlayerBoard.Player3.BackColor = Color.Red
         PlayerBoard.Player3.ForeColor = Color.White
+        playerinred = 3
 
         'reset other players backcolor if red
         If Player1.BackColor = Color.Red Then
@@ -541,6 +1029,36 @@
             PlayerBoard.Player5.BackColor = Control.DefaultBackColor
             PlayerBoard.Player5.ForeColor = Control.DefaultForeColor
         End If
+
+        'reset other players backcolor if green
+        If Player1.BackColor = Color.Green Then
+            Player1.BackColor = Control.DefaultBackColor
+            Player1.ForeColor = Control.DefaultForeColor
+            PlayerBoard.Player1.BackColor = Control.DefaultBackColor
+            PlayerBoard.Player1.ForeColor = Control.DefaultForeColor
+        ElseIf Player2.BackColor = Color.Green Then
+            Player2.BackColor = Control.DefaultBackColor
+            Player2.ForeColor = Control.DefaultForeColor
+            PlayerBoard.Player2.BackColor = Control.DefaultBackColor
+            PlayerBoard.Player2.ForeColor = Control.DefaultForeColor
+        ElseIf Player4.BackColor = Color.Green Then
+            Player4.BackColor = Control.DefaultBackColor
+            Player4.ForeColor = Control.DefaultForeColor
+            PlayerBoard.Player4.BackColor = Control.DefaultBackColor
+            PlayerBoard.Player4.ForeColor = Control.DefaultForeColor
+        ElseIf Player5.BackColor = Color.Green Then
+            Player5.BackColor = Control.DefaultBackColor
+            Player5.ForeColor = Control.DefaultForeColor
+            PlayerBoard.Player5.BackColor = Control.DefaultBackColor
+            PlayerBoard.Player5.ForeColor = Control.DefaultForeColor
+        End If
+
+        'disable Player3Correct and Player3Incorrect
+        Player3Correct.Enabled = False
+        Player3Incorrect.Enabled = False
+
+        'take one away from QuestionsRemaining
+        QuestionsRemaining.Text = CInt(QuestionsRemaining.Text) - 1
 
         'perform NextPlayer
         NextPlayer()
@@ -552,6 +1070,7 @@
         Player4.ForeColor = Color.White
         PlayerBoard.Player4.BackColor = Color.Red
         PlayerBoard.Player4.ForeColor = Color.White
+        playerinred = 4
 
         'reset other players backcolor if red
         If Player1.BackColor = Color.Red Then
@@ -576,6 +1095,36 @@
             PlayerBoard.Player5.ForeColor = Control.DefaultForeColor
         End If
 
+        'reset other players backcolor if green
+        If Player1.BackColor = Color.Green Then
+            Player1.BackColor = Control.DefaultBackColor
+            Player1.ForeColor = Control.DefaultForeColor
+            PlayerBoard.Player1.BackColor = Control.DefaultBackColor
+            PlayerBoard.Player1.ForeColor = Control.DefaultForeColor
+        ElseIf Player2.BackColor = Color.Green Then
+            Player2.BackColor = Control.DefaultBackColor
+            Player2.ForeColor = Control.DefaultForeColor
+            PlayerBoard.Player2.BackColor = Control.DefaultBackColor
+            PlayerBoard.Player2.ForeColor = Control.DefaultForeColor
+        ElseIf Player3.BackColor = Color.Green Then
+            Player3.BackColor = Control.DefaultBackColor
+            Player3.ForeColor = Control.DefaultForeColor
+            PlayerBoard.Player3.BackColor = Control.DefaultBackColor
+            PlayerBoard.Player3.ForeColor = Control.DefaultForeColor
+        ElseIf Player5.BackColor = Color.Green Then
+            Player5.BackColor = Control.DefaultBackColor
+            Player5.ForeColor = Control.DefaultForeColor
+            PlayerBoard.Player5.BackColor = Control.DefaultBackColor
+            PlayerBoard.Player5.ForeColor = Control.DefaultForeColor
+        End If
+
+        'disable Player4Correct and Player4Incorrect
+        Player4Correct.Enabled = False
+        Player4Incorrect.Enabled = False
+
+        'take one away from QuestionsRemaining
+        QuestionsRemaining.Text = CInt(QuestionsRemaining.Text) - 1
+
         'perform NextPlayer
         NextPlayer()
     End Sub
@@ -586,6 +1135,7 @@
         Player5.ForeColor = Color.White
         PlayerBoard.Player5.BackColor = Color.Red
         PlayerBoard.Player5.ForeColor = Color.White
+        playerinred = 5
 
         'reset other players backcolor if red
         If Player1.BackColor = Color.Red Then
@@ -609,6 +1159,36 @@
             PlayerBoard.Player4.BackColor = Control.DefaultBackColor
             PlayerBoard.Player4.ForeColor = Control.DefaultForeColor
         End If
+
+        'reset other players backcolor if green
+        If Player1.BackColor = Color.Green Then
+            Player1.BackColor = Control.DefaultBackColor
+            Player1.ForeColor = Control.DefaultForeColor
+            PlayerBoard.Player1.BackColor = Control.DefaultBackColor
+            PlayerBoard.Player1.ForeColor = Control.DefaultForeColor
+        ElseIf Player2.BackColor = Color.Green Then
+            Player2.BackColor = Control.DefaultBackColor
+            Player2.ForeColor = Control.DefaultForeColor
+            PlayerBoard.Player2.BackColor = Control.DefaultBackColor
+            PlayerBoard.Player2.ForeColor = Control.DefaultForeColor
+        ElseIf Player3.BackColor = Color.Green Then
+            Player3.BackColor = Control.DefaultBackColor
+            Player3.ForeColor = Control.DefaultForeColor
+            PlayerBoard.Player3.BackColor = Control.DefaultBackColor
+            PlayerBoard.Player3.ForeColor = Control.DefaultForeColor
+        ElseIf Player4.BackColor = Color.Green Then
+            Player4.BackColor = Control.DefaultBackColor
+            Player4.ForeColor = Control.DefaultForeColor
+            PlayerBoard.Player4.BackColor = Control.DefaultBackColor
+            PlayerBoard.Player4.ForeColor = Control.DefaultForeColor
+        End If
+
+        'disable Player5Correct and Player5Incorrect
+        Player5Correct.Enabled = False
+        Player5Incorrect.Enabled = False
+
+        'take one away from QuestionsRemaining
+        QuestionsRemaining.Text = CInt(QuestionsRemaining.Text) - 1
 
         'perform NextPlayer
         NextPlayer()
@@ -625,8 +1205,27 @@
         'see who the next player is
         choiceMaker()
 
-        'take one away from QuestionsRemaining
-        QuestionsRemaining.Text = CInt(QuestionsRemaining.Text) - 1
+        If RoundClock.Text = 0 Then
+            If count = 1 Then
+                'reset value to round 2 first mintune value
+                money = 50
+            ElseIf count = 3 Then
+                'reset value to round 3 first mintune value
+                money = 100
+            End If
+
+            'set question value to money
+            QuestionValue.Text = money
+
+            'disable player buttons
+            Player1Button.Enabled = False
+            Player2Button.Enabled = False
+            Player3Button.Enabled = False
+            Player4Button.Enabled = False
+            Player5Button.Enabled = False
+
+            Exit Sub
+        End If
 
         'check to see if there is only one player left
         If QuestionsRemaining.Text = 0 Then
@@ -638,11 +1237,21 @@
 
             If count = 1 Then
                 'reset value to round 2 first mintune value
-                QuestionValue.Text = "50"
+                money = 50
             ElseIf count = 3 Then
                 'reset value to round 3 first mintune value
-                QuestionValue.Text = "100"
+                money = 100
             End If
+
+            'set question value to money
+            QuestionValue.Text = money
+
+            'disable player buttons
+            Player1Button.Enabled = False
+            Player2Button.Enabled = False
+            Player3Button.Enabled = False
+            Player4Button.Enabled = False
+            Player5Button.Enabled = False
         End If
     End Sub
 
@@ -725,27 +1334,33 @@
             If RoundClock.Text = "120" Then
                 Select Case count
                     Case 1
-                        'set question value to 50
-                        QuestionValue.Text = "50"
+                        'set money to 50
+                        money = 50
                     Case 3
-                        'set question value to 100
-                        QuestionValue.Text = "100"
+                        'set money to 100
+                        money = 100
                     Case 5
-                        'set question value to 200
-                        QuestionValue.Text = "200"
+                        'set money to 200
+                        money = 200
                 End Select
+
+                'set question value to money
+                QuestionValue.Text = money
             ElseIf RoundClock.Text = "60" Then
                 Select Case count
                     Case 1
-                        'set question value to 75
-                        QuestionValue.Text = "75"
+                        'set money to 75
+                        money = 75
                     Case 3
-                        'set question value to 150
-                        QuestionValue.Text = "150"
+                        'set money to 150
+                        money = 150
                     Case 5
-                        'set question value to 300
-                        QuestionValue.Text = "300"
+                        'set money to 300
+                        money = 300
                 End Select
+
+                'set question value to money
+                QuestionValue.Text = money
             End If
         End If
     End Sub

@@ -117,40 +117,49 @@
         If choice = NumberInSequence.Text Then
             'hide button
             Choice1.Visible = False
+            Topic1.Visible = True
             PlayerBoard.Final1.Visible = False
             PlayerBoard.Topic1.Visible = True
         Else
             Select Case NumberInSequence.Text
                 Case 2
                     Choice2.Visible = False
+                    Topic2.Visible = True
                     PlayerBoard.Final2.Visible = False
                     PlayerBoard.Topic2.Visible = True
                 Case 3
                     Choice3.Visible = False
+                    Topic3.Visible = True
                     PlayerBoard.Final3.Visible = False
                     PlayerBoard.Topic3.Visible = True
                 Case 4
                     Choice4.Visible = False
+                    Topic4.Visible = True
                     PlayerBoard.Final4.Visible = False
                     PlayerBoard.Topic4.Visible = True
                 Case 5
                     Choice5.Visible = False
+                    Topic5.Visible = True
                     PlayerBoard.Final5.Visible = False
                     PlayerBoard.Topic5.Visible = True
                 Case 6
                     Choice6.Visible = False
+                    Topic6.Visible = True
                     PlayerBoard.Final6.Visible = False
                     PlayerBoard.Topic6.Visible = True
                 Case 7
                     Choice7.Visible = False
+                    Topic7.Visible = True
                     PlayerBoard.Final7.Visible = False
                     PlayerBoard.Topic7.Visible = True
                 Case 8
                     Choice8.Visible = False
+                    Topic8.Visible = True
                     PlayerBoard.Final8.Visible = False
                     PlayerBoard.Topic8.Visible = True
                 Case 9
                     Choice9.Visible = False
+                    Topic9.Visible = True
                     PlayerBoard.Final9.Visible = False
                     PlayerBoard.Topic9.Visible = True
             End Select
@@ -180,40 +189,49 @@
         If choice = NumberInSequence.Text Then
             'hide button
             Choice2.Visible = False
+            Topic2.Visible = True
             PlayerBoard.Final2.Visible = False
             PlayerBoard.Topic2.Visible = True
         Else
             Select Case NumberInSequence.Text
                 Case 1
                     Choice1.Visible = False
+                    Topic1.Visible = True
                     PlayerBoard.Final1.Visible = False
                     PlayerBoard.Topic1.Visible = True
                 Case 3
                     Choice3.Visible = False
+                    Topic3.Visible = True
                     PlayerBoard.Final3.Visible = False
                     PlayerBoard.Topic3.Visible = True
                 Case 4
                     Choice4.Visible = False
+                    Topic4.Visible = True
                     PlayerBoard.Final4.Visible = False
                     PlayerBoard.Topic4.Visible = True
                 Case 5
                     Choice5.Visible = False
+                    Topic5.Visible = True
                     PlayerBoard.Final5.Visible = False
                     PlayerBoard.Topic5.Visible = True
                 Case 6
                     Choice6.Visible = False
+                    Topic6.Visible = True
                     PlayerBoard.Final6.Visible = False
                     PlayerBoard.Topic6.Visible = True
                 Case 7
                     Choice7.Visible = False
+                    Topic7.Visible = True
                     PlayerBoard.Final7.Visible = False
                     PlayerBoard.Topic7.Visible = True
                 Case 8
                     Choice8.Visible = False
+                    Topic8.Visible = True
                     PlayerBoard.Final8.Visible = False
                     PlayerBoard.Topic8.Visible = True
                 Case 9
                     Choice9.Visible = False
+                    Topic9.Visible = True
                     PlayerBoard.Final9.Visible = False
                     PlayerBoard.Topic9.Visible = True
             End Select
@@ -243,40 +261,49 @@
         If choice = NumberInSequence.Text Then
             'hide button
             Choice3.Visible = False
+            Topic3.Visible = True
             PlayerBoard.Final3.Visible = False
             PlayerBoard.Topic3.Visible = True
         Else
             Select Case NumberInSequence.Text
                 Case 1
                     Choice1.Visible = False
+                    Topic1.Visible = True
                     PlayerBoard.Final1.Visible = False
                     PlayerBoard.Topic1.Visible = True
                 Case 2
                     Choice2.Visible = False
+                    Topic2.Visible = True
                     PlayerBoard.Final2.Visible = False
                     PlayerBoard.Topic2.Visible = True
                 Case 4
                     Choice4.Visible = False
+                    Topic4.Visible = True
                     PlayerBoard.Final4.Visible = False
                     PlayerBoard.Topic4.Visible = True
                 Case 5
                     Choice5.Visible = False
+                    Topic5.Visible = True
                     PlayerBoard.Final5.Visible = False
                     PlayerBoard.Topic5.Visible = True
                 Case 6
                     Choice6.Visible = False
+                    Topic6.Visible = True
                     PlayerBoard.Final6.Visible = False
                     PlayerBoard.Topic6.Visible = True
                 Case 7
                     Choice7.Visible = False
+                    Topic7.Visible = True
                     PlayerBoard.Final7.Visible = False
                     PlayerBoard.Topic7.Visible = True
                 Case 8
                     Choice8.Visible = False
+                    Topic8.Visible = True
                     PlayerBoard.Final8.Visible = False
                     PlayerBoard.Topic8.Visible = True
                 Case 9
                     Choice9.Visible = False
+                    Topic9.Visible = True
                     PlayerBoard.Final9.Visible = False
                     PlayerBoard.Topic9.Visible = True
             End Select
@@ -306,40 +333,49 @@
         If choice = NumberInSequence.Text Then
             'hide button
             Choice4.Visible = False
+            Topic4.Visible = True
             PlayerBoard.Final4.Visible = False
             PlayerBoard.Topic4.Visible = True
         Else
             Select Case NumberInSequence.Text
                 Case 1
                     Choice1.Visible = False
+                    Topic1.Visible = True
                     PlayerBoard.Final1.Visible = False
                     PlayerBoard.Topic1.Visible = True
                 Case 2
                     Choice2.Visible = False
+                    Topic2.Visible = True
                     PlayerBoard.Final2.Visible = False
                     PlayerBoard.Topic2.Visible = True
                 Case 3
                     Choice3.Visible = False
+                    Topic3.Visible = True
                     PlayerBoard.Final3.Visible = False
                     PlayerBoard.Topic3.Visible = True
                 Case 5
                     Choice5.Visible = False
+                    Topic5.Visible = True
                     PlayerBoard.Final5.Visible = False
                     PlayerBoard.Topic5.Visible = True
                 Case 6
                     Choice6.Visible = False
+                    Topic6.Visible = True
                     PlayerBoard.Final6.Visible = False
                     PlayerBoard.Topic6.Visible = True
                 Case 7
                     Choice7.Visible = False
+                    Topic7.Visible = True
                     PlayerBoard.Final7.Visible = False
                     PlayerBoard.Topic7.Visible = True
                 Case 8
                     Choice8.Visible = False
+                    Topic8.Visible = True
                     PlayerBoard.Final8.Visible = False
                     PlayerBoard.Topic8.Visible = True
                 Case 9
                     Choice9.Visible = False
+                    Topic9.Visible = True
                     PlayerBoard.Final9.Visible = False
                     PlayerBoard.Topic9.Visible = True
             End Select
@@ -369,40 +405,49 @@
         If choice = NumberInSequence.Text Then
             'hide button
             Choice5.Visible = False
+            Topic5.Visible = True
             PlayerBoard.Final5.Visible = False
             PlayerBoard.Topic5.Visible = True
         Else
             Select Case NumberInSequence.Text
                 Case 1
                     Choice1.Visible = False
+                    Topic1.Visible = True
                     PlayerBoard.Final1.Visible = False
                     PlayerBoard.Topic1.Visible = True
                 Case 2
                     Choice2.Visible = False
+                    Topic2.Visible = True
                     PlayerBoard.Final2.Visible = False
                     PlayerBoard.Topic2.Visible = True
                 Case 3
                     Choice3.Visible = False
+                    Topic3.Visible = True
                     PlayerBoard.Final3.Visible = False
                     PlayerBoard.Topic3.Visible = True
                 Case 4
                     Choice4.Visible = False
+                    Topic4.Visible = True
                     PlayerBoard.Final4.Visible = False
                     PlayerBoard.Topic4.Visible = True
                 Case 6
                     Choice6.Visible = False
+                    Topic6.Visible = True
                     PlayerBoard.Final6.Visible = False
                     PlayerBoard.Topic6.Visible = True
                 Case 7
                     Choice7.Visible = False
+                    Topic7.Visible = True
                     PlayerBoard.Final7.Visible = False
                     PlayerBoard.Topic7.Visible = True
                 Case 8
                     Choice8.Visible = False
+                    Topic8.Visible = True
                     PlayerBoard.Final8.Visible = False
                     PlayerBoard.Topic8.Visible = True
                 Case 9
                     Choice9.Visible = False
+                    Topic9.Visible = True
                     PlayerBoard.Final9.Visible = False
                     PlayerBoard.Topic9.Visible = True
             End Select
@@ -432,40 +477,49 @@
         If choice = NumberInSequence.Text Then
             'hide button
             Choice6.Visible = False
+            Topic6.Visible = True
             PlayerBoard.Final6.Visible = False
             PlayerBoard.Topic6.Visible = True
         Else
             Select Case NumberInSequence.Text
                 Case 1
                     Choice1.Visible = False
+                    Topic1.Visible = True
                     PlayerBoard.Final1.Visible = False
                     PlayerBoard.Topic1.Visible = True
                 Case 2
                     Choice2.Visible = False
+                    Topic2.Visible = True
                     PlayerBoard.Final2.Visible = False
                     PlayerBoard.Topic2.Visible = True
                 Case 3
                     Choice3.Visible = False
+                    Topic3.Visible = True
                     PlayerBoard.Final3.Visible = False
                     PlayerBoard.Topic3.Visible = True
                 Case 4
                     Choice4.Visible = False
+                    Topic4.Visible = True
                     PlayerBoard.Final4.Visible = False
                     PlayerBoard.Topic4.Visible = True
                 Case 5
                     Choice5.Visible = False
+                    Topic5.Visible = True
                     PlayerBoard.Final5.Visible = False
                     PlayerBoard.Topic5.Visible = True
                 Case 7
                     Choice7.Visible = False
+                    Topic7.Visible = True
                     PlayerBoard.Final7.Visible = False
                     PlayerBoard.Topic7.Visible = True
                 Case 8
                     Choice8.Visible = False
+                    Topic8.Visible = True
                     PlayerBoard.Final8.Visible = False
                     PlayerBoard.Topic8.Visible = True
                 Case 9
                     Choice9.Visible = False
+                    Topic9.Visible = True
                     PlayerBoard.Final9.Visible = False
                     PlayerBoard.Topic9.Visible = True
             End Select
@@ -495,40 +549,49 @@
         If choice = NumberInSequence.Text Then
             'hide button
             Choice7.Visible = False
+            Topic7.Visible = True
             PlayerBoard.Final7.Visible = False
             PlayerBoard.Topic7.Visible = True
         Else
             Select Case NumberInSequence.Text
                 Case 1
                     Choice1.Visible = False
+                    Topic1.Visible = True
                     PlayerBoard.Final1.Visible = False
                     PlayerBoard.Topic1.Visible = True
                 Case 2
                     Choice2.Visible = False
+                    Topic2.Visible = True
                     PlayerBoard.Final2.Visible = False
                     PlayerBoard.Topic2.Visible = True
                 Case 3
                     Choice3.Visible = False
+                    Topic3.Visible = True
                     PlayerBoard.Final3.Visible = False
                     PlayerBoard.Topic3.Visible = True
                 Case 4
                     Choice4.Visible = False
+                    Topic4.Visible = True
                     PlayerBoard.Final4.Visible = False
                     PlayerBoard.Topic4.Visible = True
                 Case 5
                     Choice5.Visible = False
+                    Topic5.Visible = True
                     PlayerBoard.Final5.Visible = False
                     PlayerBoard.Topic5.Visible = True
                 Case 6
                     Choice6.Visible = False
+                    Topic6.Visible = True
                     PlayerBoard.Final6.Visible = False
                     PlayerBoard.Topic6.Visible = True
                 Case 8
                     Choice8.Visible = False
+                    Topic8.Visible = True
                     PlayerBoard.Final8.Visible = False
                     PlayerBoard.Topic8.Visible = True
                 Case 9
                     Choice9.Visible = False
+                    Topic9.Visible = True
                     PlayerBoard.Final9.Visible = False
                     PlayerBoard.Topic9.Visible = True
             End Select
@@ -558,40 +621,49 @@
         If choice = NumberInSequence.Text Then
             'hide button
             Choice8.Visible = False
+            Topic8.Visible = True
             PlayerBoard.Final8.Visible = False
             PlayerBoard.Topic8.Visible = True
         Else
             Select Case NumberInSequence.Text
                 Case 1
                     Choice1.Visible = False
+                    Topic1.Visible = True
                     PlayerBoard.Final1.Visible = False
                     PlayerBoard.Topic1.Visible = True
                 Case 2
                     Choice2.Visible = False
+                    Topic2.Visible = True
                     PlayerBoard.Final2.Visible = False
                     PlayerBoard.Topic2.Visible = True
                 Case 3
                     Choice3.Visible = False
+                    Topic3.Visible = True
                     PlayerBoard.Final3.Visible = False
                     PlayerBoard.Topic3.Visible = True
                 Case 4
                     Choice4.Visible = False
+                    Topic4.Visible = True
                     PlayerBoard.Final4.Visible = False
                     PlayerBoard.Topic4.Visible = True
                 Case 5
                     Choice5.Visible = False
+                    Topic5.Visible = True
                     PlayerBoard.Final5.Visible = False
                     PlayerBoard.Topic5.Visible = True
                 Case 6
                     Choice6.Visible = False
+                    Topic6.Visible = True
                     PlayerBoard.Final6.Visible = False
                     PlayerBoard.Topic6.Visible = True
                 Case 7
                     Choice7.Visible = False
+                    Topic7.Visible = True
                     PlayerBoard.Final7.Visible = False
                     PlayerBoard.Topic7.Visible = True
                 Case 9
                     Choice9.Visible = False
+                    Topic9.Visible = True
                     PlayerBoard.Final9.Visible = False
                     PlayerBoard.Topic9.Visible = True
             End Select
@@ -621,40 +693,49 @@
         If choice = NumberInSequence.Text Then
             'hide button
             Choice9.Visible = False
+            Topic9.Visible = True
             PlayerBoard.Final9.Visible = False
             PlayerBoard.Topic9.Visible = True
         Else
             Select Case NumberInSequence.Text
                 Case 1
                     Choice1.Visible = False
+                    Topic1.Visible = True
                     PlayerBoard.Final1.Visible = False
                     PlayerBoard.Topic1.Visible = True
                 Case 2
                     Choice2.Visible = False
+                    Topic2.Visible = True
                     PlayerBoard.Final2.Visible = False
                     PlayerBoard.Topic2.Visible = True
                 Case 3
                     Choice3.Visible = False
+                    Topic3.Visible = True
                     PlayerBoard.Final3.Visible = False
                     PlayerBoard.Topic3.Visible = True
                 Case 4
                     Choice4.Visible = False
+                    Topic4.Visible = True
                     PlayerBoard.Final4.Visible = False
                     PlayerBoard.Topic4.Visible = True
                 Case 5
                     Choice5.Visible = False
+                    Topic5.Visible = True
                     PlayerBoard.Final5.Visible = False
                     PlayerBoard.Topic5.Visible = True
                 Case 6
                     Choice6.Visible = False
+                    Topic6.Visible = True
                     PlayerBoard.Final6.Visible = False
                     PlayerBoard.Topic6.Visible = True
                 Case 7
                     Choice7.Visible = False
+                    Topic7.Visible = True
                     PlayerBoard.Final7.Visible = False
                     PlayerBoard.Topic7.Visible = True
                 Case 8
                     Choice8.Visible = False
+                    Topic8.Visible = True
                     PlayerBoard.Final8.Visible = False
                     PlayerBoard.Topic8.Visible = True
             End Select
@@ -688,6 +769,15 @@
         End If
 
         'hide the topics
+        Topic1.Visible = False
+        Topic2.Visible = False
+        Topic3.Visible = False
+        Topic4.Visible = False
+        Topic5.Visible = False
+        Topic6.Visible = False
+        Topic7.Visible = False
+        Topic8.Visible = False
+        Topic9.Visible = False
         PlayerBoard.Topic1.Visible = False
         PlayerBoard.Topic2.Visible = False
         PlayerBoard.Topic3.Visible = False
@@ -719,6 +809,15 @@
         End If
 
         'hide the topics
+        Topic1.Visible = False
+        Topic2.Visible = False
+        Topic3.Visible = False
+        Topic4.Visible = False
+        Topic5.Visible = False
+        Topic6.Visible = False
+        Topic7.Visible = False
+        Topic8.Visible = False
+        Topic9.Visible = False
         PlayerBoard.Topic1.Visible = False
         PlayerBoard.Topic2.Visible = False
         PlayerBoard.Topic3.Visible = False
@@ -750,6 +849,15 @@
         End If
 
         'hide the topics
+        Topic1.Visible = False
+        Topic2.Visible = False
+        Topic3.Visible = False
+        Topic4.Visible = False
+        Topic5.Visible = False
+        Topic6.Visible = False
+        Topic7.Visible = False
+        Topic8.Visible = False
+        Topic9.Visible = False
         PlayerBoard.Topic1.Visible = False
         PlayerBoard.Topic2.Visible = False
         PlayerBoard.Topic3.Visible = False
