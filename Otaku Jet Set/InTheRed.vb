@@ -130,6 +130,9 @@
                     playersingame = playersingame - 1
                     playerinred = 0
                 End If
+
+                'reset RoundClock to 180
+                RoundClock.Text = "180"
             Case 5
                 'check to see if there is a player in the red
                 If playerinred = 1 Then
