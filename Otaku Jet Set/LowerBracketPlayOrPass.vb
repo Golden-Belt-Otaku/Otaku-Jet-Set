@@ -72,9 +72,15 @@
         Me.Hide()
     End Sub
 
+    Private Sub LowerBracketPlayOrPass_FormClosed(sender As Object, e As FormClosedEventArgs) Handles MyBase.FormClosed
+        'closing the host window ends the game
+        Application.Exit()
+    End Sub
+
     Private Sub Player1Point_Click(sender As Object, e As EventArgs) Handles Player1Point.Click
         'add one point to Player 1
         Player1Score.Text += 1
+        PlayerBoard.Player1FinalScore.Text = Player1Score.Text
 
         If Player1Score.Text = 4 Then
             'transfer content to proper positions
@@ -92,6 +98,10 @@
         Else
             'add one to the question number
             questionNumber += 1
+
+            'disable the point buttons
+            Player1Point.Enabled = False
+            Player2Point.Enabled = False
 
             'reenable the play and pass buttons
             PlayButton.Enabled = True
@@ -114,6 +124,7 @@
     Private Sub Player2Point_Click(sender As Object, e As EventArgs) Handles Player2Point.Click
         'add one point to Player 2
         Player2Score.Text += 1
+        PlayerBoard.Player2FinalScore.Text = Player2Score.Text
 
         If Player2Score.Text = 4 Then
             'transfer content to proper positions

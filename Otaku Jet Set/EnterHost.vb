@@ -1,8 +1,8 @@
 ﻿Public Class EnterHost
     Friend contestants(5) As String
     Private Sub EnterHost_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        'close the Opening Theme
-        OpeningTheme.Close()
+        'hide the Opening Theme
+        OpeningTheme.Hide()
 
         'load Player Data
         Player1.Text = contestants(0)
@@ -22,6 +22,11 @@
         PlayerBoard.Player3.Visible = True
         PlayerBoard.Player4.Visible = True
         PlayerBoard.Player5.Visible = True
+    End Sub
+
+    Private Sub EnterHost_FormClosed(sender As Object, e As FormClosedEventArgs) Handles MyBase.FormClosed
+        'closing the host window ends the game
+        Application.Exit()
     End Sub
 
     Private Sub StartRound1_Click(sender As Object, e As EventArgs) Handles StartRound1.Click
