@@ -1,0 +1,10 @@
+﻿Magical girls
+This is sample question number 2.
+Which answer is marked correct?
+
+First
+Second
+Third
+Fourth
+Third
+Sample clue that points to number 2

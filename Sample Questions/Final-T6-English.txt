@@ -1,0 +1,10 @@
+﻿Manga
+This is sample question number 6.
+Which answer is marked correct?
+
+First
+Second
+Third
+Fourth
+Third
+Sample clue that points to number 6

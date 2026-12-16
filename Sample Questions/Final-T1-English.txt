@@ -1,0 +1,10 @@
+﻿Mecha
+This is sample question number 1.
+Which answer is marked correct?
+
+First
+Second
+Third
+Fourth
+Fourth
+Sample clue that points to number 1
