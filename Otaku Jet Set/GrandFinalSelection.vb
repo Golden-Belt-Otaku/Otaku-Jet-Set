@@ -18,6 +18,11 @@
 
     End Sub
 
+    Private Sub GrandFinalSelection_FormClosed(sender As Object, e As FormClosedEventArgs) Handles MyBase.FormClosed
+        'closing the host window ends the game
+        Application.Exit()
+    End Sub
+
     Private Sub SetAButton_Click(sender As Object, e As EventArgs) Handles SetAButton.Click
         'load up Grand Final Board with Set A
         GrandFinalBoard.GrandFinal(0) = 4

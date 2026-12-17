@@ -61,9 +61,34 @@
         'load up the first topic
         NumberInSequence.Text = GrandFinal(0)
         question = 1
+
+        'show the languages on the PlayerBoard
+        PlayerBoard.Language1.Visible = True
+        PlayerBoard.Language2.Visible = True
+        PlayerBoard.Language3.Visible = True
+
+        'the choices stay disabled until the clock starts
+        SetChoicesEnabled(False)
     End Sub
 
-    Private Sub MasterButton_Click(sender As Object, e As EventArgs) Handles MasterButton.Click
+    Sub SetChoicesEnabled(enabled As Boolean)
+        Choice1.Enabled = enabled
+        Choice2.Enabled = enabled
+        Choice3.Enabled = enabled
+        Choice4.Enabled = enabled
+        Choice5.Enabled = enabled
+        Choice6.Enabled = enabled
+        Choice7.Enabled = enabled
+        Choice8.Enabled = enabled
+        Choice9.Enabled = enabled
+    End Sub
+
+    Private Sub GrandFinalBoard_FormClosed(sender As Object, e As FormClosedEventArgs) Handles MyBase.FormClosed
+        'closing the host window ends the game
+        Application.Exit()
+    End Sub
+
+    Private Async Sub MasterButton_Click(sender As Object, e As EventArgs) Handles MasterButton.Click
         If count = 0 Then
             'start the clock
             FinalClock.Start()
@@ -71,11 +96,17 @@
             'disable the MasterButton
             MasterButton.Enabled = False
 
+            'enable the choices
+            SetChoicesEnabled(True)
+
             'add one to count
             count += 1
         Else
-            'play ending theme
-            My.Computer.Audio.Play(My.Resources.Otaku_Jet_Set_Theme, AudioPlayMode.WaitToComplete)
+            'disable the MasterButton so the theme cannot be started twice
+            MasterButton.Enabled = False
+
+            'play ending theme without freezing the windows
+            Await Task.Run(Sub() My.Computer.Audio.Play(My.Resources.Otaku_Jet_Set_Theme, AudioPlayMode.WaitToComplete))
 
             End
         End If
@@ -99,7 +130,7 @@
                 End If
             Else
                 'take away one from second
-                Seconds.Text -= 1
+                Seconds.Text = (CInt(Seconds.Text) - 1).ToString("00")
 
                 'put tenths, hundardths, and thousands to 9
                 Tenths.Text = 9
@@ -108,6 +139,11 @@
             'take away one from tenths
             Tenths.Text -= 1
         End If
+
+        'update the PlayerBoard clock
+        PlayerBoard.Mintunes.Text = Mintunes.Text
+        PlayerBoard.Seconds.Text = Seconds.Text
+        PlayerBoard.Tenths.Text = Tenths.Text
     End Sub
 
     Private Sub Choice1_Click(sender As Object, e As EventArgs) Handles Choice1.Click
@@ -881,6 +917,7 @@
     Private Sub Player1Final_Click(sender As Object, e As EventArgs) Handles Player1Final.Click
         'add one point to the Player 1 score
         Player1Score.Text += 1
+        PlayerBoard.Player1FinalScore.Text = Player1Score.Text
 
         If Player1Score.Text = 5 Or (Mintunes.Text = 0 And Seconds.Text = 0 And Tenths.Text = 0 And (Player1Score.Text > Player2Score.Text)) Then
             If Player1Score.Text = 5 Then
@@ -927,6 +964,7 @@
     Private Sub Player2Final_Click(sender As Object, e As EventArgs) Handles Player2Final.Click
         'add one point to the Player 2 score
         Player2Score.Text += 1
+        PlayerBoard.Player2FinalScore.Text = Player2Score.Text
 
         If Player2Score.Text = 5 Or (Mintunes.Text = 0 And Seconds.Text = 0 And Tenths.Text = 0 And (Player2Score.Text > Player1Score.Text)) Then
             If Player2Score.Text = 5 Then

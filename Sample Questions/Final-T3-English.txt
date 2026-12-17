@@ -1,0 +1,10 @@
+﻿Sports
+This is sample question number 3.
+Which answer is marked correct?
+
+First
+Second
+Third
+Fourth
+Second
+Sample clue that points to number 3

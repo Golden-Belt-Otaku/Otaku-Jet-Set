@@ -154,6 +154,14 @@
 
                 'reset QuestionsRemaining to 9
                 QuestionsRemaining.Text = "9"
+
+                'reset question value to the next round's first minute value
+                If count = 1 Then
+                    money = 50
+                Else
+                    money = 100
+                End If
+                QuestionValue.Text = money
             Case 5
                 'check to see if there is a player in the red
                 If playerinred = 1 Then
@@ -242,9 +250,54 @@
 
         'add one to count
         count = count + 1
+
+        'update the PlayerBoard
+        SyncBoard()
+    End Sub
+
+    Private Sub InTheRed_FormClosed(sender As Object, e As FormClosedEventArgs) Handles MyBase.FormClosed
+        'closing the host window ends the game
+        Application.Exit()
+    End Sub
+
+    Sub SyncBoard()
+        'copy the clock, questions remaining, and question value to the PlayerBoard
+        PlayerBoard.RoundClock.Text = RoundClock.Text
+        PlayerBoard.QuestionsRemaining.Text = QuestionsRemaining.Text
+        PlayerBoard.QuestionValue.Text = QuestionValue.Text
+    End Sub
+
+    Sub ClearOtherOrange(keep As Integer)
+        'only one player can be answering, so undo any other player left in orange
+        Dim names() As Control = {Player1, Player2, Player3, Player4, Player5}
+        Dim boardNames() As Control = {PlayerBoard.Player1, PlayerBoard.Player2, PlayerBoard.Player3, PlayerBoard.Player4, PlayerBoard.Player5}
+        Dim corrects() As Control = {Player1Correct, Player2Correct, Player3Correct, Player4Correct, Player5Correct}
+        Dim incorrects() As Control = {Player1Incorrect, Player2Incorrect, Player3Incorrect, Player4Incorrect, Player5Incorrect}
+
+        For i As Integer = 0 To 4
+            If i + 1 <> keep AndAlso names(i).BackColor = Color.Orange Then
+                If i + 1 = currentPlayer Then
+                    'the player whose turn it is goes back to green
+                    names(i).BackColor = Color.Green
+                    boardNames(i).BackColor = Color.Green
+                    names(i).ForeColor = Color.White
+                    boardNames(i).ForeColor = Color.White
+                Else
+                    names(i).BackColor = Control.DefaultBackColor
+                    boardNames(i).BackColor = Control.DefaultBackColor
+                    names(i).ForeColor = Control.DefaultForeColor
+                    boardNames(i).ForeColor = Control.DefaultForeColor
+                End If
+
+                corrects(i).Enabled = False
+                incorrects(i).Enabled = False
+            End If
+        Next
     End Sub
 
     Private Sub Player1Button_Click(sender As Object, e As EventArgs) Handles Player1Button.Click
+        ClearOtherOrange(1)
+
         'turn Player1 to orange
         Player1.BackColor = Color.Orange
         PlayerBoard.Player1.BackColor = Color.Orange
@@ -255,6 +308,8 @@
     End Sub
 
     Private Sub Player2Button_Click(sender As Object, e As EventArgs) Handles Player2Button.Click
+        ClearOtherOrange(2)
+
         'turn Player2 to orange
         Player2.BackColor = Color.Orange
         PlayerBoard.Player2.BackColor = Color.Orange
@@ -265,6 +320,8 @@
     End Sub
 
     Private Sub Player3Button_Click(sender As Object, e As EventArgs) Handles Player3Button.Click
+        ClearOtherOrange(3)
+
         'turn Player3 to orange
         Player3.BackColor = Color.Orange
         PlayerBoard.Player3.BackColor = Color.Orange
@@ -275,6 +332,8 @@
     End Sub
 
     Private Sub Player4Button_Click(sender As Object, e As EventArgs) Handles Player4Button.Click
+        ClearOtherOrange(4)
+
         'turn Player4 to orange
         Player4.BackColor = Color.Orange
         PlayerBoard.Player4.BackColor = Color.Orange
@@ -285,6 +344,8 @@
     End Sub
 
     Private Sub Player5Button_Click(sender As Object, e As EventArgs) Handles Player5Button.Click
+        ClearOtherOrange(5)
+
         'turn Player5 to orange
         Player5.BackColor = Color.Orange
         PlayerBoard.Player5.BackColor = Color.Orange
@@ -1224,6 +1285,9 @@
             Player4Button.Enabled = False
             Player5Button.Enabled = False
 
+            'update the PlayerBoard
+            SyncBoard()
+
             Exit Sub
         End If
 
@@ -1253,6 +1317,9 @@
             Player4Button.Enabled = False
             Player5Button.Enabled = False
         End If
+
+        'update the PlayerBoard
+        SyncBoard()
     End Sub
 
     Sub choiceMaker()
@@ -1361,7 +1428,16 @@
 
                 'set question value to money
                 QuestionValue.Text = money
+            ElseIf RoundClock.Text = "0" Then
+                'time is up, so stop timer
+                Round.Stop()
+
+                'enable MasterButton
+                MasterButton.Enabled = True
             End If
         End If
+
+        'update the PlayerBoard
+        SyncBoard()
     End Sub
 End Class

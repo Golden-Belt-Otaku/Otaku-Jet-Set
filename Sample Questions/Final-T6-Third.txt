@@ -1,0 +1,9 @@
+﻿Manga
+Esta es la pregunta de ejemplo número 6.
+¿Cuál es la respuesta correcta?
+
+Primera
+Segunda
+Tercera
+Cuarta
+Primera

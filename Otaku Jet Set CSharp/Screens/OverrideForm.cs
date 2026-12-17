@@ -1,0 +1,125 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows.Forms;
+using OtakuJetSet.Game;
+
+namespace OtakuJetSet.Screens
+{
+    /// <summary>Operator corrections. Only values that were changed here are applied.</summary>
+    internal sealed partial class OverrideForm : Form
+    {
+        private const string Nobody = "(nobody)";
+        private const string NoChange = "(no change)";
+
+        private readonly GameSession session;
+        private readonly Label[] names;
+        private readonly NumericUpDown[] money;
+        private readonly IList<Contestant> scorers;
+        private readonly CountdownClock mainClock;
+        private readonly int shownShowSeconds;
+        private readonly int shownMainSeconds;
+
+        public OverrideForm(GameSession session)
+        {
+            InitializeComponent();
+            this.session = session;
+            names = new[] { lblName1, lblName2, lblName3, lblName4, lblName5 };
+            money = new[] { numMoney1, numMoney2, numMoney3, numMoney4, numMoney5 };
+            for (int i = 0; i < names.Length; i++)
+            {
+                names[i].Text = session.Contestants[i].Name;
+                money[i].Value = Math.Min(money[i].Maximum, session.Contestants[i].Money);
+            }
+
+            InTheRedRound red = session.Red;
+            cmbRed.Items.Add(Nobody);
+            if (red != null)
+            {
+                cmbRed.Items.AddRange(session.Contestants.Where(c => c.IsActive).ToArray<object>());
+                cmbRed.SelectedItem = (object)red.InTheRed ?? Nobody;
+            }
+            else cmbRed.SelectedIndex = 0;
+            cmbRed.Enabled = red != null;
+
+            scorers = session.Bracket != null ? session.Bracket.Players : session.Final != null ? session.Final.Players : null;
+            int limit = session.Final != null ? session.Final.PointsToWin : Rules.BracketPointsToWin;
+            numScore1.Maximum = numScore2.Maximum = limit;
+            numScore1.Enabled = numScore2.Enabled = scorers != null;
+            if (scorers != null)
+            {
+                lblScore1.Text = scorers[0].Name + " points";
+                lblScore2.Text = scorers[1].Name + " points";
+                numScore1.Value = ScoreOf(0);
+                numScore2.Value = ScoreOf(1);
+            }
+
+            cmbWinner.Items.Add(NoChange);
+            if (session.Final != null) cmbWinner.Items.AddRange(session.Final.Players.ToArray<object>());
+            cmbWinner.SelectedIndex = 0;
+            cmbWinner.Enabled = session.Final != null;
+
+            bool finalWaiting = session.Final != null && !session.Final.ClockStarted;
+            if (red != null && red.State != RedState.Over) mainClock = red.RoundClock;
+            else if (session.Final != null) mainClock = session.Final.FinalClock;
+            lblMainClock.Text = red != null ? "Round clock" : "Grand Final clock";
+            shownMainSeconds = mainClock == null ? 0
+                : (int)Math.Ceiling((finalWaiting ? session.FinalTime : mainClock.Remaining).TotalSeconds);
+            ShowTime(numMainMinutes, numMainSeconds, shownMainSeconds);
+            numMainMinutes.Enabled = numMainSeconds.Enabled = mainClock != null;
+
+            shownShowSeconds = (int)Math.Ceiling(session.ShowClock.Remaining.TotalSeconds);
+            ShowTime(numShowMinutes, numShowSeconds, shownShowSeconds);
+        }
+
+        private int ScoreOf(int index)
+        {
+            return session.Bracket != null ? session.Bracket.ScoreOf(scorers[index]) : session.Final.ScoreOf(scorers[index]);
+        }
+
+        private static void ShowTime(NumericUpDown minutes, NumericUpDown seconds, int total)
+        {
+            minutes.Value = Math.Min(minutes.Maximum, total / 60);
+            seconds.Value = total % 60;
+        }
+
+        private static int ReadTime(NumericUpDown minutes, NumericUpDown seconds)
+        {
+            return (int)minutes.Value * 60 + (int)seconds.Value;
+        }
+
+        private void btnApply_Click(object sender, EventArgs e)
+        {
+            int first = (int)numScore1.Value, second = (int)numScore2.Value;
+            if (scorers != null && first == numScore1.Maximum && second == numScore2.Maximum)
+            {
+                MessageBox.Show(this, "Both contestants cannot have the winning score.", Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            for (int i = 0; i < money.Length; i++)
+                session.OverrideMoney(session.Contestants[i], (int)money[i].Value);
+            if (session.Red != null) session.Red.OverrideInTheRed(cmbRed.SelectedItem as Contestant);
+
+            int mainSeconds = ReadTime(numMainMinutes, numMainSeconds);
+            if (mainClock != null && mainSeconds != shownMainSeconds)
+            {
+                TimeSpan time = TimeSpan.FromSeconds(mainSeconds);
+                if (session.Final != null && !session.Final.ClockStarted) session.OverrideFinalTime(time);
+                else if (session.Final != null) session.Final.OverrideClock(time);
+                else mainClock.SetRemaining(time);
+            }
+            int showSeconds = ReadTime(numShowMinutes, numShowSeconds);
+            if (showSeconds != shownShowSeconds) session.ShowClock.SetRemaining(TimeSpan.FromSeconds(showSeconds));
+
+            if (scorers != null)
+            {
+                if (session.Bracket != null) session.Bracket.OverrideScores(first, second);
+                else session.Final.OverrideScores(first, second);
+            }
+            var winner = cmbWinner.SelectedItem as Contestant;
+            if (winner != null) session.Final.DeclareWinner(winner);
+            DialogResult = DialogResult.OK;
+        }
+    }
+}
