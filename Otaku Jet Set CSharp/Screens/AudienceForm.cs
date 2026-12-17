@@ -50,8 +50,28 @@ namespace OtakuJetSet.Screens
         {
             Screen hostScreen = Screen.FromControl(host);
             Screen other = Screen.AllScreens.FirstOrDefault(s => !s.Equals(hostScreen));
+            SetFullScreen(false);
             Location = (other ?? hostScreen).WorkingArea.Location;
             if (other != null) SetFullScreen(true);
+        }
+
+        /// <summary>Moves to a projector that was connected late, and stops covering the host's screen when it is gone.</summary>
+        public void FollowDisplays(Form host)
+        {
+            bool onHostScreen = Screen.FromControl(this).Equals(Screen.FromControl(host));
+            if (onHostScreen && (Screen.AllScreens.Length > 1 || IsFullScreen)) Place(host);
+        }
+
+        /// <summary>Gets the keys pressed while this window is active, so that a click on it does not disable the host's keys.</summary>
+        internal Func<Keys, bool, bool> HostKeys;
+
+        internal static bool IsRepeat(Message message) { return ((long)message.LParam & 0x40000000) != 0; }
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == Keys.F11 && IsRepeat(msg)) return true;
+            if (keyData != Keys.F11 && HostKeys != null && HostKeys(keyData, IsRepeat(msg))) return true;
+            return base.ProcessCmdKey(ref msg, keyData);
         }
 
         public bool IsFullScreen { get { return FormBorderStyle == FormBorderStyle.None; } }

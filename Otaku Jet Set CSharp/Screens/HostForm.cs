@@ -5,6 +5,7 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
+using Microsoft.Win32;
 using OtakuJetSet.Game;
 
 namespace OtakuJetSet.Screens
@@ -16,10 +17,13 @@ namespace OtakuJetSet.Screens
         private static readonly Color RedColor = Color.FromArgb(196, 24, 36);
         private static readonly Color CorrectColor = Color.FromArgb(200, 240, 208);
         private static readonly TimeSpan ClickGuard = TimeSpan.FromMilliseconds(350);
+        /// <summary>For keys that were meant for the step before, when a clock has just brought up a choice.</summary>
+        private static readonly TimeSpan LateKeyGuard = TimeSpan.FromMilliseconds(1200);
 
         private readonly GameSession session;
         private readonly ShowDirector director;
         private readonly ContestantHistory history;
+        private readonly ShowJournal journal;
         private readonly AudienceForm audience;
         private readonly GameAudio audio = new GameAudio();
         private readonly Button[] options;
@@ -27,13 +31,20 @@ namespace OtakuJetSet.Screens
         private HostStep step = new HostStep();
         private string stepKey;
         private readonly Stopwatch sinceStepChanged = Stopwatch.StartNew();
-        private bool resultsSaved;
+        private TimeSpan guard = ClickGuard;
+        private bool showFinished;
+        private bool isLoaded;
+        private string resultsPath;
 
-        public HostForm(GameSession session, ContestantHistory history)
+        /// <param name="journal">Null when progress is not saved.</param>
+        /// <param name="log">The messages of a resumed show, oldest first.</param>
+        public HostForm(GameSession session, ContestantHistory history, ShowJournal journal = null, IEnumerable<string> log = null)
         {
             InitializeComponent();
             this.session = session;
             this.history = history;
+            this.journal = journal;
+            if (session.Setup.IsRehearsal) Text += " - REHEARSAL, nothing is saved";
             options = new[] { btnOption1, btnOption2, btnOption3, btnOption4, btnOption5, btnOption6, btnOption7, btnOption8, btnOption9 };
             answers = new[] { btnAnswer1, btnAnswer2, btnAnswer3, btnAnswer4 };
             for (int i = 0; i < options.Length; i++)
@@ -53,7 +64,10 @@ namespace OtakuJetSet.Screens
             director.OpeningStarted += audio.PlayTheme;
             session.Cue += audio.Play;
             session.Logged += AddToLog;
-            audience = new AudienceForm(session);
+            foreach (string message in log ?? new string[0]) logList.Items.Insert(0, message);
+            if (journal != null)
+                journal.Failed += error => AddToLog("WARNING: progress is no longer saved, so this show cannot be resumed after a crash. " + error);
+            audience = new AudienceForm(session) { HostKeys = HandleKey };
             RefreshView();
         }
 
@@ -65,6 +79,29 @@ namespace OtakuJetSet.Screens
             ScreenFit.KeepOnScreen(this);
             // List columns are the one thing that WinForms does not scale with the display.
             foreach (ColumnHeader column in playersView.Columns) column.Width = column.Width * DeviceDpi / 96;
+            isLoaded = true;
+            playTable.Resize += (s, args) => FitRows();
+            FitRows();
+        }
+
+        /// <summary>
+        /// On a small or strongly scaled screen every row gives up some height, so that the question stays
+        /// readable. The results at the end get the rows that are no longer used.
+        /// </summary>
+        private void FitRows()
+        {
+            if (!isLoaded) return;
+            const int clockRow = 3, questionRow = 4;
+            float[] full = { 116, 58, 150, 34, 0, 58, 58 };
+            float scale = DeviceDpi / 96f;
+            float share = Math.Max(0.5f, Math.Min(1, (playTable.Height / scale - 130 - full[clockRow]) / (full.Sum() - full[clockRow])));
+            bool resultsOnly = session.Phase == ShowPhase.Finished;
+            for (int row = 0; row < full.Length; row++)
+            {
+                if (row == questionRow) continue;
+                float height = resultsOnly && row > 0 ? 0 : full[row] * (row == clockRow ? 1 : share) * scale;
+                if (Math.Abs(playTable.RowStyles[row].Height - height) > 0.5f) playTable.RowStyles[row].Height = height;
+            }
         }
 
         protected override void OnShown(EventArgs e)
@@ -74,6 +111,14 @@ namespace OtakuJetSet.Screens
             audience.Show();
             Activate();
             gameTimer.Start();
+            SystemEvents.DisplaySettingsChanged += DisplaysChanged;
+            if (session.Phase == ShowPhase.Finished) FinishShow(); // Resumed between crowning and saving.
+        }
+
+        private void DisplaysChanged(object sender, EventArgs e)
+        {
+            // Later, so that the list of screens is up to date.
+            if (IsHandleCreated) BeginInvoke(new Action(() => { if (audience.Visible) audience.FollowDisplays(this); }));
         }
 
         private void AddToLog(string message)
@@ -83,7 +128,7 @@ namespace OtakuJetSet.Screens
 
         private void gameTimer_Tick(object sender, EventArgs e)
         {
-            session.Update();
+            session.Tick();
             RefreshView();
         }
 
@@ -94,13 +139,15 @@ namespace OtakuJetSet.Screens
         /// suddenly mean something else. Clicks right after a change are therefore ignored; this also
         /// stops an accidental double click from doing two things.
         /// </summary>
-        private bool IsGuarded { get { return sinceStepChanged.Elapsed < ClickGuard; } }
+        private bool IsGuarded { get { return sinceStepChanged.Elapsed < guard; } }
 
         private void Run(HostAction action)
         {
             if (action == null || !action.Enabled || IsGuarded) return;
+            if (action.Confirm != null && !Confirm(action.Confirm)) return;
             action.Run();
             RefreshView();
+            guard = ClickGuard; // The host brought up this step, so no late key is expected.
             if (session.Phase == ShowPhase.Finished) FinishShow();
         }
 
@@ -120,26 +167,34 @@ namespace OtakuJetSet.Screens
 
         private void btnPause_Click(object sender, EventArgs e)
         {
-            if (session.IsPaused) session.Resume(); else session.Pause();
+            session.Do(session.IsPaused ? "resume" : "pause");
             RefreshView();
         }
 
         private void btnUndo_Click(object sender, EventArgs e)
         {
-            if (session.Stage != null) session.Stage.Undo();
+            session.Do("undo");
             RefreshView();
+            guard = ClickGuard;
         }
 
         private void btnOverride_Click(object sender, EventArgs e)
         {
-            // The game clocks wait while the operator makes a correction.
+            WithClocksPaused(() =>
+            {
+                RefreshView();
+                using (var dialog = new OverrideForm(session)) dialog.ShowDialog(this);
+            });
+        }
+
+        /// <summary>The game clocks wait while a question to the operator is on the screen.</summary>
+        private void WithClocksPaused(Action ask)
+        {
             bool wasPaused = session.IsPaused;
-            session.Pause();
-            session.Update(); // Rule on a clock that has just run out before the dialog copies the scores.
-            RefreshView();
-            using (var dialog = new OverrideForm(session)) dialog.ShowDialog(this);
-            if (!wasPaused) session.Resume();
-            session.Update();
+            if (!wasPaused) session.Do("pause"); // Also rules on a clock that has just run out.
+            ask();
+            if (!wasPaused) session.Do("resume");
+            session.Tick();
             RefreshView();
         }
 
@@ -147,6 +202,7 @@ namespace OtakuJetSet.Screens
         {
             if (audience.Visible) audience.SetFullScreen(!audience.IsFullScreen);
             else audience.Show();
+            if (Screen.AllScreens.Length > 1) audience.FollowDisplays(this);
             Activate();
         }
 
@@ -155,52 +211,127 @@ namespace OtakuJetSet.Screens
 
         private void FinishShow()
         {
-            if (resultsSaved) return;
-            resultsSaved = true;
+            if (showFinished) return;
+            showFinished = true;
             audio.PlayTheme();
-            try
+            if (session.Setup.IsRehearsal)
             {
-                history.Record(session.Results());
-                AddToLog("Saved the contestants' appearances to " + history.FilePath + ".");
+                AddToLog("Rehearsal: nothing was saved.");
+                return;
             }
-            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
+            SaveResults();
+            // Deleted at once, so that a resumed show cannot be recorded twice. It is kept as the last copy
+            // when the appearances could not be stored anywhere.
+            if (SaveHistory() && journal != null) journal.Delete();
+        }
+
+        private bool SaveHistory()
+        {
+            IList<ContestantResult> results = session.Results();
+            while (true)
             {
-                MessageBox.Show(this, "The contestants' appearances could not be saved. Please write them down.\n\n" + error.Message,
-                    Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                try
+                {
+                    history.Record(results, session.Setup.CountedBlind);
+                    AddToLog("Saved the contestants' appearances to " + history.FilePath + ".");
+                    return true;
+                }
+                catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
+                {
+                    if (MessageBox.Show(this, "The contestants' appearances could not be saved. If the file is open in another program, " +
+                        "close it and retry.\n\nIf you cancel, they go into a separate file that is added to the history later.\n\n" +
+                        error.Message, Text, MessageBoxButtons.RetryCancel, MessageBoxIcon.Warning) == DialogResult.Retry) continue;
+                }
+                try
+                {
+                    AddToLog("Saved the contestants' appearances separately to " + history.RecordAside(results, session.Setup.CountedBlind) + ".");
+                    return true;
+                }
+                catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
+                {
+                    MessageBox.Show(this, "The contestants' appearances could not be saved. Please write them down.\n\n" + error.Message,
+                        Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return false;
+                }
+            }
+        }
+
+        private void SaveResults()
+        {
+            while (resultsPath == null)
+            {
+                try
+                {
+                    resultsPath = ResultsFile.Write(ResultsFile.DefaultFolder, session, DateTime.Now, logList.Items.Cast<string>().Reverse());
+                    AddToLog("Saved the prizes to " + resultsPath + ".");
+                }
+                catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
+                {
+                    if (MessageBox.Show(this, "The list of prizes could not be saved. If you cancel, please write it down.\n\n" + error.Message,
+                        Text, MessageBoxButtons.RetryCancel, MessageBoxIcon.Warning) != DialogResult.Retry) return;
+                }
             }
         }
 
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
+            return HandleKey(keyData, AudienceForm.IsRepeat(msg)) || base.ProcessCmdKey(ref msg, keyData);
+        }
+
+        /// <summary>The host's keys. They also work while the audience screen is the active window.</summary>
+        private bool HandleKey(Keys keyData, bool isRepeat)
+        {
+            // Enter would press whichever button was clicked last.
+            if (keyData == Keys.Enter) return true;
             // A key held down repeats; only the first press counts.
-            bool isRepeat = ((long)msg.LParam & 0x40000000) != 0;
-            if (isRepeat && (keyData == Keys.Space || keyData == Keys.Enter || keyData == Keys.F11 || keyData == (Keys.Control | Keys.Z) ||
+            if (isRepeat && (keyData == Keys.Space || keyData == Keys.F11 || keyData == (Keys.Control | Keys.Z) ||
                 (keyData >= Keys.A && keyData <= Keys.Z) || (keyData >= Keys.D0 && keyData <= Keys.D9) ||
                 (keyData >= Keys.NumPad0 && keyData <= Keys.NumPad9))) return true;
             if (keyData == Keys.Space) { Run(step.Main); return true; }
             if (keyData == Keys.F11) { btnAudience_Click(this, EventArgs.Empty); return true; }
-            if (keyData == Keys.P) { btnPause_Click(this, EventArgs.Empty); return true; }
+            if (keyData == Keys.P) { if (btnPause.Enabled) btnPause_Click(this, EventArgs.Empty); return true; }
             if (keyData == (Keys.Control | Keys.Z)) { btnUndo_Click(this, EventArgs.Empty); return true; }
-            if (keyData >= Keys.A && keyData <= Keys.D) { RunAnswer(keyData - Keys.A); return true; }
+            if (keyData >= Keys.A && keyData <= Keys.D) { if (step.AnswerKeysWork && !IsGuarded) RunAnswer(keyData - Keys.A); return true; }
             if (keyData >= Keys.D1 && keyData <= Keys.D9) { RunOption(keyData - Keys.D1); return true; }
             if (keyData >= Keys.NumPad1 && keyData <= Keys.NumPad9) { RunOption(keyData - Keys.NumPad1); return true; }
-            return base.ProcessCmdKey(ref msg, keyData);
+            return false;
         }
 
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
-            if (e.CloseReason == CloseReason.UserClosing && session.ShowClock.IsRunning && session.Phase != ShowPhase.Finished &&
-                MessageBox.Show(this, "The show is still running. End it without a winner?", Text,
-                    MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+            if (e.CloseReason == CloseReason.UserClosing && session.ShowClock.IsRunning)
             {
-                e.Cancel = true;
+                if (session.Phase == ShowPhase.Finished) e.Cancel = !MayCloseResults();
+                else WithClocksPaused(() => e.Cancel = !MayEndEarly());
             }
             base.OnFormClosing(e);
+        }
+
+        private bool MayCloseResults()
+        {
+            return session.Setup.IsRehearsal || Confirm("Close the results?\n\n" + (resultsPath == null
+                ? "The prizes are NOT saved in a file. Write them down first." : "The prizes are also in " + resultsPath));
+        }
+
+        private bool MayEndEarly()
+        {
+            return Confirm("The show is not finished" + (session.Final != null && session.Final.Winner != null ? ": the winner has not been crowned" : "") +
+                ". Close it?\n\n" + (session.Setup.IsRehearsal ? "This is a rehearsal, so nothing is saved."
+                : "No appearances are recorded until a show is finished." +
+                    (journal == null ? "" : " You can resume this one from the first screen.")));
+        }
+
+        private bool Confirm(string question)
+        {
+            return MessageBox.Show(this, question, Text, MessageBoxButtons.YesNo, MessageBoxIcon.Warning,
+                MessageBoxDefaultButton.Button2) == DialogResult.Yes;
         }
 
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
             gameTimer.Stop();
+            SystemEvents.DisplaySettingsChanged -= DisplaysChanged;
+            if (journal != null) journal.Dispose();
             audience.Dispose();
             audio.Dispose();
             base.OnFormClosed(e);
@@ -217,8 +348,10 @@ namespace OtakuJetSet.Screens
             {
                 stepKey = key;
                 sinceStepChanged.Restart();
+                guard = step.Main == null && step.Options.Count > 0 ? LateKeyGuard : ClickGuard;
             }
 
+            FitRows();
             lblTitle.Text = step.Title;
             ScreenFit.SetText(lblPrompt, step.Prompt, 12.5f);
             ShowButton(btnMain, step.Main);
@@ -232,8 +365,8 @@ namespace OtakuJetSet.Screens
 
             btnPause.Text = session.IsPaused ? "Resume clocks (P)" : "Pause clocks (P)";
             btnPause.BackColor = session.IsPaused ? Color.Gold : SystemColors.Control;
-            btnPause.Enabled = stage != null;
-            btnUndo.Enabled = stage != null && stage.CanUndo;
+            btnPause.Enabled = session.Phase != ShowPhase.Finished && (stage != null || session.IsPaused);
+            btnUndo.Enabled = session.CanUndo;
             btnOverride.Enabled = session.Phase != ShowPhase.Finished;
             audience.Invalidate();
         }

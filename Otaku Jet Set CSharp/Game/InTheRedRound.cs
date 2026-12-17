@@ -167,6 +167,7 @@ namespace OtakuJetSet.Game
             Contestant answerer = Answerer;
             Contestant previousRed = InTheRed;
             int award = 0;
+            int corrections = answerer.MoneyCorrections;
             ruledValue = ValueAtStake;
             TurnClock.Stop();
             SetRuling(choice);
@@ -182,8 +183,9 @@ namespace OtakuJetSet.Game
             Contestant newRed = InTheRed;
             RememberForUndo(() =>
             {
-                answerer.Money = Math.Max(0, answerer.Money - award);
-                // Keep a correction the operator made after the ruling.
+                // Keep the corrections the operator made after the ruling.
+                if (answerer.MoneyCorrections == corrections) answerer.Money -= award;
+                else if (award > 0) Log(answerer.Name + " keeps the corrected amount, " + Rules.Yen(answerer.Money) + ".");
                 if (InTheRed == newRed) InTheRed = previousRed;
                 ClearRuling();
                 State = RedState.Reading;
@@ -192,6 +194,17 @@ namespace OtakuJetSet.Game
             Log(answerer.Name + (TimedOut ? " ran out of time." : WasCorrect.Value
                 ? " is correct for " + Rules.Yen(award) + "." : " is incorrect.") +
                 (InTheRed == null ? "" : " In the red: " + InTheRed.Name + "."));
+        }
+
+        /// <summary>The host's choice when a round ends with nobody in the red. Unlike an override, it can be undone.</summary>
+        public bool ChooseInTheRed(Contestant contestant)
+        {
+            Update();
+            if (State != RedState.Over || InTheRed != null || contestant == null || !contestant.IsActive) return false;
+            InTheRed = contestant;
+            RememberForUndo(() => { if (InTheRed == contestant) InTheRed = null; });
+            Log(contestant.Name + " is chosen to be in the red.");
+            return true;
         }
 
         /// <summary>Operator override.</summary>

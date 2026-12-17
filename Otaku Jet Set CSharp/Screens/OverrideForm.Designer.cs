@@ -41,6 +41,7 @@ namespace OtakuJetSet.Screens
             this.numShowMinutes = new System.Windows.Forms.NumericUpDown();
             this.numShowSeconds = new System.Windows.Forms.NumericUpDown();
             this.lblClockHint = new System.Windows.Forms.Label();
+            this.btnGoBack = new System.Windows.Forms.Button();
             this.btnApply = new System.Windows.Forms.Button();
             this.btnCancel = new System.Windows.Forms.Button();
             this.table.SuspendLayout();
@@ -115,6 +116,7 @@ namespace OtakuJetSet.Screens
             this.table.Controls.Add(this.numShowSeconds, 2, 11);
             this.table.Controls.Add(this.lblClockHint, 0, 12);
             this.table.SetColumnSpan(this.lblClockHint, 3);
+            this.table.Controls.Add(this.btnGoBack, 0, 13);
             this.table.Controls.Add(this.btnApply, 1, 13);
             this.table.Controls.Add(this.btnCancel, 2, 13);
             this.table.Name = "table";
@@ -341,6 +343,15 @@ namespace OtakuJetSet.Screens
             this.lblClockHint.ForeColor = System.Drawing.SystemColors.GrayText;
             this.lblClockHint.Dock = System.Windows.Forms.DockStyle.Fill;
             //
+            // btnGoBack
+            //
+            this.btnGoBack.Name = "btnGoBack";
+            this.btnGoBack.TabIndex = 29;
+            this.btnGoBack.Text = "Go back a part...";
+            this.btnGoBack.UseVisualStyleBackColor = true;
+            this.btnGoBack.Click += new System.EventHandler(this.btnGoBack_Click);
+            this.btnGoBack.Dock = System.Windows.Forms.DockStyle.Fill;
+            //
             // btnApply
             //
             this.btnApply.Name = "btnApply";
@@ -419,6 +430,7 @@ namespace OtakuJetSet.Screens
         private System.Windows.Forms.NumericUpDown numShowMinutes;
         private System.Windows.Forms.NumericUpDown numShowSeconds;
         private System.Windows.Forms.Label lblClockHint;
+        private System.Windows.Forms.Button btnGoBack;
         private System.Windows.Forms.Button btnApply;
         private System.Windows.Forms.Button btnCancel;
     }

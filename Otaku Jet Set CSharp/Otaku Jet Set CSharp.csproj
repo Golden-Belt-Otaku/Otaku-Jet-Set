@@ -13,6 +13,8 @@
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
+    <!-- Keeps the folder names of the build PC out of the program. -->
+    <PathMap>$(MSBuildProjectDirectory)=OtakuJetSet</PathMap>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <WarningLevel>4</WarningLevel>
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -48,6 +50,10 @@
     <Compile Include="Game\BracketFinal.cs" />
     <Compile Include="Game\GrandFinal.cs" />
     <Compile Include="Game\GameSession.cs" />
+    <Compile Include="Game\SessionCommands.cs" />
+    <Compile Include="Game\ShowJournal.cs" />
+    <Compile Include="Game\ResultsFile.cs" />
+    <Compile Include="Game\SafeFile.cs" />
     <Compile Include="Game\ShowDirector.cs" />
     <Compile Include="Screens\GameAudio.cs" />
     <Compile Include="Screens\ScreenFit.cs" />

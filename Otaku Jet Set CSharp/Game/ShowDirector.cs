@@ -7,16 +7,19 @@ namespace OtakuJetSet.Game
     /// <summary>One button the host can press.</summary>
     public sealed class HostAction
     {
-        public HostAction(string text, Action run, bool enabled = true)
+        public HostAction(string text, Action run, bool enabled = true, string confirm = null)
         {
             Text = text;
             Run = run;
             Enabled = enabled;
+            Confirm = confirm;
         }
 
         public string Text { get; private set; }
         public Action Run { get; private set; }
         public bool Enabled { get; private set; }
+        /// <summary>A question to answer with Yes first, for a step that cannot be taken back.</summary>
+        public string Confirm { get; private set; }
     }
 
     /// <summary>What the host sees at this moment: what to say, the main button, and the choices.</summary>
@@ -30,6 +33,8 @@ namespace OtakuJetSet.Game
         public List<HostAction> Options = new List<HostAction>();
         /// <summary>True while the contestant may answer; the answer buttons are live.</summary>
         public bool CanAnswer;
+        /// <summary>True once the answer clock runs. Before that only a mouse click can accept an early answer.</summary>
+        public bool AnswerKeysWork;
     }
 
     /// <summary>Turns the state of the game into the next step for the host. Contains no rules of its own.</summary>
@@ -62,9 +67,7 @@ namespace OtakuJetSet.Game
 
         public bool Answer(int choice)
         {
-            if (session.Red != null) return session.Red.Answer(choice);
-            if (session.Bracket != null) return session.Bracket.Answer(choice);
-            return session.Final != null && session.Final.Answer(choice);
+            return session.Do("answer", choice);
         }
 
         private HostStep Opening()
@@ -75,14 +78,14 @@ namespace OtakuJetSet.Game
                 step.Prompt = "Ready. Starting the show plays the theme and starts the " + session.Setup.ShowMinutes + "-minute show clock.";
                 step.Main = new HostAction("Start the show", () =>
                 {
-                    session.StartShowClock();
+                    session.Do("start-show");
                     if (OpeningStarted != null) OpeningStarted();
                 });
             }
             else
             {
                 step.Prompt = "Introduce the contestants.";
-                step.Main = new HostAction("Go to round 1", () => session.StartFirstRound());
+                step.Main = new HostAction("Go to round 1", () => session.Do("first-round"));
             }
             return step;
         }
@@ -98,26 +101,26 @@ namespace OtakuJetSet.Game
                         ? "The first question starts the 90-second clock. "
                         : RulingText(round, round.Answerer) + RedText(round)) + "Next: " + round.NextController.Name + ".";
                     step.Main = new HostAction("Announce " + Rules.Yen(round.CurrentValue) + " to " + round.NextController.Name,
-                        () => round.Announce());
+                        () => session.Do("announce"));
                     break;
                 case RedState.Deciding:
                     step.Prompt = round.Controller.Name + ", for " + Rules.Yen(round.AnnouncedValue) + ": play or pass?";
-                    step.Options.Add(new HostAction("Play", () => round.PlayQuestion()));
+                    step.Options.Add(new HostAction("Play", () => session.Do("play")));
                     foreach (Contestant target in round.PassTargets)
                     {
                         Contestant opponent = target;
-                        step.Options.Add(new HostAction("Pass to " + opponent.Name, () => round.PassTo(opponent)));
+                        step.Options.Add(new HostAction("Pass to " + opponent.Name, () => session.Do("pass", session.IndexOf(opponent))));
                     }
                     break;
                 case RedState.Reading:
                     step.Prompt = (round.ForcedToPlay ? "Time is up, so " + round.Controller.Name + " must play. " : "") +
                         "Read the question to " + round.Answerer.Name + ", then start the 5 seconds.";
-                    step.Main = new HostAction("Finished reading", () => round.FinishedReading());
+                    step.Main = new HostAction("Finished reading", () => session.Do("finished-reading"));
                     step.CanAnswer = true;
                     break;
                 case RedState.Answering:
                     step.Prompt = "Select " + round.Answerer.Name + "'s answer.";
-                    step.CanAnswer = true;
+                    step.CanAnswer = step.AnswerKeysWork = true;
                     break;
                 case RedState.Over:
                     OverStep(step, round);
@@ -135,7 +138,7 @@ namespace OtakuJetSet.Game
                 foreach (Contestant contestant in session.Contestants.Where(c => c.IsActive))
                 {
                     Contestant chosen = contestant;
-                    step.Options.Add(new HostAction(chosen.Name, () => round.OverrideInTheRed(chosen)));
+                    step.Options.Add(new HostAction(chosen.Name, () => session.Do("choose-red", session.IndexOf(chosen))));
                 }
                 return;
             }
@@ -145,7 +148,7 @@ namespace OtakuJetSet.Game
                 ? " is in the red and goes to the Lower Bracket Final."
                 : " is in the red and is eliminated.");
             step.Main = new HostAction(last ? "Go to the Upper Bracket Final" : "Eliminate " + name + " and go to round " + (round.Number + 1),
-                () => session.FinishRound());
+                () => session.Do("finish-round"));
         }
 
         private static string RedText(InTheRedRound round)
@@ -174,16 +177,16 @@ namespace OtakuJetSet.Game
                 step.Prompt = match + first.Name + (players[0].Money == players[1].Money
                     ? " goes first: in a tie, the challenger goes before the champion."
                     : " has the most money and goes first.");
-                step.Main = new HostAction("Start the Upper Bracket Final", () => session.StartUpperBracket());
+                step.Main = new HostAction("Start the Upper Bracket Final", () => session.Do("start-upper", -1));
                 return step;
             }
             step.Prompt = match + "They are tied, so toss a coin. Who won the toss?";
             foreach (Contestant player in players)
             {
                 Contestant winner = player;
-                step.Options.Add(new HostAction(winner.Name, () => session.StartUpperBracket(winner)));
+                step.Options.Add(new HostAction(winner.Name, () => session.Do("start-upper", session.IndexOf(winner))));
             }
-            step.Options.Add(new HostAction("Toss a coin for me", () => session.StartUpperBracket(players[random.Next(2)])));
+            step.Options.Add(new HostAction("Toss a coin for me", () => session.Do("start-upper", session.IndexOf(players[random.Next(2)]))));
             return step;
         }
 
@@ -198,29 +201,29 @@ namespace OtakuJetSet.Game
                         ? "First to four points. " + match.NextController.Name + " goes first."
                         : RulingText(match, match.Answerer);
                     if (match.OutOfQuestions) step.Prompt += "All seven questions are used. Set the final score with Override.";
-                    else step.Main = new HostAction("Offer the choices to " + match.NextController.Name, () => match.NextQuestion());
+                    else step.Main = new HostAction("Offer the choices to " + match.NextController.Name, () => session.Do("offer"));
                     break;
                 case BracketState.Deciding:
                     step.Prompt = match.Controller.Name + ", your choices are " + match.Question.Choices[0] + " or " +
                         match.Question.Choices[1] + ". Play or pass?";
-                    step.Options.Add(new HostAction("Play", () => match.PlayQuestion()));
-                    step.Options.Add(new HostAction("Pass to " + match.OpponentOf(match.Controller).Name, () => match.PassQuestion()));
+                    step.Options.Add(new HostAction("Play", () => session.Do("play")));
+                    step.Options.Add(new HostAction("Pass to " + match.OpponentOf(match.Controller).Name, () => session.Do("pass", session.IndexOf(match.OpponentOf(match.Controller)))));
                     break;
                 case BracketState.Reading:
                     step.Prompt = "Read the question to " + match.Answerer.Name + ", then start the 10 seconds.";
-                    step.Main = new HostAction("Finished reading", () => match.FinishedReading());
+                    step.Main = new HostAction("Finished reading", () => session.Do("finished-reading"));
                     step.CanAnswer = true;
                     break;
                 case BracketState.Answering:
                     step.Prompt = "Select " + match.Answerer.Name + "'s answer.";
-                    step.CanAnswer = true;
+                    step.CanAnswer = step.AnswerKeysWork = true;
                     break;
                 case BracketState.Won:
                     step.Prompt = (match.Answerer == null ? "" : RulingText(match, match.Answerer)) + match.Winner.Name +
                         " wins and goes to the Grand Final. " + match.Loser.Name +
                         (match.IsUpper ? " goes to the Lower Bracket Final." : " is out: the Jet Set life is over.");
                     step.Main = new HostAction(match.IsUpper ? "Go to the Lower Bracket Final" : "Reveal the next convention",
-                        () => session.FinishBracket());
+                        () => session.Do("finish-bracket"));
                     break;
             }
             return step;
@@ -234,7 +237,7 @@ namespace OtakuJetSet.Game
                 Title = "The next Otaku Jet Set",
                 Prompt = (where.Length == 0 ? "Announce where the next episode takes place. " : "The next episode takes place at " + where + ". ") +
                     "The winner and their supporter get in free, but find their own travel and a place to stay.",
-                Main = new HostAction("Choose the Grand Final order", () => session.FinishNextConvention())
+                Main = new HostAction("Choose the Grand Final order", () => session.Do("finish-convention"))
             };
         }
 
@@ -248,7 +251,7 @@ namespace OtakuJetSet.Game
             for (int i = 0; i < session.Setup.Orders.Count; i++)
             {
                 int index = i;
-                step.Options.Add(new HostAction(((char)('A' + i)).ToString(), () => session.ChooseOrder(index)));
+                step.Options.Add(new HostAction(((char)('A' + i)).ToString(), () => session.Do("order", index)));
             }
             return step;
         }
@@ -265,7 +268,7 @@ namespace OtakuJetSet.Game
                 {
                     var priority = new[] { first, second, QuestionSet.AllLanguages.First(l => l != first && l != second) };
                     step.Options.Add(new HostAction(string.Join(", ", priority.Select(session.NameOf)),
-                        () => session.ChooseLanguagePriority(priority)));
+                        () => session.Do("languages", priority.Select(l => (int)l).ToArray())));
                 }
             return step;
         }
@@ -277,29 +280,29 @@ namespace OtakuJetSet.Game
             {
                 case FinalState.ChoosingFirst:
                     step.Prompt = "Bring the finalists back. " + final.UpperWinner.Name + " decides who goes first:";
-                    AddPlayers(step, final, player => final.ChooseFirst(player));
+                    AddPlayers(step, final, player => session.Do("first-player", session.IndexOf(player)));
                     break;
                 case FinalState.Ready:
                     TimeSpan time = session.FinalTime;
                     TimeSpan standard = Rules.StandardFinalTime(session.Setup.ShowMinutes);
                     step.Prompt = "First to " + final.PointsToWin + " points. The first clue starts the " + Clock(time) + " clock" +
                         (time < standard ? " (shortened from " + Clock(standard) + " because the show is running late)." : ".");
-                    step.Main = new HostAction("Give " + final.Controller.Name + " the first clue", () => final.NextClue(session.FinalTime));
+                    step.Main = new HostAction("Give " + final.Controller.Name + " the first clue", () => session.Do("clue"));
                     break;
                 case FinalState.Revealed:
                     Contestant next = final.OpponentOf(final.Controller);
                     step.Prompt = RulingText(final, final.Controller) + "Next: " + next.Name + ".";
-                    step.Main = new HostAction("Give " + next.Name + " the next clue", () => final.NextClue(session.FinalTime));
+                    step.Main = new HostAction("Give " + next.Name + " the next clue", () => session.Do("clue"));
                     break;
                 case FinalState.ReadingClue:
                 case FinalState.Guessing:
                     step.Prompt = final.Controller.Name + ", the clue is: " + final.Topic.Clue +
                         (final.State == FinalState.Guessing ? "" : "\nRead it, then start the 5 seconds.");
-                    if (final.State == FinalState.ReadingClue) step.Main = new HostAction("Finished reading", () => final.FinishedReading());
+                    if (final.State == FinalState.ReadingClue) step.Main = new HostAction("Finished reading", () => session.Do("finished-reading"));
                     for (int i = 1; i <= Rules.FinalTopics; i++)
                     {
                         int number = i;
-                        step.Options.Add(new HostAction(number.ToString(), () => final.Guess(number), !final.IsOpened(number)));
+                        step.Options.Add(new HostAction(number.ToString(), () => session.Do("guess", number), !final.IsOpened(number)));
                     }
                     break;
                 case FinalState.ChoosingLanguage:
@@ -310,18 +313,18 @@ namespace OtakuJetSet.Game
                     {
                         Language language = item;
                         step.Options.Add(new HostAction(session.NameOf(language) + " (" + final.UsesOf(language) + " of " +
-                            Rules.MaximumUsesPerLanguage + " used)", () => final.ChooseLanguage(language), final.CanChoose(language)));
+                            Rules.MaximumUsesPerLanguage + " used)", () => session.Do("language", (int)language), final.CanChoose(language)));
                     }
                     break;
                 case FinalState.Reading:
                     step.Prompt = "Read the " + session.NameOf(final.QuestionLanguage.Value) + " question to " +
                         final.Controller.Name + ", then start the 15 seconds. The answer must be in that language.";
-                    step.Main = new HostAction("Finished reading", () => final.FinishedReading());
+                    step.Main = new HostAction("Finished reading", () => session.Do("finished-reading"));
                     step.CanAnswer = true;
                     break;
                 case FinalState.Answering:
                     step.Prompt = "Select " + final.Controller.Name + "'s answer.";
-                    step.CanAnswer = true;
+                    step.CanAnswer = step.AnswerKeysWork = true;
                     break;
                 case FinalState.ChoosingSuddenDeathPlayer:
                     step.Prompt = RulingText(final, final.Controller) + "The score is tied. ";
@@ -330,12 +333,13 @@ namespace OtakuJetSet.Game
                     {
                         step.Prompt += final.UpperWinner.Name + " decides who answers the sudden death question, in " +
                             session.NameOf(final.SuddenDeathLanguage) + ":";
-                        AddPlayers(step, final, player => final.ChooseSuddenDeathPlayer(player));
+                        AddPlayers(step, final, player => session.Do("sudden-death-player", session.IndexOf(player)));
                     }
                     break;
                 case FinalState.Won:
                     step.Prompt = RulingText(final, final.Controller) + final.Winner.Name + " wins the Grand Final!";
-                    step.Main = new HostAction("Crown " + final.Winner.Name, () => session.FinishFinal());
+                    step.Main = new HostAction("Crown " + final.Winner.Name, () => session.Do("crown"),
+                        confirm: "Crown " + final.Winner.Name + "?\n\nThis ends the show. The result can no longer be corrected here.");
                     break;
             }
             return step;
@@ -355,7 +359,8 @@ namespace OtakuJetSet.Game
             return new HostStep
             {
                 Title = "Otaku Jet Set champion: " + session.Winner.Name,
-                Prompt = "Thank everyone for coming. Prizes and next appearances are listed below.",
+                Prompt = (session.Setup.IsRehearsal ? "REHEARSAL: nothing is saved. " : "") +
+                    "Thank everyone for coming. Prizes and next appearances are listed below.",
                 Details = string.Join("\n", session.Results().OrderByDescending(r => r.IsWinner)
                     .Select(r => r.Contestant.Name + ": " + r.Describe() + "."))
             };

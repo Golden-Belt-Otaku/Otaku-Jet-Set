@@ -61,6 +61,8 @@ namespace OtakuJetSet.Screens
             this.chkTopicNames = new System.Windows.Forms.CheckBox();
             this.btnQuestions = new System.Windows.Forms.Button();
             this.lblQuestions = new System.Windows.Forms.Label();
+            this.chkRehearsal = new System.Windows.Forms.CheckBox();
+            this.btnResume = new System.Windows.Forms.Button();
             this.btnStart = new System.Windows.Forms.Button();
             this.table.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.logoPicture)).BeginInit();
@@ -151,6 +153,10 @@ namespace OtakuJetSet.Screens
             this.table.Controls.Add(this.btnQuestions, 0, 15);
             this.table.Controls.Add(this.lblQuestions, 1, 15);
             this.table.SetColumnSpan(this.lblQuestions, 3);
+            this.table.Controls.Add(this.chkRehearsal, 2, 10);
+            this.table.SetColumnSpan(this.chkRehearsal, 2);
+            this.table.Controls.Add(this.btnResume, 0, 16);
+            this.table.SetColumnSpan(this.btnResume, 4);
             this.table.Controls.Add(this.btnStart, 0, 17);
             this.table.SetColumnSpan(this.btnStart, 4);
             this.table.Name = "table";
@@ -510,6 +516,25 @@ namespace OtakuJetSet.Screens
             this.lblQuestions.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblQuestions.Dock = System.Windows.Forms.DockStyle.Fill;
             //
+            // chkRehearsal
+            //
+            this.chkRehearsal.Name = "chkRehearsal";
+            this.chkRehearsal.TabIndex = 46;
+            this.chkRehearsal.Text = "Rehearsal: save nothing";
+            this.chkRehearsal.UseVisualStyleBackColor = true;
+            this.chkRehearsal.Dock = System.Windows.Forms.DockStyle.Fill;
+            //
+            // btnResume
+            //
+            this.btnResume.Name = "btnResume";
+            this.btnResume.TabIndex = 47;
+            this.btnResume.Text = "Resume the unfinished show";
+            this.btnResume.Visible = false;
+            this.btnResume.UseMnemonic = false;
+            this.btnResume.BackColor = System.Drawing.Color.Gold;
+            this.btnResume.Click += new System.EventHandler(this.btnResume_Click);
+            this.btnResume.Dock = System.Windows.Forms.DockStyle.Fill;
+            //
             // btnStart
             //
             this.btnStart.Name = "btnStart";
@@ -590,6 +615,8 @@ namespace OtakuJetSet.Screens
         private System.Windows.Forms.CheckBox chkTopicNames;
         private System.Windows.Forms.Button btnQuestions;
         private System.Windows.Forms.Label lblQuestions;
+        private System.Windows.Forms.CheckBox chkRehearsal;
+        private System.Windows.Forms.Button btnResume;
         private System.Windows.Forms.Button btnStart;
     }
 }

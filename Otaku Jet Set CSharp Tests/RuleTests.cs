@@ -611,7 +611,279 @@ namespace OtakuJetSet.Tests
             finally { Directory.Delete(folder, true); }
         }
 
+        private static ContestantResult Played(string name, int past, int outIn = 1, bool won = false, bool last = false)
+        {
+            return new ContestantResult(new Contestant(name, 1, past, false, last) { EliminatedInRound = won ? 0 : outIn }, won);
+        }
+
+        public static void History_keeps_damaged_lines_and_the_previous_file()
+        {
+            string folder = TempFolder();
+            try
+            {
+                string path = Path.Combine(folder, "contestants.txt");
+                File.WriteAllText(path, "Ann\t1\tyes\tno\r\nBob\ttwo\tyes\tno\r\nCy\t2\tno\tno\r\n");
+                string before = File.ReadAllText(path);
+                ContestantHistory history = ContestantHistory.Load(path);
+                Same(1, history.DamagedLines.Count, "reported");
+                history.Record(new[] { Played("Dee", 0) });
+                True(File.ReadAllText(path).Contains("Bob\ttwo\tyes\tno"), "damaged line kept");
+                Same(before, File.ReadAllText(path + ".bak"), "previous version");
+                history = ContestantHistory.Load(path);
+                True(history.Find(" ann ") != null && history.Find("Dee").Appearances == 1 && !history.Find("Cy").CanReturn, "everybody is there");
+            }
+            finally { Directory.Delete(folder, true); }
+        }
+
+        public static void History_sees_changes_made_during_the_show()
+        {
+            string folder = TempFolder();
+            try
+            {
+                string path = Path.Combine(folder, "contestants.txt");
+                ContestantHistory first = ContestantHistory.Load(path), second = ContestantHistory.Load(path);
+                first.Record(new[] { Played("Ann", 0) });
+                second.Record(new[] { Played("Bob", 0) });
+                True(ContestantHistory.Load(path).Find("Ann") != null, "not overwritten");
+            }
+            finally { Directory.Delete(folder, true); }
+        }
+
+        public static void History_that_could_not_be_saved_is_added_later_once()
+        {
+            string folder = TempFolder();
+            try
+            {
+                string path = Path.Combine(folder, "contestants.txt");
+                ContestantHistory.Load(path).Record(new[] { Played("Ann", 1), Played("Old champion", 0, 0, true) });
+                ContestantHistory history = ContestantHistory.Load(path);
+                using (File.Open(path, FileMode.Open, FileAccess.Read, FileShare.None))
+                {
+                    bool refused = false;
+                    try { history.Record(new[] { Played("Ann", 2) }); } catch (IOException) { refused = true; }
+                    True(refused, "a locked file is reported");
+                    history.RecordAside(new[] { Played("Ann", 2), Played("New champion", 0, 0, true) });
+                }
+                File.SetLastWriteTimeUtc(path, DateTime.UtcNow.AddMinutes(5)); // Saved again by the program that had it open.
+                for (int i = 0; i < 2; i++)
+                {
+                    history = ContestantHistory.Load(path);
+                    Same(3, history.Find("Ann").Appearances, "counted once");
+                    False(history.Find("Ann").CanReturn, "third appearance");
+                    True(history.Find("New champion").IsChampion && !history.Find("Old champion").IsChampion, "champion");
+                }
+            }
+            finally { Directory.Delete(folder, true); }
+        }
+
+        public static void History_counts_entered_blind_never_lower_the_record()
+        {
+            string folder = TempFolder();
+            try
+            {
+                string path = Path.Combine(folder, "contestants.txt");
+                ContestantHistory.Load(path).Record(new[] { Played("Ann", 1) });
+                ContestantHistory.Load(path).Record(new[] { Played("Ann", 0) }, true);
+                Same(3, ContestantHistory.Load(path).Find("Ann").Appearances, "one more than on record");
+                File.AppendAllText(path, "Ann\t2\tyes\tno\r\n");
+                Same(3, ContestantHistory.Load(path).Find("Ann").Appearances, "an old repaired line does not win");
+                File.WriteAllBytes(path, Encoding.Default.GetBytes("José\t2\tyes\tno\r\n"));
+                Same(2, ContestantHistory.Load(path).Find("José").Appearances, "saved by a spreadsheet");
+            }
+            finally { Directory.Delete(folder, true); }
+        }
+
+        public static void History_repaired_line_does_not_lift_a_last_appearance()
+        {
+            string folder = TempFolder();
+            try
+            {
+                string path = Path.Combine(folder, "contestants.txt");
+                File.WriteAllText(path, "Ann\t1\tno\tno\r\nBob\t1\tyes\tyes\r\nAnn\t2\tyes\tyes\r\nBob\t1\tno\tno\r\n");
+                ContestantHistory history = ContestantHistory.Load(path);
+                HistoryEntry ann = history.Find("Ann"), bob = history.Find("Bob");
+                True(ann.Appearances == 2 && !ann.CanReturn && !ann.IsChampion, "last appearance stays");
+                True(bob.IsChampion && bob.CanReturn, "champion stays");
+            }
+            finally { Directory.Delete(folder, true); }
+        }
+
+        public static void History_failed_save_does_not_count_twice()
+        {
+            foreach (bool blind in new[] { false, true })
+            {
+                string folder = TempFolder();
+                try
+                {
+                    string path = Path.Combine(folder, "contestants.txt");
+                    ContestantHistory.Load(path).Record(new[] { Played("Ann", 1) }); // On record: 2.
+                    ContestantHistory history = ContestantHistory.Load(path);
+                    using (File.Open(path, FileMode.Open, FileAccess.Read, FileShare.Read)) // Readable, but cannot be replaced.
+                    {
+                        bool refused = false;
+                        try { history.Record(new[] { Played("Ann", 0) }, blind); } catch (IOException) { refused = true; }
+                        True(refused, "refused");
+                        Same(2, history.Find("Ann").Appearances, "unchanged");
+                        history.RecordAside(new[] { Played("Ann", 0) }, blind);
+                    }
+                    // A count that was lowered on purpose stays; a blind count is one more than on record.
+                    Same(blind ? 3 : 1, history.Find("Ann").Appearances, "in memory");
+                    Same(blind ? 3 : 1, ContestantHistory.Load(path).Find("Ann").Appearances, "in the file");
+                }
+                finally { Directory.Delete(folder, true); }
+            }
+        }
+
+        public static void Last_appearance_stays_the_last_unless_they_win()
+        {
+            False(Played("X", 1, 1, false, true).CanReturn, "still not allowed to return");
+            False(Played("X", 1, 1, false, true).WinsBluRay && Played("X", 0, 1).WinsBluRay, "a first appearance has no prize");
+            True(Played("X", 1, 0, true, true).CanReturn, "the champion returns");
+        }
+
+        public static void Results_file_lists_every_prize()
+        {
+            string folder = TempFolder();
+            try
+            {
+                var time = new FakeTime(); var random = new Random(1);
+                GameSession s = NewSession(time); var director = new ShowDirector(s);
+                while (s.Phase != ShowPhase.Finished) { RandomStep(s, director, random, time); time.Add(1); }
+                string text = File.ReadAllText(ResultsFile.Write(folder, s, new DateTime(2026, 1, 2, 3, 4, 5), new[] { "a message" }));
+                True(text.Contains("Champion: " + s.Winner.Name) && text.Contains("a message"), "champion and log");
+                foreach (ContestantResult result in s.Results()) True(text.Contains(result.Contestant.Name + ": " + result.Describe()), result.Contestant.Name);
+            }
+            finally { Directory.Delete(folder, true); }
+        }
+
+        // ---- Corrections that reach past the end of a part ----
+
+        public static void Undo_takes_back_an_elimination()
+        {
+            Clock = new FakeTime();
+            GameSession s = NewSession(Clock);
+            s.StartFirstRound();
+            PlayRound(s, s.Contestants[2]);
+            int money = s.Contestants[0].Money;
+            Same(2, s.Red.Number, "round 2");
+            s.Do("set-money", 4, 777);
+            True(s.Do("undo"), "undo");
+            True(s.Red.Number == 1 && s.Red.State == RedState.Over && s.Contestants[2].IsActive, "round 1 is back");
+            True(s.Contestants[0].Money == money && s.Contestants[4].Money == 777, "money is kept, corrected or not");
+            True(s.Do("set-red", 3), "somebody else"); True(s.Do("finish-round"), "finish again");
+            True(!s.Contestants[3].IsActive && s.Contestants[2].IsActive, "the right person is out");
+        }
+
+        public static void Going_back_after_the_next_round_started_restores_the_money()
+        {
+            Clock = new FakeTime();
+            GameSession s = NewSession(Clock);
+            s.StartFirstRound();
+            PlayRound(s, s.Contestants[2]);
+            int money = s.Contestants[0].Money;
+            s.Do("announce"); s.Do("play"); s.Do("answer", s.Red.Question.CorrectIndex);
+            s.Do("announce");
+            False(s.CanUndo, "undo never throws away a started round");
+            True(s.PartHasStarted && s.Do("go-back"), "but going back is possible");
+            True(s.Red.Number == 1 && s.Contestants.Sum(c => c.Money) == money, "as at the end of round 1");
+            False(s.Do("go-back"), "nothing before round 1");
+
+            s.Do("finish-round"); s.Do("set-money", 4, 777); s.Do("announce"); s.Do("go-back");
+            Same(777, s.Contestants[4].Money, "a correction made before round 2 started");
+        }
+
+        public static void Going_back_from_a_final_keeps_money_and_forgets_the_final_time()
+        {
+            GameSession s = ToUpperOrder(-1, 0, 1, 2);
+            s.Do("start-upper", 3); WinBracket(s, s.Contestants[3]); WinBracket(s, s.Contestants[2]);
+            s.Do("finish-convention"); s.Do("order", 0); s.Do("languages", 0, 1, 2);
+            s.Do("first-player", s.IndexOf(s.Final.Players[0])); s.Do("set-main-clock", 720); s.Do("clue"); s.Do("set-money", 4, 777);
+            s.Do("go-back"); s.Do("languages", 0, 1, 2); s.Do("set-show-clock", 600);
+            Same(777, s.Contestants[4].Money, "money"); Same(Rules.FinalTime(60, TimeSpan.FromMinutes(10)), s.FinalTime, "shortened again");
+        }
+
+        public static void Time_given_back_during_sudden_death_cannot_be_undone_into_it()
+        {
+            Contestant upper, lower; var time = new FakeTime(); GrandFinal final = Final(time, 12, out upper, out lower);
+            FinalTurn(final, false, true); final.OverrideScores(1, 1);
+            time.Add(13 * 60); final.Update();
+            True(final.ChooseSuddenDeathPlayer(upper), "sudden death");
+            final.OverrideClock(TimeSpan.FromMinutes(2));
+            False(final.IsSuddenDeath || final.CanUndo, "no way back into it");
+        }
+
+        public static void Undo_reaches_back_through_the_brackets_and_choices()
+        {
+            GameSession s = ToUpperOrder(-1, 0, 1, 2);
+            s.Do("start-upper", 3); Same(ShowPhase.UpperBracket, s.Phase, "coin toss"); s.Do("undo");
+            Same(ShowPhase.UpperBracketOrder, s.Phase, "coin toss taken back"); s.Do("start-upper", 3);
+            WinBracket(s, s.Contestants[3]); Same(ShowPhase.LowerBracket, s.Phase, "lower"); s.Do("undo");
+            True(s.Phase == ShowPhase.UpperBracket && s.Bracket.Winner == s.Contestants[3] && s.UpperWinner == null, "upper result is open again");
+            s.Do("finish-bracket");
+            WinBracket(s, s.Contestants[2]); s.Do("finish-convention"); s.Do("order", 0); s.Do("languages", 0, 1, 2);
+            Same(ShowPhase.GrandFinal, s.Phase, "final");
+            s.Do("undo"); Same(ShowPhase.ChoosingLanguages, s.Phase, "languages");
+            s.Do("undo"); Same(ShowPhase.ChoosingOrder, s.Phase, "order");
+            s.Do("undo"); s.Do("undo"); Same(ShowPhase.LowerBracket, s.Phase, "lower result");
+        }
+
+        public static void Undo_keeps_a_corrected_amount()
+        {
+            var time = new FakeTime(); GameSession s = NewSession(time);
+            s.Do("first-round"); s.Do("announce"); s.Do("play"); s.Do("answer", s.Red.Question.CorrectIndex);
+            Contestant paid = s.Contestants.First(c => c.Money > 0);
+            s.Do("set-money", s.IndexOf(paid), 1000); s.Do("undo");
+            Same(1000, paid.Money, "the typed amount");
+            s.Do("answer", s.Red.Question.CorrectIndex); Same(1250, paid.Money, "paid again"); s.Do("undo");
+            Same(1000, paid.Money, "an ordinary undo");
+        }
+
+        public static void Choosing_who_is_in_the_red_can_be_undone()
+        {
+            var time = new FakeTime(); GameSession s = NewSession(time);
+            s.Do("first-round"); s.Do("announce"); s.Do("play"); s.Do("answer", s.Red.Question.CorrectIndex);
+            int money = s.Contestants.Sum(c => c.Money);
+            False(s.Do("choose-red", 1), "not during the round");
+            time.Add(91); s.Tick();
+            True(s.Do("choose-red", 1) && s.Red.InTheRed == s.Contestants[1], "chosen");
+            s.Do("undo");
+            True(s.Red.InTheRed == null && s.Contestants.Sum(c => c.Money) == money, "only the choice is taken back");
+        }
+
+        public static void Declared_winner_after_an_earlier_override_is_undone_to_the_right_state()
+        {
+            Contestant upper, lower; var time = new FakeTime(); GrandFinal final = Final(time, 12, out upper, out lower);
+            final.NextClue(TimeSpan.FromMinutes(12));
+            final.DeclareWinner(upper); final.DeclareWinner(lower); True(final.Undo(), "undo");
+            Same(upper, final.Winner, "the first winner is back"); Same(FinalState.Won, final.State, "and still the winner");
+        }
+
+        public static void Answer_keys_wait_for_the_answer_clock()
+        {
+            GameSession s = NewSession(new FakeTime()); var director = new ShowDirector(s);
+            s.Do("first-round"); s.Do("announce"); s.Do("play");
+            HostStep step = director.CurrentStep();
+            True(step.CanAnswer && !step.AnswerKeysWork, "only clicks while reading");
+            s.Do("finished-reading");
+            True(director.CurrentStep().AnswerKeysWork, "keys while answering");
+        }
+
         // ---- Question files ----
+
+        public static void Importing_a_folder_leaves_no_old_question_behind()
+        {
+            string folder = TempFolder();
+            try
+            {
+                Samples.Write(folder);
+                var set = new QuestionSet(); set.Import(Directory.GetFiles(folder));
+                File.Delete(Directory.GetFiles(folder)[0]);
+                set.Import(Directory.GetFiles(folder).Take(1)); Same(86, set.Slots.Count(q => q.IsReady), "single files only replace their own");
+                set.Import(Directory.GetFiles(folder), "", true); Same(85, set.Slots.Count(q => q.IsReady), "the missing one is empty");
+                set.Import(new[] { Path.Combine(folder, "notes.txt") }, "", true); Same(85, set.Slots.Count(q => q.IsReady), "a wrong folder clears nothing");
+            }
+            finally { Directory.Delete(folder, true); }
+        }
 
         public static void There_are_86_files_in_the_right_groups()
         {
@@ -730,17 +1002,7 @@ namespace OtakuJetSet.Tests
                     while (s.Phase != ShowPhase.Finished)
                     {
                         if (++steps > 3000) throw new Exception("the show never ends");
-                        s.Update();
-                        HostStep step = director.CurrentStep();
-                        int roll = random.Next(100);
-                        if (roll < 4 && s.Stage != null && s.Stage.CanUndo) s.Stage.Undo();
-                        else if (roll < 12) time.Add(random.NextDouble() * 8);
-                        else if (step.CanAnswer && roll < 70)
-                            director.Answer(random.Next(3) == 0 ? random.Next(s.Stage.Question.Choices.Count) : s.Stage.Question.CorrectIndex);
-                        else if (step.Main != null) step.Main.Run();
-                        else if (step.Options.Any(o => o.Enabled)) { var enabled = step.Options.Where(o => o.Enabled).ToList(); enabled[random.Next(enabled.Count)].Run(); }
-                        else if (step.CanAnswer) time.Add(0.5);
-                        else throw new Exception("the host has nothing to press in " + step.Title + " / " + step.Prompt);
+                        RandomStep(s, director, random, time);
                         Check(s);
                         time.Add(random.NextDouble() * 2);
                     }
@@ -749,6 +1011,131 @@ namespace OtakuJetSet.Tests
                 }
                 catch (Exception error) { throw new Exception("seed " + seed + ": " + error.Message, error); }
             }
+        }
+
+        /// <summary>One thing that a host, or a clock, could do next.</summary>
+        private static void RandomStep(GameSession s, ShowDirector director, Random random, FakeTime time)
+        {
+            s.Tick();
+            HostStep step = director.CurrentStep();
+            int roll = random.Next(100);
+            if (roll < 4 && s.CanUndo) True(s.Do("undo"), "undo");
+            else if (roll == 4 && random.Next(4) == 0 && s.CanGoBack) True(s.Do("go-back"), "go back");
+            else if (roll < 12) time.Add(random.NextDouble() * 8);
+            else if (step.CanAnswer && roll < 70)
+                director.Answer(random.Next(3) == 0 ? random.Next(s.Stage.Question.Choices.Count) : s.Stage.Question.CorrectIndex);
+            else if (step.Main != null) step.Main.Run();
+            else if (step.Options.Any(o => o.Enabled)) { var enabled = step.Options.Where(o => o.Enabled).ToList(); enabled[random.Next(enabled.Count)].Run(); }
+            else if (step.CanAnswer) time.Add(0.5);
+            else throw new Exception("the host has nothing to press in " + step.Title + " / " + step.Prompt);
+        }
+
+        // ---- A show that was cut off ----
+
+        /// <summary>Everything that matters about a show, as text.</summary>
+        private static string Picture(GameSession s)
+        {
+            var text = new StringBuilder(s.Phase + " paused " + s.IsPaused + " undo " + s.CanUndo + " back " + s.PreviousPart);
+            foreach (Contestant c in s.Contestants) text.Append("|" + c.Name + " " + c.Money + " " + c.EliminatedInRound);
+            Func<TimeSpan, string> time = t => " " + Math.Round(t.TotalSeconds, 3);
+            if (s.Red != null)
+                text.Append("|red " + s.Red.Number + s.Red.State + s.Red.QuestionsAsked + (s.Red.InTheRed == null ? "-" : s.Red.InTheRed.Name) + time(s.Red.RoundClock.Remaining));
+            if (s.Bracket != null)
+                text.Append("|bracket " + s.Bracket.QuestionsAsked + string.Join(":", s.Bracket.Players.Select(p => p.Name + s.Bracket.ScoreOf(p))));
+            if (s.Final != null)
+                text.Append("|final " + s.Final.State + s.Final.TopicsPlayed + (s.Final.Winner == null ? "-" : s.Final.Winner.Name) + time(s.FinalTime) +
+                    string.Join(":", s.Final.Players.Select(p => p.Name + s.Final.ScoreOf(p))));
+            if (s.Stage != null) text.Append("|turn" + time(s.Stage.TurnClock.Remaining));
+            HostStep step = new ShowDirector(s).CurrentStep();
+            text.Append("|" + step.Title + "/" + step.Prompt + "/" + string.Join(",", step.Options.Select(o => o.Text)));
+            return text.ToString();
+        }
+
+        public static void Cut_off_shows_are_rebuilt_exactly()
+        {
+            string folder = TempFolder();
+            try
+            {
+                QuestionSet questions = LoadedQuestions();
+                string path = Path.Combine(folder, "show.txt");
+                for (int seed = 0; seed < 80; seed++)
+                {
+                    var random = new Random(seed); var time = new FakeTime();
+                    GameSession s = NewSession(time, random.Next(45, 61), random.Next(-1, 5), questions);
+                    var log = new List<string>(); var replayed = new List<string>();
+                    s.Logged += log.Add;
+                    using (ShowJournal journal = ShowJournal.Start(path, s.Setup))
+                    {
+                        journal.Follow(s);
+                        var director = new ShowDirector(s);
+                        for (int steps = random.Next(1, 400); steps > 0 && s.Phase != ShowPhase.Finished; steps--)
+                        {
+                            RandomStep(s, director, random, time);
+                            if (random.Next(40) == 0) True(s.Do("set-money", random.Next(5), random.Next(5000)), "money");
+                            if (random.Next(60) == 0) s.Do("set-main-clock", random.Next(1, 200));
+                            if (s.Final != null && random.Next(60) == 0) s.Do("set-scores", random.Next(3), random.Next(3));
+                            if (random.Next(40) == 0 && s.Do("pause")) { time.Add(random.Next(20)); True(s.Do("resume"), "resume"); }
+                            time.Add(random.NextDouble() * 2);
+                        }
+                        s.Do("set-show-clock", 2000);
+                        if (s.Stage != null) s.Do("pause");
+                    }
+                    if (seed % 2 == 0) File.AppendAllText(path, "12345\t63"); // A line that was being written.
+                    ShowJournal continued;
+                    GameSession again = ShowJournal.Read(path).Resume(DateTime.UtcNow, out continued, (message, left) => replayed.Add(message));
+                    using (continued)
+                    {
+                        Same(Picture(s), Picture(again), "seed " + seed);
+                        Same(string.Join("\n", log), string.Join("\n", replayed), "log of seed " + seed);
+                    }
+                }
+            }
+            finally { Directory.Delete(folder, true); }
+        }
+
+        public static void Resumed_show_is_paused_and_the_show_clock_has_moved_on()
+        {
+            string folder = TempFolder();
+            try
+            {
+                string path = Path.Combine(folder, "show.txt");
+                var time = new FakeTime();
+                GameSession s = NewSession(time);
+                using (ShowJournal journal = ShowJournal.Start(path, s.Setup))
+                {
+                    journal.Follow(s);
+                    False(ShowJournal.Read(path).HasStarted, "nothing to resume yet");
+                    s.Do("start-show"); s.Do("first-round"); s.Do("announce");
+                    bool refused = false;
+                    try { ShowJournal.Start(path, s.Setup); } catch (IOException) { refused = true; }
+                    True(refused, "a second window cannot take over the file");
+                }
+                SavedShow saved = ShowJournal.Read(path);
+                ShowJournal continued;
+                GameSession again = saved.Resume(saved.LastSavedUtc.AddMinutes(10), out continued);
+                True(again.IsPaused, "paused");
+                True(Math.Abs(again.ShowClock.Remaining.TotalMinutes - 50) < 0.1, "ten minutes have passed");
+                True(again.Red.RoundClock.Remaining.TotalSeconds > 89, "the round has not moved on");
+                continued.Dispose();
+                again = ShowJournal.Read(path).Resume(saved.LastSavedUtc.AddMinutes(15), out continued);
+                True(Math.Abs(again.ShowClock.Remaining.TotalMinutes - 45) < 0.1, "both interruptions count");
+                again.Do("resume"); again.Do("play"); continued.Dispose();
+
+                // Resumed a second time.
+                string kept = File.ReadAllText(path);
+                False(saved.Setup.CountedBlind, "read from the file");
+                File.WriteAllText(path, kept.Replace("blind\tno", "blind\tyes"));
+                True(ShowJournal.Read(path).Setup.CountedBlind, "kept in the file");
+                again = ShowJournal.Read(path).Resume(DateTime.UtcNow, out continued);
+                Same(RedState.Reading, again.Red.State, "the second part is kept too");
+                continued.Delete();
+                Same(null, ShowJournal.Read(path), "deleted");
+                File.WriteAllText(path, "something else");
+                bool explained = false;
+                try { ShowJournal.Read(path); } catch (FormatException) { explained = true; }
+                True(explained, "a damaged file is refused");
+            }
+            finally { Directory.Delete(folder, true); }
         }
 
         private static void Check(GameSession s)
