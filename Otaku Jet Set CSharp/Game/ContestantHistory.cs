@@ -61,6 +61,13 @@ namespace OtakuJetSet.Game
             return entries.TryGetValue(CleanName(name), out entry) ? entry : null;
         }
 
+        /// <summary>False after a last appearance: a lost bracket final or Grand Final, a lost championship, or a third show.</summary>
+        public bool MayPlay(string name)
+        {
+            HistoryEntry entry = Find(name);
+            return entry == null || entry.CanReturn;
+        }
+
         public static ContestantHistory Load(string path)
         {
             var history = new ContestantHistory(path);

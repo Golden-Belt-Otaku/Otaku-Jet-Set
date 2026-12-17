@@ -35,6 +35,7 @@ namespace OtakuJetSet.Screens
         private bool showFinished;
         private bool isLoaded;
         private string resultsPath;
+        private bool isEnding;
 
         /// <param name="journal">Null when progress is not saved.</param>
         /// <param name="log">The messages of a resumed show, oldest first.</param>
@@ -62,6 +63,7 @@ namespace OtakuJetSet.Screens
 
             director = new ShowDirector(session);
             director.OpeningStarted += audio.PlayTheme;
+            director.EndRequested += EndShow;
             session.Cue += audio.Play;
             session.Logged += AddToLog;
             foreach (string message in log ?? new string[0]) logList.Items.Insert(0, message);
@@ -72,6 +74,23 @@ namespace OtakuJetSet.Screens
         }
 
         internal AudienceForm Audience { get { return audience; } }
+        /// <summary>The host pressed End Show, so the whole program closes and not just this window.</summary>
+        internal bool ShowEnded { get; private set; }
+
+        /// <summary>For a new show only: a resumed show already has a running clock.</summary>
+        internal void StartShow()
+        {
+            director.StartShow();
+            RefreshView();
+        }
+
+        private void EndShow()
+        {
+            // The button says what it does, so only ask when closing would lose the prizes.
+            if (resultsPath == null && !MayCloseResults()) return;
+            isEnding = true;
+            Close();
+        }
 
         protected override void OnLoad(EventArgs e)
         {
@@ -99,7 +118,7 @@ namespace OtakuJetSet.Screens
             for (int row = 0; row < full.Length; row++)
             {
                 if (row == questionRow) continue;
-                float height = resultsOnly && row > 0 ? 0 : full[row] * (row == clockRow ? 1 : share) * scale;
+                float height = resultsOnly && row > 1 ? 0 : full[row] * (row == clockRow ? 1 : share) * scale;
                 if (Math.Abs(playTable.RowStyles[row].Height - height) > 0.5f) playTable.RowStyles[row].Height = height;
             }
         }
@@ -146,6 +165,7 @@ namespace OtakuJetSet.Screens
             if (action == null || !action.Enabled || IsGuarded) return;
             if (action.Confirm != null && !Confirm(action.Confirm)) return;
             action.Run();
+            if (IsDisposed) return; // End Show closed this window.
             RefreshView();
             guard = ClickGuard; // The host brought up this step, so no late key is expected.
             if (session.Phase == ShowPhase.Finished) FinishShow();
@@ -287,7 +307,8 @@ namespace OtakuJetSet.Screens
             if (isRepeat && (keyData == Keys.Space || keyData == Keys.F11 || keyData == (Keys.Control | Keys.Z) ||
                 (keyData >= Keys.A && keyData <= Keys.Z) || (keyData >= Keys.D0 && keyData <= Keys.D9) ||
                 (keyData >= Keys.NumPad0 && keyData <= Keys.NumPad9))) return true;
-            if (keyData == Keys.Space) { Run(step.Main); return true; }
+            // End Show needs a click, so that one press of Space too many does not close the program.
+            if (keyData == Keys.Space) { if (session.Phase != ShowPhase.Finished) Run(step.Main); return true; }
             if (keyData == Keys.F11) { btnAudience_Click(this, EventArgs.Empty); return true; }
             if (keyData == Keys.P) { if (btnPause.Enabled) btnPause_Click(this, EventArgs.Empty); return true; }
             if (keyData == (Keys.Control | Keys.Z)) { btnUndo_Click(this, EventArgs.Empty); return true; }
@@ -299,7 +320,7 @@ namespace OtakuJetSet.Screens
 
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
-            if (e.CloseReason == CloseReason.UserClosing && session.ShowClock.IsRunning)
+            if (!isEnding && e.CloseReason == CloseReason.UserClosing && session.ShowClock.IsRunning)
             {
                 if (session.Phase == ShowPhase.Finished) e.Cancel = !MayCloseResults();
                 else WithClocksPaused(() => e.Cancel = !MayEndEarly());
@@ -329,6 +350,7 @@ namespace OtakuJetSet.Screens
 
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
+            ShowEnded = isEnding;
             gameTimer.Stop();
             SystemEvents.DisplaySettingsChanged -= DisplaysChanged;
             if (journal != null) journal.Dispose();

@@ -47,6 +47,14 @@ namespace OtakuJetSet.Game
 
         /// <summary>Raised when the host starts the show, so that the theme can be played.</summary>
         public event Action OpeningStarted;
+        /// <summary>Raised when the host ends the finished show, so that the program can close.</summary>
+        public event Action EndRequested;
+
+        /// <summary>Starts the show clock and the theme. Does nothing when the clock already runs, as in a resumed show.</summary>
+        public void StartShow()
+        {
+            if (session.Do("start-show") && OpeningStarted != null) OpeningStarted();
+        }
 
         public HostStep CurrentStep()
         {
@@ -76,11 +84,7 @@ namespace OtakuJetSet.Game
             if (!session.ShowClock.IsRunning)
             {
                 step.Prompt = "Ready. Starting the show plays the theme and starts the " + session.Setup.ShowMinutes + "-minute show clock.";
-                step.Main = new HostAction("Start the show", () =>
-                {
-                    session.Do("start-show");
-                    if (OpeningStarted != null) OpeningStarted();
-                });
+                step.Main = new HostAction("Start the show", StartShow);
             }
             else
             {
@@ -362,7 +366,8 @@ namespace OtakuJetSet.Game
                 Prompt = (session.Setup.IsRehearsal ? "REHEARSAL: nothing is saved. " : "") +
                     "Thank everyone for coming. Prizes and next appearances are listed below.",
                 Details = string.Join("\n", session.Results().OrderByDescending(r => r.IsWinner)
-                    .Select(r => r.Contestant.Name + ": " + r.Describe() + "."))
+                    .Select(r => r.Contestant.Name + ": " + r.Describe() + ".")),
+                Main = new HostAction("End Show", () => { if (EndRequested != null) EndRequested(); })
             };
         }
 

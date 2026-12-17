@@ -16,6 +16,8 @@ Open `Otaku Jet Set.slnx` in Visual Studio, set **Otaku Jet Set CSharp** as the 
 5. For practice, tick **Rehearsal**. Nothing is saved then.
 6. Set the projector to **Extend** (Windows+P), not Duplicate: the host screen shows the answers.
 
+**Open the show** starts the show clock and plays the theme. Press it when the panel begins.
+
 ### The 86 question files
 
 **Create blank files** writes all 86 with the right names, ready to fill in with Notepad.
@@ -58,7 +60,11 @@ If the PC or the program stops during a show, start the program again and choose
 
 ### After the show
 
+Press **End Show** to close the program. It has to be clicked; Space does not press it.
+
 The prizes and the course of the show are saved in `Documents\Otaku Jet Set results`.
+
+The three contestants who reach Play or Pass (the bracket finals) cannot play again unless they win the Grand Final. Neither can a defeated champion or anyone who has played three times. The first screen refuses to open a show with them, except in a rehearsal.
 
 Appearances are remembered in `%APPDATA%\Otaku Jet Set\contestants.txt` when a show finishes. Each line has a name, the number of appearances, whether they can return (yes or no) and whether they are the champion (yes or no), separated by tabs. The previous version of the file is `contestants.txt.bak`.
 
