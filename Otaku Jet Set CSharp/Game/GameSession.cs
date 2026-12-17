@@ -193,7 +193,7 @@ namespace OtakuJetSet.Game
             string part = PreviousPart;
             bool restoreMoney = Red != null && PartHasStarted; // Play only changes money in these rounds.
             // A replayed final gets its time from the show clock again.
-            if (Final != null && PartHasStarted) finalTimeOverride = null;
+            if (Final != null && (PartHasStarted || Final.ClockStarted)) finalTimeOverride = null;
             Moment moment = past.Pop();
             Phase = moment.Phase;
             Stage = moment.Stage;
@@ -359,6 +359,19 @@ namespace OtakuJetSet.Game
         public TimeSpan FinalTime
         {
             get { return finalTimeOverride ?? Rules.FinalTime(Setup.ShowMinutes, ShowClock.Remaining); }
+        }
+
+        /// <summary>
+        /// True when less of the show is left than the Grand Final clock is set to, so that the final cannot
+        /// wait for its first clue any longer. Not while the game is paused.
+        /// </summary>
+        private bool FinalClockIsDue
+        {
+            get
+            {
+                return Final != null && Final.IsWaitingForClock && !IsPaused &&
+                    ShowClock.Remaining < (finalTimeOverride ?? Rules.StandardFinalTime(Setup.ShowMinutes));
+            }
         }
 
         /// <summary>Operator override, before the Grand Final clock has started.</summary>

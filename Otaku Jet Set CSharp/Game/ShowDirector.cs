@@ -277,20 +277,23 @@ namespace OtakuJetSet.Game
             return step;
         }
 
+        private const string ClockRuns = "The clock is already running, because little show time is left. ";
+
         private HostStep Final(GrandFinal final)
         {
             var step = new HostStep { Title = final.IsSuddenDeath ? "Grand Final: sudden death" : "Grand Final: The Nine Topics" };
             switch (final.State)
             {
                 case FinalState.ChoosingFirst:
-                    step.Prompt = "Bring the finalists back. " + final.UpperWinner.Name + " decides who goes first:";
+                    step.Prompt = (final.WhistleBlown ? "The whistle has blown: no time is left. " : final.ClockStarted ? ClockRuns : "") + "Bring the finalists back. " + final.UpperWinner.Name + " decides who goes first:";
                     AddPlayers(step, final, player => session.Do("first-player", session.IndexOf(player)));
                     break;
                 case FinalState.Ready:
                     TimeSpan time = session.FinalTime;
                     TimeSpan standard = Rules.StandardFinalTime(session.Setup.ShowMinutes);
-                    step.Prompt = "First to " + final.PointsToWin + " points. The first clue starts the " + Clock(time) + " clock" +
-                        (time < standard ? " (shortened from " + Clock(standard) + " because the show is running late)." : ".");
+                    step.Prompt = "First to " + final.PointsToWin + " points. ";
+                    if (final.ClockStarted) step.Prompt = ClockRuns + step.Prompt;
+                    else step.Prompt += "The first clue starts the " + Clock(time) + " clock" + (time < standard ? " (shortened from " + Clock(standard) + " because the show is running late)." : ".");
                     step.Main = new HostAction("Give " + final.Controller.Name + " the first clue", () => session.Do("clue"));
                     break;
                 case FinalState.Revealed:

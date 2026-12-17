@@ -10,7 +10,7 @@ Open `Otaku Jet Set.slnx` in Visual Studio, set **Otaku Jet Set CSharp** as the 
 ### Before the show
 
 1. Enter five contestants, or load a text file with one name on each line. Mark the current champion.
-2. Choose the show length, 45 to 60 minutes. 60 minutes gives a 12-minute Grand Final, first to five. Anything shorter gives 8 minutes, first to three.
+2. Choose the show length, 45 to 60 minutes. 55 minutes or more gives a 12-minute Grand Final, first to five. Anything shorter gives 8 minutes, first to three.
 3. Open **Question files** and import the folder with the 86 files. `Sample Questions` is a placeholder set for practice. Importing a folder replaces all the questions that were loaded before.
 4. Shuffle the Grand Final orders, so that a returning champion does not know them.
 5. For practice, tick **Rehearsal**. Nothing is saved then.
@@ -53,6 +53,8 @@ The clue is needed in one language only; if several files have one, the English 
 | Ctrl+Z | Take back the last ruling or choice, or the step to a part that has not started yet |
 | P | Pause or resume the game clocks (the show clock keeps going) |
 | F11 | Audience screen, full screen or window |
+
+The first clue starts the Grand Final clock. If less of the show is left than that clock is set to (12 or 8 minutes, or the time set with Override), it starts by itself as soon as the Grand Final opens, or at that moment while the first clue is still waiting. It is then shortened so that the whistle blows with five minutes of the show left, but never to less than one minute; a time set with Override is not shortened. It does not start while the clocks are paused.
 
 **Override scores** changes money, points, who is in the red, the clocks, and the Grand Final winner. **Go back a part**, in the same window, returns to the end of the previous round or final, even after the next one has started. Crowning the champion is the only step that cannot be taken back. The audience screen opens on the second display if there is one.
 

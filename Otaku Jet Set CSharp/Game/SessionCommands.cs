@@ -9,6 +9,8 @@ namespace OtakuJetSet.Game
     /// </summary>
     public sealed partial class GameSession
     {
+        private const string StartFinalClock = "start-final-clock";
+
         /// <summary>Changes whenever the game reports something. Used to notice that a clock has acted.</summary>
         private int events;
 
@@ -19,7 +21,12 @@ namespace OtakuJetSet.Game
         public void Tick()
         {
             steadyTime.Hold();
-            try { TickNow(); }
+            try
+            {
+                TickNow();
+                // A command of its own, so that a show that was cut off is rebuilt with the same start.
+                if (FinalClockIsDue && Run(StartFinalClock, new int[0])) Report(StartFinalClock);
+            }
             finally { steadyTime.Release(); }
         }
 
@@ -84,6 +91,7 @@ namespace OtakuJetSet.Game
                 case "languages": return ChooseLanguagePriority(v.Select(l => (Language)l).ToList());
 
                 case "first-player": return Final != null && Final.ChooseFirst(At(v[0]));
+                case StartFinalClock: return Final != null && Final.StartClock(FinalTime);
                 case "clue": return Final != null && Final.NextClue(FinalTime);
                 case "guess": return Final != null && Final.Guess(v[0]);
                 case "language": return Final != null && Final.ChooseLanguage((Language)v[0]);

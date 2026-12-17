@@ -427,8 +427,9 @@ namespace OtakuJetSet.Tests
 
         public static void Final_first_to_five_and_first_to_three()
         {
-            Same(5, Rules.FinalPointsToWin(60), "60"); Same(3, Rules.FinalPointsToWin(59), "59"); Same(3, Rules.FinalPointsToWin(45), "45");
-            foreach (int minutes in new[] { 60, 50 })
+            foreach (int m in new[] { 55, 59, 60 }) Same(5, Rules.FinalPointsToWin(m), m.ToString());
+            foreach (int m in new[] { 45, 54 }) Same(3, Rules.FinalPointsToWin(m), m.ToString());
+            foreach (int minutes in new[] { 60, 55, 54, 50 })
             {
                 Contestant upper, lower; GrandFinal final = Final(new FakeTime(), minutes, out upper, out lower);
                 while (final.Winner == null) FinalTurn(final, final.TopicsPlayed % 2 == 0);
@@ -547,10 +548,97 @@ namespace OtakuJetSet.Tests
             Same(250, p[0].Money, "money");
         }
 
+        private static GameSession ToFinal(int minutes = 60)
+        {
+            GameSession s = ToUpperOrder(-1, 0, 1, 2, minutes);
+            s.Do("start-upper", 3); WinBracket(s, s.Contestants[3]); WinBracket(s, s.Contestants[2]);
+            s.Do("finish-convention"); s.Do("order", 0); s.Do("languages", 0, 1, 2);
+            Same(ShowPhase.GrandFinal, s.Phase, "final");
+            return s;
+        }
+
+        public static void Final_clock_starts_by_itself_when_the_show_has_less_time_left()
+        {
+            foreach (int minutes in new[] { 60, 55, 54 })
+            {
+                double set = minutes >= 55 ? 12 : 8;
+                GameSession s = ToFinal(minutes); var director = new ShowDirector(s);
+                s.Do("set-show-clock", (int)set * 60); s.Tick();
+                False(s.Final.ClockStarted, "exactly the set time is not less");
+                Clock.Add(1); s.Tick();
+                True(s.Final.ClockStarted && s.Final.State == FinalState.ChoosingFirst, "starts before anyone has chosen");
+                Same(set * 60 - 301, s.Final.FinalClock.Remaining.TotalSeconds, "whistle with five minutes left");
+                True(director.CurrentStep().Prompt.Contains("already running"), "the host is told");
+                Clock.Add(10); s.Tick(); s.Do("first-player", 3);
+                True(director.CurrentStep().Prompt.Contains("already running"), "and still told");
+                Clock.Add(10); True(s.Do("clue"), "clue");
+                Same(set * 60 - 321, s.Final.FinalClock.Remaining.TotalSeconds, "the clue does not restart it");
+            }
+        }
+
+        public static void Final_clock_start_follows_the_override_and_waits_for_a_pause()
+        {
+            GameSession s = ToFinal();
+            s.Do("first-player", 3); s.Do("set-main-clock", 360); s.Do("set-show-clock", 420); s.Tick();
+            False(s.Final.ClockStarted, "seven minutes are enough for a clock set to six");
+            s.Do("pause"); Clock.Add(90); s.Tick();
+            False(s.Final.ClockStarted, "not while paused");
+            s.Do("resume"); s.Tick();
+            True(s.Final.ClockStarted, "after the pause"); Same(360.0, s.Final.FinalClock.Remaining.TotalSeconds, "the time that was set");
+            True(s.Do("undo") && s.Do("undo") && s.Phase == ShowPhase.ChoosingLanguages, "choices can still be taken back");
+            s.Do("languages", 0, 1, 2); s.Tick();
+            Same(60.0, s.Final.FinalClock.Remaining.TotalSeconds, "a replayed final gets its time from the show clock");
+        }
+
+        public static void Whistle_before_the_first_clue_leads_to_sudden_death()
+        {
+            GameSession s = ToFinal();
+            s.Do("set-show-clock", 120); s.Tick();
+            Same(60.0, s.Final.FinalClock.Remaining.TotalSeconds, "at least a minute");
+            Clock.Add(61); s.Tick(); True(s.Final.WhistleBlown, "whistle");
+            True(new ShowDirector(s).CurrentStep().Prompt.Contains("whistle has blown"), "the host is told");
+            s.Do("first-player", 3); s.Tick();
+            Same(FinalState.ChoosingSuddenDeathPlayer, s.Final.State, "0-0 is a tie");
+            s.Do("undo"); True(s.Final.State == FinalState.ChoosingFirst && !s.Final.IsSuddenDeath, "taken back");
+            s.Do("first-player", 3); s.Tick(); s.Do("set-main-clock", 120);
+            True(s.Final.State == FinalState.Ready && s.Do("clue"), "time given back allows a first clue");
+
+            s = ToFinal(); s.Do("set-show-clock", 120); s.Tick(); s.Do("set-scores", 1, 0);
+            Clock.Add(61); s.Tick(); s.Do("first-player", 3); s.Tick();
+            Same(FinalState.Won, s.Final.State, "a corrected score decides it");
+            s.Do("undo"); True(s.Final.Winner == null && !s.Do("crown"), "no winner is left behind");
+        }
+
+        public static void Final_clock_that_started_by_itself_is_rebuilt()
+        {
+            string folder = TempFolder();
+            try
+            {
+                string path = Path.Combine(folder, "show.txt");
+                var time = new FakeTime(); GameSession s = NewSession(time, 55);
+                using (ShowJournal journal = ShowJournal.Start(path, s.Setup))
+                {
+                    journal.Follow(s);
+                    var director = new ShowDirector(s); var random = new Random(1);
+                    while (s.Final == null) { RandomStep(s, director, random, time); time.Add(1); }
+                    s.Do("set-show-clock", 600); s.Tick(); time.Add(20); s.Do("pause");
+                    True(s.Final.ClockStarted, "started");
+                }
+                ShowJournal continued;
+                GameSession again = ShowJournal.Read(path).Resume(DateTime.UtcNow, out continued);
+                using (continued)
+                {
+                    True(again.Final.ClockStarted, "started again");
+                    Same(280.0, again.Final.FinalClock.Remaining.TotalSeconds, "with the same time left");
+                }
+            }
+            finally { Directory.Delete(folder, true); }
+        }
+
         public static void Final_clock_is_8_or_12_minutes_and_shrinks_when_late()
         {
-            Same(12.0, Rules.StandardFinalTime(60).TotalMinutes, "60");
-            foreach (int m in new[] { 45, 50, 59 }) Same(8.0, Rules.StandardFinalTime(m).TotalMinutes, m.ToString());
+            foreach (int m in new[] { 55, 59, 60 }) Same(12.0, Rules.StandardFinalTime(m).TotalMinutes, m.ToString());
+            foreach (int m in new[] { 45, 50, 54 }) Same(8.0, Rules.StandardFinalTime(m).TotalMinutes, m.ToString());
             Same(12.0, Rules.FinalTime(60, TimeSpan.FromMinutes(25)).TotalMinutes, "early");
             Same(12.0, Rules.FinalTime(60, TimeSpan.FromMinutes(17)).TotalMinutes, "exactly on time");
             Same(6.0, Rules.FinalTime(50, TimeSpan.FromMinutes(11)).TotalMinutes, "late");
@@ -1108,6 +1196,7 @@ namespace OtakuJetSet.Tests
                             RandomStep(s, director, random, time);
                             if (random.Next(40) == 0) True(s.Do("set-money", random.Next(5), random.Next(5000)), "money");
                             if (random.Next(60) == 0) s.Do("set-main-clock", random.Next(1, 200));
+                            if (random.Next(60) == 0) s.Do("set-show-clock", random.Next(1, 1500));
                             if (s.Final != null && random.Next(60) == 0) s.Do("set-scores", random.Next(3), random.Next(3));
                             if (random.Next(40) == 0 && s.Do("pause")) { time.Add(random.Next(20)); True(s.Do("resume"), "resume"); }
                             time.Add(random.NextDouble() * 2);
