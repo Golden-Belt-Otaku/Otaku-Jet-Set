@@ -45,8 +45,11 @@ namespace OtakuJetSet.Game
             return values[Math.Max(0, Math.Min(step, values.Length - 1))];
         }
 
-        /// <summary>Panels under 60 minutes play the short Grand Final.</summary>
-        public static bool IsShortShow(int showMinutes) { return showMinutes < 60; }
+        /// <summary>Panels of this length or longer play the long Grand Final.</summary>
+        public const int LongFinalFromMinutes = 55;
+
+        /// <summary>The short Grand Final has less time and fewer points, and starts with three different languages.</summary>
+        public static bool IsShortShow(int showMinutes) { return showMinutes < LongFinalFromMinutes; }
 
         public static int FinalPointsToWin(int showMinutes) { return IsShortShow(showMinutes) ? 3 : 5; }
 

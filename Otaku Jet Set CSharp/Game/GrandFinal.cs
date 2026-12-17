@@ -63,6 +63,11 @@ namespace OtakuJetSet.Game
         public FinalState State { get; private set; }
         public CountdownClock FinalClock { get; private set; }
         public bool ClockStarted { get { return FinalClock.IsRunning; } }
+        /// <summary>True before the first clue, while the clock has not been started.</summary>
+        public bool IsWaitingForClock
+        {
+            get { return !ClockStarted && (State == FinalState.ChoosingFirst || State == FinalState.Ready); }
+        }
         public int PointsToWin { get; private set; }
         public IList<Contestant> Players { get { return Array.AsReadOnly(players); } }
         public Contestant UpperWinner { get { return players[0]; } }
@@ -121,12 +126,27 @@ namespace OtakuJetSet.Game
             if (State != FinalState.ChoosingFirst || !players.Contains(contestant)) return false;
             Controller = contestant;
             State = FinalState.Ready;
-            RememberForUndo(() => { Controller = null; State = FinalState.ChoosingFirst; });
+            RememberForUndo(() =>
+            {
+                Controller = null;
+                IsSuddenDeath = false; // The whistle may have blown before the first clue.
+                Winner = null;
+                State = FinalState.ChoosingFirst;
+            });
             Log(contestant.Name + " will go first in the Grand Final.");
             return true;
         }
 
-        /// <summary>Shows the next clue. The first one starts the clock. From here the question counts as in play.</summary>
+        /// <summary>Starts the clock before the first clue, because the show is running out of time.</summary>
+        public bool StartClock(TimeSpan finalTime)
+        {
+            if (!IsWaitingForClock) return false;
+            FinalClock.Start(finalTime);
+            Log("The Grand Final clock starts by itself, because little show time is left.");
+            return true;
+        }
+
+        /// <summary>Shows the next clue. The first one starts the clock, unless it already runs. From here the question counts as in play.</summary>
         public bool NextClue(TimeSpan finalTime)
         {
             Update();
