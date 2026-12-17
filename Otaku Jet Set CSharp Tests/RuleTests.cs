@@ -741,6 +741,41 @@ namespace OtakuJetSet.Tests
             True(Played("X", 1, 0, true, true).CanReturn, "the champion returns");
         }
 
+        public static void Play_or_pass_finalists_cannot_play_again_unless_they_win()
+        {
+            string folder = TempFolder();
+            try
+            {
+                string path = Path.Combine(folder, "contestants.txt");
+                GameSession s = ToUpperOrder(-1, 0, 1, 2);
+                s.StartUpperBracket(s.UpperBracketPlayers[0]);
+                WinBracket(s, s.Contestants[3]); WinBracket(s, s.Contestants[4]);
+                s.FinishNextConvention(); s.ChooseOrder(0); s.ChooseLanguagePriority(QuestionSet.AllLanguages);
+                s.Final.ChooseFirst(s.Contestants[3]); s.Final.OverrideScores(0, 5);
+                True(s.FinishFinal(), "crowned");
+                Same(s.Contestants[4], s.Winner, "winner");
+                ContestantHistory.Load(path).Record(s.Results());
+                ContestantHistory history = ContestantHistory.Load(path);
+                True(history.MayPlay("Somebody new"), "new");
+                for (int i = 0; i < 5; i++)
+                    Same(i != 2 && i != 3, history.MayPlay(s.Contestants[i].Name), "contestant " + (i + 1));
+            }
+            finally { Directory.Delete(folder, true); }
+        }
+
+        public static void Starting_the_show_runs_the_clock_once_and_the_end_can_be_requested()
+        {
+            var time = new FakeTime(); GameSession s = NewSession(time); var director = new ShowDirector(s);
+            int themes = 0, ends = 0;
+            director.OpeningStarted += () => themes++; director.EndRequested += () => ends++;
+            director.StartShow(); time.Add(60); director.StartShow();
+            Same(1, themes, "one theme"); Same(59.0, s.ShowClock.Remaining.TotalMinutes, "not restarted");
+            var random = new Random(1);
+            while (s.Phase != ShowPhase.Finished) { RandomStep(s, director, random, time); time.Add(1); }
+            Same("End Show", director.CurrentStep().Main.Text, "button"); director.CurrentStep().Main.Run();
+            Same(1, ends, "end requested");
+        }
+
         public static void Results_file_lists_every_prize()
         {
             string folder = TempFolder();

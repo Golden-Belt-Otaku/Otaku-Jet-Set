@@ -187,10 +187,10 @@ namespace OtakuJetSet.Screens
             }
             var session = new GameSession(setup, new SystemTimeSource());
             if (journal != null) journal.Follow(session);
-            OpenHost(session, journal, new string[0]);
+            OpenHost(session, journal, new string[0]).StartShow();
         }
 
-        private void OpenHost(GameSession session, ShowJournal journal, IEnumerable<string> log)
+        private HostForm OpenHost(GameSession session, ShowJournal journal, IEnumerable<string> log)
         {
             if (Screen.AllScreens.Length == 1 && !session.Setup.IsRehearsal)
                 Warn("Windows reports only one display. If a projector is showing the same picture as this screen, " +
@@ -198,6 +198,11 @@ namespace OtakuJetSet.Screens
             var host = new HostForm(session, history, journal, log);
             host.FormClosed += (s, args) => // Closing a modeless form also disposes it.
             {
+                if (host.ShowEnded)
+                {
+                    Close(); // The main window, so this ends the program.
+                    return;
+                }
                 if (session.Phase == ShowPhase.Finished && !session.Setup.IsRehearsal)
                 {
                     radNoChampion.Checked = true;
@@ -209,6 +214,7 @@ namespace OtakuJetSet.Screens
             };
             Hide();
             host.Show();
+            return host;
         }
 
         // ---- Unfinished shows ----
@@ -295,7 +301,6 @@ namespace OtakuJetSet.Screens
                     "). Open Question files.\n\n" + string.Join("\n", problems.Take(5)));
 
             bool rehearsal = chkRehearsal.Checked;
-            var lastAppearance = new bool[entered.Count];
             var warnings = new List<string>();
             if (!rehearsal)
             {
@@ -304,14 +309,19 @@ namespace OtakuJetSet.Screens
                     try { history.Refresh(); }
                     catch (Exception error) when (error is IOException || error is UnauthorizedAccessException) { } // The copy in memory still serves.
                 }
+                List<string> retired = entered.Where(n => !history.MayPlay(n)).ToList();
+                if (retired.Count > 0)
+                    return Refuse("Cannot play again: " + string.Join(", ", retired) + ".\n\n" +
+                        "Contestants who reach Play or Pass (the bracket finals) cannot return unless they win the Grand Final. " +
+                        "A defeated champion, or anyone who has played three times, cannot return either.\n\n" +
+                        "If this is another person with the same name, add an initial. If the record is wrong, correct it in Notepad:\n" +
+                        history.FilePath);
                 for (int i = 0; i < entered.Count; i++)
                 {
                     HistoryEntry past = history.Find(entered[i]);
                     bool champion = champions[i].Checked;
                     int count = (int)appearances[i].Value;
-                    lastAppearance[i] = past != null && !past.CanReturn;
-                    if (lastAppearance[i]) warnings.Add(entered[i] + " already had their last appearance.");
-                    else if (!champion && count >= Rules.MaximumAppearances) warnings.Add(entered[i] + " has already played three times.");
+                    if (!champion && count >= Rules.MaximumAppearances) warnings.Add(entered[i] + " has already played three times.");
                     if (past == null) continue;
                     if (count < past.Appearances)
                         warnings.Add(entered[i] + " has " + past.Appearances + " past appearances on record, but " + count +
@@ -325,7 +335,7 @@ namespace OtakuJetSet.Screens
             return new ShowSetup
             {
                 Contestants = entered.Select((name, i) =>
-                    new Contestant(name, i + 1, (int)appearances[i].Value, champions[i].Checked, lastAppearance[i])).ToList(),
+                    new Contestant(name, i + 1, (int)appearances[i].Value, champions[i].Checked)).ToList(),
                 Questions = questions,
                 ShowMinutes = (int)numShowMinutes.Value,
                 ThirdLanguage = third.Length == 0 ? "Third language" : third,
