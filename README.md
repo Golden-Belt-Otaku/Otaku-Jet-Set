@@ -3,7 +3,7 @@ Trivia Game where winners can stay on and play on
 
 ## C# version
 
-`Otaku Jet Set CSharp` is the current game: C#, WinForms and .NET Framework 4.8.1. `Otaku Jet Set` is the original VB version (3.1). It is kept for reference only, is not in the solution, and has old prize values: do not use it for a show.
+`Otaku Jet Set CSharp` is the current game: C#, WinForms and .NET Framework 4.8.1.
 
 Open `Otaku Jet Set.slnx` in Visual Studio, set **Otaku Jet Set CSharp** as the startup project and press F5. No packages are needed. To run it on another PC, copy `Otaku Jet Set.exe` and `Otaku Jet Set.exe.config` from `Otaku Jet Set CSharp/bin/Release`, or build in Release and compile `Otaku Jet Set Setup.iss` with Inno Setup. To take the past appearances along, also copy `%APPDATA%\Otaku Jet Set\contestants.txt`.
 
