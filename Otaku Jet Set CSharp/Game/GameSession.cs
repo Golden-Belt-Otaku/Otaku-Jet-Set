@@ -21,6 +21,10 @@ namespace OtakuJetSet.Game
         public IList<int[]> Orders = DefaultOrders();
         public bool LockQuestionValue = true;
         public bool ShowTopicNames;
+        /// <summary>A rehearsal saves nothing: no appearances, no results, no progress.</summary>
+        public bool IsRehearsal;
+        /// <summary>The past appearances were entered while the history could not be read.</summary>
+        public bool CountedBlind;
 
         public static IList<int[]> DefaultOrders()
         {
@@ -39,8 +43,21 @@ namespace OtakuJetSet.Game
     }
 
     /// <summary>One complete show, from the opening to the champion.</summary>
-    public sealed class GameSession
+    public sealed partial class GameSession
     {
+        /// <summary>The show as it was just before it moved on, so that the operator can go back.</summary>
+        private sealed class Moment
+        {
+            public ShowPhase Phase;
+            public Stage Stage;
+            public TimeSpan RoundTimeLeft;
+            public int[] Order;
+            public Contestant UpperWinner, UpperLoser, RedInRoundThree, LowerWinner, LowerLoser;
+            public int[] Eliminated, Money, MoneyCorrections;
+        }
+
+        private readonly Stack<Moment> past = new Stack<Moment>();
+        private readonly SteadyTimeSource steadyTime;
         private readonly PausableTimeSource gameTime;
         private int[] order;
         private TimeSpan? finalTimeOverride;
@@ -54,8 +71,9 @@ namespace OtakuJetSet.Game
                 throw new ArgumentException("Each order choice needs the numbers 1 to 9 once.");
             if (setup.Questions.Problems().Count > 0) throw new ArgumentException("All 86 question files must be loaded.");
             Setup = setup;
-            gameTime = new PausableTimeSource(time);
-            ShowClock = new CountdownClock(time);
+            steadyTime = new SteadyTimeSource(time);
+            gameTime = new PausableTimeSource(steadyTime);
+            ShowClock = new CountdownClock(steadyTime);
             ShowClock.SetRemaining(TimeSpan.FromMinutes(setup.ShowMinutes));
         }
 
@@ -94,13 +112,119 @@ namespace OtakuJetSet.Game
             Phase = phase;
             Stage = stage;
             if (stage == null) return;
-            stage.Cue += cue => { if (Cue != null) Cue(cue); };
+            stage.Cue += cue =>
+            {
+                events++;
+                if (Cue != null) Cue(cue);
+            };
             stage.Logged += Log;
         }
 
         private void Log(string message)
         {
+            events++;
             if (Logged != null) Logged(message);
+        }
+
+        // ---- Going back ----
+
+        private void Remember()
+        {
+            past.Push(new Moment
+            {
+                Phase = Phase,
+                Stage = Stage,
+                RoundTimeLeft = Red == null ? TimeSpan.Zero : Red.RoundClock.Remaining,
+                Order = order,
+                UpperWinner = UpperWinner,
+                UpperLoser = UpperLoser,
+                RedInRoundThree = RedInRoundThree,
+                LowerWinner = LowerWinner,
+                LowerLoser = LowerLoser,
+                Eliminated = Contestants.Select(c => c.EliminatedInRound).ToArray(),
+                Money = Contestants.Select(c => c.Money).ToArray(),
+                MoneyCorrections = Contestants.Select(c => c.MoneyCorrections).ToArray()
+            });
+        }
+
+        /// <summary>True once anything has happened in the current part that going back would lose.</summary>
+        public bool PartHasStarted
+        {
+            get
+            {
+                if (Red != null) return Red.QuestionsAsked > 0 || Red.State != RedState.Ready || Red.InTheRed != null;
+                if (Bracket != null) return Bracket.QuestionsAsked > 0 || Bracket.Players.Any(p => Bracket.ScoreOf(p) > 0);
+                return Final != null && (Final.TopicsPlayed > 0 || Final.State > FinalState.Ready ||
+                    Final.Players.Any(p => Final.ScoreOf(p) > 0));
+            }
+        }
+
+        /// <summary>Not possible after the champion has been crowned, because the result has then been saved.</summary>
+        public bool CanGoBack { get { return past.Count > 0 && Phase != ShowPhase.Finished; } }
+
+        /// <summary>The part of the show that GoBack returns to.</summary>
+        public string PreviousPart
+        {
+            get
+            {
+                if (!CanGoBack) return "";
+                Moment moment = past.Peek();
+                var round = moment.Stage as InTheRedRound;
+                switch (moment.Phase)
+                {
+                    case ShowPhase.InTheRed: return "the end of round " + round.Number;
+                    case ShowPhase.UpperBracketOrder: return "the start of the Upper Bracket Final";
+                    case ShowPhase.UpperBracket: return "the end of the Upper Bracket Final";
+                    case ShowPhase.LowerBracket: return "the end of the Lower Bracket Final";
+                    case ShowPhase.NextConvention: return "the next convention";
+                    case ShowPhase.ChoosingOrder: return "the choice of the Grand Final order";
+                    default: return "the choice of the sudden death languages";
+                }
+            }
+        }
+
+        /// <summary>
+        /// Returns to the end of the previous part. Whatever was played in the current part is lost. Money won
+        /// in an abandoned round is taken back; corrections made before that round started are kept.
+        /// </summary>
+        public bool GoBack()
+        {
+            if (!CanGoBack) return false;
+            string part = PreviousPart;
+            bool restoreMoney = Red != null && PartHasStarted; // Play only changes money in these rounds.
+            // A replayed final gets its time from the show clock again.
+            if (Final != null && PartHasStarted) finalTimeOverride = null;
+            Moment moment = past.Pop();
+            Phase = moment.Phase;
+            Stage = moment.Stage;
+            order = moment.Order;
+            UpperWinner = moment.UpperWinner;
+            UpperLoser = moment.UpperLoser;
+            RedInRoundThree = moment.RedInRoundThree;
+            LowerWinner = moment.LowerWinner;
+            LowerLoser = moment.LowerLoser;
+            for (int i = 0; i < Contestants.Count; i++)
+            {
+                Contestants[i].EliminatedInRound = moment.Eliminated[i];
+                if (!restoreMoney) continue;
+                Contestants[i].Money = moment.Money[i];
+                Contestants[i].MoneyCorrections = moment.MoneyCorrections[i];
+            }
+            if (Red != null) Red.RoundClock.SetRemaining(moment.RoundTimeLeft);
+            Log("Operator went back to " + part + ".");
+            return true;
+        }
+
+        public bool CanUndo
+        {
+            get { return (Stage != null && Stage.CanUndo) || (CanGoBack && !PartHasStarted); }
+        }
+
+        /// <summary>Takes back the last ruling or choice, or the step into a part that has not started yet.</summary>
+        public bool Undo()
+        {
+            if (Stage != null && Stage.CanUndo) return Stage.Undo();
+            return CanUndo && GoBack();
         }
 
         public void StartShowClock()
@@ -131,6 +255,7 @@ namespace OtakuJetSet.Game
         {
             InTheRedRound round = Red;
             if (round == null || round.State != RedState.Over || round.InTheRed == null) return false;
+            Remember();
             if (round.Number < Rules.RedRounds)
             {
                 round.InTheRed.EliminatedInRound = round.Number;
@@ -167,6 +292,7 @@ namespace OtakuJetSet.Game
             IList<Contestant> players = UpperBracketPlayers;
             Contestant first = UpperBracketFirst ?? tossWinner;
             if (first == null || !players.Contains(first)) return false;
+            Remember();
             Enter(ShowPhase.UpperBracket, new BracketFinal(true, first, players.First(p => p != first),
                 Setup.Questions.Bracket(true), gameTime));
             Log("Upper Bracket Final. " + first.Name + " goes first.");
@@ -177,6 +303,7 @@ namespace OtakuJetSet.Game
         {
             BracketFinal match = Bracket;
             if (match == null || match.Winner == null) return false;
+            Remember();
             if (match.IsUpper)
             {
                 UpperWinner = match.Winner;
@@ -197,6 +324,7 @@ namespace OtakuJetSet.Game
         public bool FinishNextConvention()
         {
             if (Phase != ShowPhase.NextConvention) return false;
+            Remember();
             Enter(ShowPhase.ChoosingOrder, null);
             return true;
         }
@@ -210,6 +338,7 @@ namespace OtakuJetSet.Game
         public bool ChooseOrder(int index)
         {
             if (Phase != ShowPhase.ChoosingOrder || index < 0 || index >= Setup.Orders.Count) return false;
+            Remember();
             order = Setup.Orders[index];
             Log(OrderChooser.Name + " chooses order " + (char)('A' + index) + ".");
             Enter(ShowPhase.ChoosingLanguages, null);
@@ -219,6 +348,7 @@ namespace OtakuJetSet.Game
         public bool ChooseLanguagePriority(IList<Language> languages)
         {
             if (Phase != ShowPhase.ChoosingLanguages || languages.Distinct().Count() != Rules.Languages) return false;
+            Remember();
             Log("Sudden death languages: " + string.Join(", ", languages.Select(NameOf)) + ".");
             Enter(ShowPhase.GrandFinal, new GrandFinal(UpperWinner, LowerWinner, Setup.Questions.FinalTopics(), order,
                 languages, Setup.ShowMinutes, gameTime));
@@ -263,6 +393,14 @@ namespace OtakuJetSet.Game
             if (contestant.Money == money) return true;
             Log("Operator changed " + contestant.Name + " from " + Rules.Yen(contestant.Money) + " to " + Rules.Yen(money) + ".");
             contestant.Money = money;
+            contestant.MoneyCorrections++;
+            if (past.Count > 0 && !PartHasStarted)
+            {
+                // Going back must not lose this.
+                int index = IndexOf(contestant);
+                past.Peek().Money[index] = money;
+                past.Peek().MoneyCorrections[index] = contestant.MoneyCorrections;
+            }
             return true;
         }
     }

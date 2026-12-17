@@ -367,6 +367,7 @@ namespace OtakuJetSet.Game
             FinalClock.SetRemaining(remaining);
             Log("Operator set the Grand Final clock to " + (int)remaining.TotalSeconds + " seconds.");
             if (!WhistleBlown || remaining <= TimeSpan.Zero) return;
+            bool wasSuddenDeath = IsSuddenDeath;
             WhistleBlown = false;
             bool wonOnPoints = State == FinalState.Won && Math.Max(scores[0], scores[1]) >= PointsToWin;
             if (State == FinalState.ChoosingSuddenDeathPlayer || (State == FinalState.Won && !wonOnPoints))
@@ -375,6 +376,8 @@ namespace OtakuJetSet.Game
                 Reopen();
             }
             RecheckSuddenDeath();
+            // Taking back the choice of a sudden death player would force a sudden death that is no longer due.
+            if (wasSuddenDeath && !IsSuddenDeath && State != FinalState.Won) ForgetUndo();
             Update();
         }
 
@@ -384,10 +387,17 @@ namespace OtakuJetSet.Game
             if (!players.Contains(contestant)) return false;
             Contestant previousWinner = Winner;
             FinalState previousState = State;
+            FinalState? previouslyInterrupted = interrupted;
             Log("Operator declared the winner.");
             WinByOverride(contestant);
-            FinalState restored = interrupted ?? previousState;
-            RememberForUndo(() => { Winner = previousWinner; State = restored; interrupted = null; });
+            bool wasWon = previousState == FinalState.Won;
+            FinalState restored = wasWon ? previousState : interrupted ?? previousState;
+            RememberForUndo(() =>
+            {
+                Winner = previousWinner;
+                State = restored;
+                interrupted = wasWon ? previouslyInterrupted : null;
+            });
             return true;
         }
     }

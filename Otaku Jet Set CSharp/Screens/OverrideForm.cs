@@ -17,6 +17,7 @@ namespace OtakuJetSet.Screens
         private readonly NumericUpDown[] money;
         private readonly IList<Contestant> scorers;
         private readonly CountdownClock mainClock;
+        private readonly int[] shownMoney;
         private readonly int shownShowSeconds;
         private readonly int shownMainSeconds;
 
@@ -31,6 +32,9 @@ namespace OtakuJetSet.Screens
                 names[i].Text = session.Contestants[i].Name;
                 money[i].Value = Math.Min(money[i].Maximum, session.Contestants[i].Money);
             }
+
+            shownMoney = money.Select(m => (int)m.Value).ToArray();
+            btnGoBack.Enabled = session.CanGoBack;
 
             InTheRedRound red = session.Red;
             cmbRed.Items.Add(Nobody);
@@ -88,6 +92,22 @@ namespace OtakuJetSet.Screens
             return (int)minutes.Value * 60 + (int)seconds.Value;
         }
 
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+            ScreenFit.KeepOnScreen(this);
+        }
+
+        private void btnGoBack_Click(object sender, EventArgs e)
+        {
+            string question = "Go back to " + session.PreviousPart + "?" + (session.PartHasStarted
+                ? "\n\nEverything played since then is lost" + (session.Red == null ? "." : ", and the money returns to what it was.") : "");
+            if (MessageBox.Show(this, question, Text, MessageBoxButtons.YesNo, MessageBoxIcon.Warning,
+                MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
+            session.Do("go-back");
+            DialogResult = DialogResult.OK;
+        }
+
         private void btnApply_Click(object sender, EventArgs e)
         {
             int first = (int)numScore1.Value, second = (int)numScore2.Value;
@@ -98,27 +118,18 @@ namespace OtakuJetSet.Screens
             }
 
             for (int i = 0; i < money.Length; i++)
-                session.OverrideMoney(session.Contestants[i], (int)money[i].Value);
-            if (session.Red != null) session.Red.OverrideInTheRed(cmbRed.SelectedItem as Contestant);
+                if ((int)money[i].Value != shownMoney[i]) session.Do("set-money", i, (int)money[i].Value);
+            var red = cmbRed.SelectedItem as Contestant;
+            if (session.Red != null && red != session.Red.InTheRed) session.Do("set-red", session.IndexOf(red));
 
             int mainSeconds = ReadTime(numMainMinutes, numMainSeconds);
-            if (mainClock != null && mainSeconds != shownMainSeconds)
-            {
-                TimeSpan time = TimeSpan.FromSeconds(mainSeconds);
-                if (session.Final != null && !session.Final.ClockStarted) session.OverrideFinalTime(time);
-                else if (session.Final != null) session.Final.OverrideClock(time);
-                else mainClock.SetRemaining(time);
-            }
+            if (mainClock != null && mainSeconds != shownMainSeconds) session.Do("set-main-clock", mainSeconds);
             int showSeconds = ReadTime(numShowMinutes, numShowSeconds);
-            if (showSeconds != shownShowSeconds) session.ShowClock.SetRemaining(TimeSpan.FromSeconds(showSeconds));
+            if (showSeconds != shownShowSeconds) session.Do("set-show-clock", showSeconds);
 
-            if (scorers != null)
-            {
-                if (session.Bracket != null) session.Bracket.OverrideScores(first, second);
-                else session.Final.OverrideScores(first, second);
-            }
+            if (scorers != null && (first != ScoreOf(0) || second != ScoreOf(1))) session.Do("set-scores", first, second);
             var winner = cmbWinner.SelectedItem as Contestant;
-            if (winner != null) session.Final.DeclareWinner(winner);
+            if (winner != null) session.Do("set-winner", session.IndexOf(winner));
             DialogResult = DialogResult.OK;
         }
     }

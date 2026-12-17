@@ -57,28 +57,31 @@ namespace OtakuJetSet.Screens
                 return;
             }
             if (files.Length == 0) Warn("That folder has no .txt files.");
-            else Import(files);
+            else Import(files, true);
         }
 
         private void btnFiles_Click(object sender, EventArgs e)
         {
             filesDialog.Multiselect = true;
             filesDialog.Title = "Select the question files (Ctrl+A selects all)";
-            if (filesDialog.ShowDialog(this) == DialogResult.OK) Import(filesDialog.FileNames);
+            if (filesDialog.ShowDialog(this) == DialogResult.OK) Import(filesDialog.FileNames, false);
         }
 
-        private void Import(string[] files)
+        /// <param name="wholeSet">A folder replaces every question; separately chosen files only replace their own.</param>
+        private void Import(string[] files, bool wholeSet)
         {
-            ImportReport report = questions.Import(files, thirdLanguage);
+            ImportReport report = questions.Import(files, thirdLanguage, wholeSet);
             RefreshView();
             string message = report.Loaded + " of " + files.Length + " files imported.";
+            int missing = questions.Slots.Count(s => !s.IsReady);
+            if (missing > 0) message += " The show still needs " + missing + (missing == 1 ? " question." : " questions.");
             if (report.UsedFileOrder)
                 message += "\n\nThe file names were not recognised, so the 86 files were placed in name order. Check the list before the show.";
             if (report.Problems.Count > 0)
                 message += "\n\n" + string.Join("\n", report.Problems.Take(12)) +
                     (report.Problems.Count > 12 ? "\n...and " + (report.Problems.Count - 12) + " more." : "");
             MessageBox.Show(this, message, Text, MessageBoxButtons.OK,
-                report.Problems.Count == 0 && !report.UsedFileOrder ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+                missing == 0 && report.Problems.Count == 0 && !report.UsedFileOrder ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
         }
 
         private void slotsView_ItemActivate(object sender, EventArgs e) { ReplaceSelected(); }

@@ -6,7 +6,6 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Otaku Jet Set/Otaku Jet Set.vbproj" Id="f5c5eb1b-c201-40f9-ad78-6d54fdd2ec4c" />
   <Project Path="Otaku Jet Set CSharp/Otaku Jet Set CSharp.csproj" Id="7d0b4b0c-5c0e-4c55-9a0f-6e1d2f7b8a31" />
   <Project Path="Otaku Jet Set CSharp Tests/Otaku Jet Set CSharp Tests.csproj" Id="b0c6e1b9-6b0b-4d0c-8c39-3b8e5c0d9f42" />
 </Solution>

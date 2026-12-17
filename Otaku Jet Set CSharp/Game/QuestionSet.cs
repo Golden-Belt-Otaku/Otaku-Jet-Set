@@ -139,7 +139,8 @@ namespace OtakuJetSet.Game
         /// Places files by name. If none of the names is recognised and there are exactly 86 files,
         /// they are taken in name order instead, in the order of <see cref="Slots"/>.
         /// </summary>
-        public ImportReport Import(IEnumerable<string> paths, string thirdLanguage = "")
+        /// <param name="replaceAll">True empties the places that get no file, so that no older question is left behind.</param>
+        public ImportReport Import(IEnumerable<string> paths, string thirdLanguage = "", bool replaceAll = false)
         {
             var report = new ImportReport();
             List<string> files = paths
@@ -170,6 +171,15 @@ namespace OtakuJetSet.Game
                     report.Problems.Add(System.IO.Path.GetFileName(path) + ": the name does not say which question it is.");
             }
 
+            if (replaceAll && placed.Count > 0)
+            {
+                foreach (QuestionSlot slot in slots.Where(s => !placed.ContainsKey(s)))
+                {
+                    slot.Path = null;
+                    slot.Question = null;
+                    slot.Error = null;
+                }
+            }
             foreach (KeyValuePair<QuestionSlot, string> pair in placed)
             {
                 if (Load(pair.Key, pair.Value)) report.Loaded++;

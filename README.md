@@ -3,16 +3,18 @@ Trivia Game where winners can stay on and play on
 
 ## C# version
 
-`Otaku Jet Set CSharp` is the current game: C#, WinForms and .NET Framework 4.8.1. `Otaku Jet Set` is the original VB version.
+`Otaku Jet Set CSharp` is the current game: C#, WinForms and .NET Framework 4.8.1. `Otaku Jet Set` is the original VB version (3.1). It is kept for reference only, is not in the solution, and has old prize values: do not use it for a show.
 
-Open `Otaku Jet Set.slnx` in Visual Studio, set **Otaku Jet Set CSharp** as the startup project and press F5. No packages are needed. To run it on another PC, copy `Otaku Jet Set.exe` and `Otaku Jet Set.exe.config` from `Otaku Jet Set CSharp/bin/Release`.
+Open `Otaku Jet Set.slnx` in Visual Studio, set **Otaku Jet Set CSharp** as the startup project and press F5. No packages are needed. To run it on another PC, copy `Otaku Jet Set.exe` and `Otaku Jet Set.exe.config` from `Otaku Jet Set CSharp/bin/Release`, or build in Release and compile `Otaku Jet Set Setup.iss` with Inno Setup. To take the past appearances along, also copy `%APPDATA%\Otaku Jet Set\contestants.txt`.
 
 ### Before the show
 
 1. Enter five contestants, or load a text file with one name on each line. Mark the current champion.
 2. Choose the show length, 45 to 60 minutes. 60 minutes gives a 12-minute Grand Final, first to five. Anything shorter gives 8 minutes, first to three.
-3. Open **Question files** and import the folder with the 86 files. `Sample Questions` is a placeholder set for practice.
+3. Open **Question files** and import the folder with the 86 files. `Sample Questions` is a placeholder set for practice. Importing a folder replaces all the questions that were loaded before.
 4. Shuffle the Grand Final orders, so that a returning champion does not know them.
+5. For practice, tick **Rehearsal**. Nothing is saved then.
+6. Set the projector to **Extend** (Windows+P), not Duplicate: the host screen shows the answers.
 
 ### The 86 question files
 
@@ -45,15 +47,21 @@ The clue is needed in one language only; if several files have one, the English 
 | --- | --- |
 | Space | The main button |
 | 1-9 | The choice buttons, left to right |
-| A-D | The contestant's answer |
-| Ctrl+Z | Take back the last ruling or choice |
+| A-D | The contestant's answer, once the answer clock runs. Click an answer to accept it earlier |
+| Ctrl+Z | Take back the last ruling or choice, or the step to a part that has not started yet |
 | P | Pause or resume the game clocks (the show clock keeps going) |
 | F11 | Audience screen, full screen or window |
 
-**Override scores** changes money, points, who is in the red, the clocks, and the Grand Final winner. The audience screen opens on the second display if there is one.
+**Override scores** changes money, points, who is in the red, the clocks, and the Grand Final winner. **Go back a part**, in the same window, returns to the end of the previous round or final, even after the next one has started. Crowning the champion is the only step that cannot be taken back. The audience screen opens on the second display if there is one.
 
-Appearances are remembered in `%APPDATA%\Otaku Jet Set\contestants.txt` when a show finishes.
+If the PC or the program stops during a show, start the program again and choose **Resume the unfinished show**. The show clock will have kept running.
+
+### After the show
+
+The prizes and the course of the show are saved in `Documents\Otaku Jet Set results`.
+
+Appearances are remembered in `%APPDATA%\Otaku Jet Set\contestants.txt` when a show finishes. Each line has a name, the number of appearances, whether they can return (yes or no) and whether they are the champion (yes or no), separated by tabs. The previous version of the file is `contestants.txt.bak`.
 
 ### Tests
 
-Build and run `Otaku Jet Set CSharp Tests`. It checks the rules and plays 2,000 random shows.
+Build and run `Otaku Jet Set CSharp Tests`. It checks the rules, plays 2,000 random shows, and resumes shows that were cut off.
