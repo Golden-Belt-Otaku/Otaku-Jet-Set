@@ -53,6 +53,7 @@
     <Compile Include="Game\SessionCommands.cs" />
     <Compile Include="Game\ShowJournal.cs" />
     <Compile Include="Game\ResultsFile.cs" />
+    <Compile Include="Game\Season.cs" />
     <Compile Include="Game\SafeFile.cs" />
     <Compile Include="Game\ShowDirector.cs" />
     <Compile Include="Screens\GameAudio.cs" />

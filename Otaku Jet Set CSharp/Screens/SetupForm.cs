@@ -18,6 +18,7 @@ namespace OtakuJetSet.Screens
         private readonly Random random = new Random();
         private QuestionSet questions = new QuestionSet();
         private ContestantHistory history;
+        private Season season;
 
         public SetupForm()
         {
@@ -33,8 +34,12 @@ namespace OtakuJetSet.Screens
             {
                 int index = i;
                 names[i].Leave += (s, e) => NameChanged(index);
+                champions[i].CheckedChanged += (s, e) => { if (champions[index].Checked) ChampionChanged(index); };
             }
+            radNoChampion.CheckedChanged += (s, e) => ShowKindOfShow();
             LoadHistory();
+            LoadSeason();
+            cmbKind.SelectedIndex = 0;
             ShowFinalRules();
             ShowQuestionStatus();
             ShowResume();
@@ -63,6 +68,80 @@ namespace OtakuJetSet.Screens
                     "Otaku Jet Set", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
+        private void LoadSeason()
+        {
+            try
+            {
+                season = Season.Load(Season.DefaultPath);
+            }
+            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException || error is FormatException)
+            {
+                // An unreadable file must not be replaced by a new season.
+                season = Season.Unread(Season.DefaultPath);
+                MessageBox.Show("The Jet Set Jackpot could not be read, so this show counts from a new season. " +
+                    "Correct the file in Notepad and start the program again:\n" + season.FilePath + "\n\n" + error.Message,
+                    "Otaku Jet Set", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            ShowSeason();
+        }
+
+        /// <summary>Reads the file again, because a show in another window may have changed it.</summary>
+        private void RefreshSeason()
+        {
+            try { season.Refresh(); }
+            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException || error is FormatException) { } // The copy in memory still serves.
+            ShowSeason();
+        }
+
+        private void ShowSeason()
+        {
+            lblSeason.Text = "Jackpot " + Rules.Yen(season.Jackpot) + ", " + season.Champions + " of " + Rules.ChampionsBeforeTournament +
+                " champions" + (season.IsUnread ? " (file not read)" : season.IsFrozen ? " (frozen)" : "");
+        }
+
+        private bool wasRegular = true;
+
+        private ShowKind Kind { get { return (ShowKind)Math.Max(0, cmbKind.SelectedIndex); } }
+
+        private void cmbKind_SelectedIndexChanged(object sender, EventArgs e) { ShowKindOfShow(); }
+
+        /// <summary>A tournament show has no defending champion, and nobody's appearances count in it.</summary>
+        private void ShowKindOfShow()
+        {
+            bool regular = Kind == ShowKind.Regular;
+            if (!regular) radNoChampion.Checked = true;
+            bool returned = regular && !wasRegular;
+            wasRegular = regular; // Set first: marking the champion comes back here.
+            if (returned) for (int i = 0; i < names.Length; i++) FillFromHistory(i); // The champion on record is marked again.
+            foreach (RadioButton champion in champions) champion.Enabled = regular;
+            foreach (NumericUpDown past in appearances) past.Enabled = regular;
+            radNoChampion.Enabled = regular;
+            numChampionWins.Enabled = numChampionCash.Enabled = regular && !radNoChampion.Checked;
+        }
+
+        /// <summary>The wins and the cash belong to the champion, so they start again for another one.</summary>
+        private void ChampionChanged(int index)
+        {
+            HistoryEntry entry = history.Find(names[index].Text);
+            bool known = entry != null && entry.IsChampion;
+            numChampionWins.Value = Math.Max(numChampionWins.Minimum, Math.Min(numChampionWins.Maximum, known ? entry.Wins : 1));
+            numChampionCash.Value = Math.Min(numChampionCash.Maximum, known ? entry.Winnings : 0);
+            ShowKindOfShow();
+        }
+
+        private void btnChampions_Click(object sender, EventArgs e)
+        {
+            try { history.Refresh(); }
+            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException) { } // The copy in memory still serves.
+            RefreshSeason();
+            IList<HistoryEntry> list = history.Champions();
+            string text = season.Describe() + ".\n\n" + (list.Count == 0 ? "Nobody has won a show yet."
+                : "Seeding for the semifinals, by average game winnings:\n\n" + string.Join("\n", list.Select((c, i) =>
+                    (i + 1) + ". " + c.Name + ": " + Rules.Yen(c.AverageWinnings) + " a win (" + Rules.Yen(c.Winnings) + " in " +
+                    c.Wins + (c.Wins == 1 ? " win" : " wins") + ")" + (c.IsChampion ? ", current champion" : ""))));
+            MessageBox.Show(this, text + "\n\nThe list is kept in " + history.FilePath, Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
         /// <summary>Past appearances and the champion mark belong to a person, not to a podium.</summary>
         private void NameChanged(int index)
         {
@@ -82,7 +161,9 @@ namespace OtakuJetSet.Screens
             HistoryEntry entry = history.Find(names[index].Text);
             if (entry == null) return;
             appearances[index].Value = Math.Min(appearances[index].Maximum, entry.Appearances);
-            if (entry.IsChampion) champions[index].Checked = true;
+            if (!entry.IsChampion || Kind != ShowKind.Regular) return;
+            if (champions[index].Checked) ChampionChanged(index); // The name was typed after the mark was set.
+            else champions[index].Checked = true;
         }
 
         private float[] fullRows;
@@ -195,7 +276,7 @@ namespace OtakuJetSet.Screens
             if (Screen.AllScreens.Length == 1 && !session.Setup.IsRehearsal)
                 Warn("Windows reports only one display. If a projector is showing the same picture as this screen, " +
                     "the audience will see the answers.\n\nPress Windows+P and choose Extend. The audience screen then moves to the projector.");
-            var host = new HostForm(session, history, journal, log);
+            var host = new HostForm(session, history, journal, log, season);
             host.FormClosed += (s, args) => // Closing a modeless form also disposes it.
             {
                 if (host.ShowEnded)
@@ -208,6 +289,7 @@ namespace OtakuJetSet.Screens
                     radNoChampion.Checked = true;
                     for (int i = 0; i < names.Length; i++) FillFromHistory(i);
                 }
+                RefreshSeason();
                 ShowResume();
                 Show();
                 Activate();
@@ -262,6 +344,7 @@ namespace OtakuJetSet.Screens
                 return;
             }
 
+            cmbKind.SelectedIndex = (int)session.Setup.Kind;
             radNoChampion.Checked = true;
             for (int i = 0; i < names.Length; i++)
             {
@@ -269,6 +352,9 @@ namespace OtakuJetSet.Screens
                 names[i].Text = lastNames[i] = contestant.Name;
                 appearances[i].Value = Math.Min(appearances[i].Maximum, contestant.PreviousAppearances);
                 champions[i].Checked = contestant.IsChampion;
+                if (!contestant.IsChampion) continue;
+                numChampionWins.Value = Math.Min(numChampionWins.Maximum, contestant.PreviousWins);
+                numChampionCash.Value = Math.Min(numChampionCash.Maximum, contestant.PreviousWinnings);
             }
             if (session.Phase != ShowPhase.Finished)
                 MessageBox.Show(this, "The show continues where it stopped." +
@@ -301,8 +387,23 @@ namespace OtakuJetSet.Screens
                     "). Open Question files.\n\n" + string.Join("\n", problems.Take(5)));
 
             bool rehearsal = chkRehearsal.Checked;
+            ShowKind kind = Kind;
+            int wins = (int)numChampionWins.Value, cash = (int)numChampionCash.Value;
             var warnings = new List<string>();
-            if (!rehearsal)
+            RefreshSeason();
+            if (!rehearsal && kind == ShowKind.Regular && season.IsFrozen)
+                warnings.Add(Rules.ChampionsBeforeTournament + " champions have been crowned: the Jet Set Jackpot is frozen and the semifinals take place. " +
+                    "A regular show adds nothing to the jackpot.");
+            if (!rehearsal && season.IsUnread)
+            {
+                if (kind == ShowKind.Championship)
+                    return Refuse("The Jet Set Jackpot cannot be read, so the championship cannot pay it. Correct the file in Notepad and start the program again:\n" + season.FilePath);
+                warnings.Add("The Jet Set Jackpot cannot be read. This show would count from " + Rules.Yen(season.Jackpot) + " and " +
+                    season.Champions + " champions, and the jackpot would not be saved until the file is corrected:\n" + season.FilePath);
+            }
+            else if (!rehearsal && kind != ShowKind.Regular && !season.IsFrozen)
+                warnings.Add("Only " + season.Champions + " of " + Rules.ChampionsBeforeTournament + " champions have been crowned, so the Jet Set Jackpot is not frozen yet.");
+            if (!rehearsal && kind == ShowKind.Regular)
             {
                 if (!history.IsUnread)
                 {
@@ -313,7 +414,7 @@ namespace OtakuJetSet.Screens
                 if (retired.Count > 0)
                     return Refuse("Cannot play again: " + string.Join(", ", retired) + ".\n\n" +
                         "Contestants who reach Play or Pass (the bracket finals) cannot return unless they win the Grand Final. " +
-                        "A defeated champion, or anyone who has played three times, cannot return either.\n\n" +
+                        "A defeated champion, a champion who has retired after five wins, or anyone who has played three times, cannot return either.\n\n" +
                         "If this is another person with the same name, add an initial. If the record is wrong, correct it in Notepad:\n" +
                         history.FilePath);
                 for (int i = 0; i < entered.Count; i++)
@@ -322,7 +423,12 @@ namespace OtakuJetSet.Screens
                     bool champion = champions[i].Checked;
                     int count = (int)appearances[i].Value;
                     if (!champion && count >= Rules.MaximumAppearances) warnings.Add(entered[i] + " has already played three times.");
+                    if (champion && wins >= Rules.MaximumWins)
+                        warnings.Add(entered[i] + " has already won " + wins + " shows. A champion retires undefeated after " + Rules.MaximumWins + " wins.");
                     if (past == null) continue;
+                    if (champion && past.Wins > 0 && (wins != past.Wins || cash != past.Winnings))
+                        warnings.Add(entered[i] + " has " + past.Wins + (past.Wins == 1 ? " win" : " wins") + " and " + Rules.Yen(past.Winnings) +
+                            " on record, but " + wins + " and " + Rules.Yen(cash) + " are entered. What is entered would be saved.");
                     if (count < past.Appearances)
                         warnings.Add(entered[i] + " has " + past.Appearances + " past appearances on record, but " + count +
                             (count == 1 ? " is" : " are") + " entered. The lower number would be saved.");
@@ -334,8 +440,11 @@ namespace OtakuJetSet.Screens
             string third = txtThirdLanguage.Text.Trim();
             return new ShowSetup
             {
-                Contestants = entered.Select((name, i) =>
-                    new Contestant(name, i + 1, (int)appearances[i].Value, champions[i].Checked)).ToList(),
+                Contestants = entered.Select((name, i) => kind != ShowKind.Regular ? new Contestant(name, i + 1)
+                    : new Contestant(name, i + 1, (int)appearances[i].Value, champions[i].Checked, false, wins, cash)).ToList(),
+                Kind = kind,
+                Jackpot = season.Jackpot,
+                ChampionsCrowned = season.Champions,
                 Questions = questions,
                 ShowMinutes = (int)numShowMinutes.Value,
                 ThirdLanguage = third.Length == 0 ? "Third language" : third,

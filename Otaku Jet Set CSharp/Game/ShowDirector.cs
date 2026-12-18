@@ -103,12 +103,16 @@ namespace OtakuJetSet.Game
                 case RedState.Revealed:
                     step.Prompt = (round.State == RedState.Ready
                         ? "The first question starts the 90-second clock. "
-                        : RulingText(round, round.Answerer) + RedText(round)) + "Next: " + round.NextController.Name + ".";
-                    step.Main = new HostAction("Announce " + Rules.Yen(round.CurrentValue) + " to " + round.NextController.Name,
-                        () => session.Do("announce"));
+                        : RulingText(round, round.Answerer) + RedText(round)) + "Next: " + round.NextController.Name +
+                        (round.NextQuestion == null ? "." : ". Say the topic, " + round.NextQuestion.Topic +
+                            (round.KeepsMoney ? ", and the value" : "") + ", then press: the 5 seconds to play or pass start at once.");
+                    step.Main = new HostAction(round.KeepsMoney
+                        ? "Announce " + Rules.Yen(round.CurrentValue) + " to " + round.NextController.Name
+                        : "Announce the topic to " + round.NextController.Name, () => session.Do("announce"));
                     break;
                 case RedState.Deciding:
-                    step.Prompt = round.Controller.Name + ", for " + Rules.Yen(round.AnnouncedValue) + ": play or pass?";
+                    step.Prompt = round.Controller.Name + ", the topic is " + round.Question.Topic +
+                        (round.KeepsMoney ? ", for " + Rules.Yen(round.AnnouncedValue) : "") + ": play or pass?";
                     step.Options.Add(new HostAction("Play", () => session.Do("play")));
                     foreach (Contestant target in round.PassTargets)
                     {
@@ -174,8 +178,9 @@ namespace OtakuJetSet.Game
             IList<Contestant> players = session.UpperBracketPlayers;
             Contestant first = session.UpperBracketFirst;
             var step = new HostStep { Title = "Upper Bracket Final" };
-            string match = players[0].Name + " (" + Rules.Yen(players[0].Money) + ") against " +
-                players[1].Name + " (" + Rules.Yen(players[1].Money) + "). ";
+            bool money = session.Setup.KeepsMoney;
+            string match = money ? players[0].Name + " (" + Rules.Yen(players[0].Money) + ") against " +
+                players[1].Name + " (" + Rules.Yen(players[1].Money) + "). " : players[0].Name + " against " + players[1].Name + ". ";
             if (first != null)
             {
                 step.Prompt = match + first.Name + (players[0].Money == players[1].Money
@@ -184,7 +189,7 @@ namespace OtakuJetSet.Game
                 step.Main = new HostAction("Start the Upper Bracket Final", () => session.Do("start-upper", -1));
                 return step;
             }
-            step.Prompt = match + "They are tied, so toss a coin. Who won the toss?";
+            step.Prompt = match + (money ? "They are tied, so toss a coin." : "No money is kept in a semifinal, so toss a coin.") + " Who won the toss?";
             foreach (Contestant player in players)
             {
                 Contestant winner = player;
@@ -240,7 +245,7 @@ namespace OtakuJetSet.Game
             {
                 Title = "The next Otaku Jet Set",
                 Prompt = (where.Length == 0 ? "Announce where the next episode takes place. " : "The next episode takes place at " + where + ". ") +
-                    "The winner and their supporter get in free, but find their own travel and a place to stay.",
+                    (session.Setup.Kind == ShowKind.Regular ? "The winner and their supporter get in free, but find their own travel and a place to stay." : ""),
                 Main = new HostAction("Choose the Grand Final order", () => session.Do("finish-convention"))
             };
         }
@@ -345,8 +350,9 @@ namespace OtakuJetSet.Game
                     break;
                 case FinalState.Won:
                     step.Prompt = RulingText(final, final.Controller) + final.Winner.Name + " wins the Grand Final!";
-                    step.Main = new HostAction("Crown " + final.Winner.Name, () => session.Do("crown"),
-                        confirm: "Crown " + final.Winner.Name + "?\n\nThis ends the show. The result can no longer be corrected here.");
+                    string crown = (session.Setup.Kind == ShowKind.Semifinal ? "Confirm " : "Crown ") + final.Winner.Name;
+                    step.Main = new HostAction(crown, () => session.Do("crown"),
+                        confirm: crown + "?\n\nThis ends the show. The result can no longer be corrected here.");
                     break;
             }
             return step;
@@ -365,13 +371,20 @@ namespace OtakuJetSet.Game
         {
             return new HostStep
             {
-                Title = "Otaku Jet Set champion: " + session.Winner.Name,
+                Title = WinnerTitle(session.Setup.Kind) + ": " + session.Winner.Name,
                 Prompt = (session.Setup.IsRehearsal ? "REHEARSAL: nothing is saved. " : "") +
-                    "Thank everyone for coming. Prizes and next appearances are listed below.",
+                    "Thank everyone for coming. " + (session.Setup.Kind == ShowKind.Regular ? "Prizes and next appearances" : "The prizes") + " are listed below.",
                 Details = string.Join("\n", session.Results().OrderByDescending(r => r.IsWinner)
-                    .Select(r => r.Contestant.Name + ": " + r.Describe() + ".")),
+                    .Select(r => r.Contestant.Name + ": " + r.Describe() + ".").Concat(session.JackpotNotes())),
                 Main = new HostAction("End Show", () => { if (EndRequested != null) EndRequested(); })
             };
+        }
+
+        /// <summary>What the winner of a show of this kind is called.</summary>
+        public static string WinnerTitle(ShowKind kind)
+        {
+            return kind == ShowKind.Semifinal ? "Semifinal winner"
+                : kind == ShowKind.Championship ? "Tournament of Champions winner" : "Otaku Jet Set champion";
         }
 
         public static string Clock(TimeSpan time)

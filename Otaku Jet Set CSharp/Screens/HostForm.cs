@@ -23,6 +23,7 @@ namespace OtakuJetSet.Screens
         private readonly GameSession session;
         private readonly ShowDirector director;
         private readonly ContestantHistory history;
+        private readonly Season season;
         private readonly ShowJournal journal;
         private readonly AudienceForm audience;
         private readonly GameAudio audio = new GameAudio();
@@ -39,11 +40,14 @@ namespace OtakuJetSet.Screens
 
         /// <param name="journal">Null when progress is not saved.</param>
         /// <param name="log">The messages of a resumed show, oldest first.</param>
-        public HostForm(GameSession session, ContestantHistory history, ShowJournal journal = null, IEnumerable<string> log = null)
+        /// <param name="season">Null when the jackpot and the number of champions are not kept.</param>
+        public HostForm(GameSession session, ContestantHistory history, ShowJournal journal = null, IEnumerable<string> log = null,
+            Season season = null)
         {
             InitializeComponent();
             this.session = session;
             this.history = history;
+            this.season = season;
             this.journal = journal;
             if (session.Setup.IsRehearsal) Text += " - REHEARSAL, nothing is saved";
             options = new[] { btnOption1, btnOption2, btnOption3, btnOption4, btnOption5, btnOption6, btnOption7, btnOption8, btnOption9 };
@@ -240,9 +244,42 @@ namespace OtakuJetSet.Screens
                 return;
             }
             SaveResults();
+            if (session.Setup.Kind != ShowKind.Regular)
+            {
+                // A tournament show changes nobody's appearances and leaves the jackpot as it is.
+                AddToLog("Tournament show: the appearances and the jackpot are left as they were.");
+                if (journal != null) journal.Delete();
+                return;
+            }
             // Deleted at once, so that a resumed show cannot be recorded twice. It is kept as the last copy
             // when the appearances could not be stored anywhere.
             if (SaveHistory() && journal != null) journal.Delete();
+            SaveSeason();
+        }
+
+        /// <summary>Adds the Grand Final loser's money to the Jet Set Jackpot and counts a new champion.</summary>
+        private void SaveSeason()
+        {
+            if (season == null) return;
+            while (true)
+            {
+                try
+                {
+                    season.Record(session);
+                    AddToLog("Saved the jackpot to " + season.FilePath + ". " + season.Describe() + ".");
+                    return;
+                }
+                catch (Exception error) when (error is IOException || error is UnauthorizedAccessException || error is FormatException)
+                {
+                    if (MessageBox.Show(this, "The Jet Set Jackpot could not be saved. If the file is open in another program, " +
+                        "close it and retry.\n\nIf you cancel, correct the file in Notepad after the show: the jackpot is now " +
+                        Rules.Yen(session.JackpotAfter) + " and " + session.ChampionsAfter + " champions have been crowned.\n\n" +
+                        season.FilePath + "\n\n" + error.Message, Text, MessageBoxButtons.RetryCancel, MessageBoxIcon.Warning) == DialogResult.Retry) continue;
+                    AddToLog("The jackpot was NOT saved. It is now " + Rules.Yen(session.JackpotAfter) + ", with " +
+                        session.ChampionsAfter + " champions crowned.");
+                    return;
+                }
+            }
         }
 
         private bool SaveHistory()
@@ -459,7 +496,7 @@ namespace OtakuJetSet.Screens
                     if (contestant == controller) { status = "Up"; back = UpColor; }
                 }
 
-                SetCell(item, 1, Rules.Yen(contestant.Money));
+                SetCell(item, 1, session.Setup.KeepsMoney ? Rules.Yen(contestant.Money) : "");
                 SetCell(item, 2, PointsOf(contestant));
                 SetCell(item, 3, status);
                 Color fore = back == playersView.BackColor ? (contestant.IsActive ? SystemColors.WindowText : SystemColors.GrayText) : Color.White;

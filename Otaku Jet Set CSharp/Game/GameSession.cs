@@ -25,6 +25,14 @@ namespace OtakuJetSet.Game
         public bool IsRehearsal;
         /// <summary>The past appearances were entered while the history could not be read.</summary>
         public bool CountedBlind;
+        public ShowKind Kind;
+        /// <summary>The Jet Set Jackpot before this show.</summary>
+        public int Jackpot = Rules.StartingJackpot;
+        /// <summary>Champions crowned before this show.</summary>
+        public int ChampionsCrowned;
+
+        /// <summary>No money is kept in a semifinal of the Tournament of Champions.</summary>
+        public bool KeepsMoney { get { return Kind != ShowKind.Semifinal; } }
 
         public static IList<int[]> DefaultOrders()
         {
@@ -70,6 +78,9 @@ namespace OtakuJetSet.Game
             if (setup.Orders.Count != 3 || !setup.Orders.All(o => ShowSetup.IsValidOrder(o)))
                 throw new ArgumentException("Each order choice needs the numbers 1 to 9 once.");
             if (setup.Questions.Problems().Count > 0) throw new ArgumentException("All 86 question files must be loaded.");
+            if (setup.Jackpot < 0 || setup.ChampionsCrowned < 0) throw new ArgumentException("The jackpot and the number of champions cannot be negative.");
+            if (setup.Kind != ShowKind.Regular && setup.Contestants.Any(c => c.IsChampion))
+                throw new ArgumentException("A tournament show has no defending champion.");
             Setup = setup;
             steadyTime = new SteadyTimeSource(time);
             gameTime = new PausableTimeSource(steadyTime);
@@ -97,6 +108,11 @@ namespace OtakuJetSet.Game
         public Contestant LowerWinner { get; private set; }
         public Contestant LowerLoser { get; private set; }
         public Contestant Winner { get; private set; }
+        /// <summary>The Grand Final player who did not win, once the winner is crowned.</summary>
+        public Contestant FinalLoser
+        {
+            get { return Winner == null ? null : Winner == UpperWinner ? LowerWinner : UpperWinner; }
+        }
 
         public bool IsPaused { get { return gameTime.IsPaused; } }
         public void Pause() { gameTime.Pause(); }
@@ -243,7 +259,7 @@ namespace OtakuJetSet.Game
         private void StartRound(int number, Contestant lastController)
         {
             Enter(ShowPhase.InTheRed, new InTheRedRound(number, Contestants, Setup.Questions.RedRound(number),
-                lastController, gameTime, Setup.LockQuestionValue));
+                lastController, gameTime, Setup.LockQuestionValue, Setup.KeepsMoney));
             Log("Round " + number + ": In the Red.");
         }
 
@@ -273,7 +289,10 @@ namespace OtakuJetSet.Game
             get { return Contestants.Where(c => c.IsActive && c != RedInRoundThree).ToList(); }
         }
 
-        /// <summary>The most money goes first; in a tie the challenger goes before the champion. Null means a coin toss.</summary>
+        /// <summary>
+        /// The most money goes first; in a tie the challenger goes before the champion. Null means a coin toss,
+        /// as always in a semifinal, where no money is kept.
+        /// </summary>
         public Contestant UpperBracketFirst
         {
             get
@@ -391,7 +410,50 @@ namespace OtakuJetSet.Game
 
         public IList<ContestantResult> Results()
         {
-            return Contestants.Select(c => new ContestantResult(c, c == Winner)).ToList();
+            return Contestants.Select(c => new ContestantResult(c, c == Winner ? Finish.Won : !c.IsActive ? Finish.OutInTheRed
+                : c == LowerLoser ? Finish.LostLowerBracket : Finish.LostGrandFinal, Setup.Kind, Setup.Jackpot)).ToList();
+        }
+
+        // ---- The Jet Set Jackpot ----
+
+        /// <summary>The jackpot no longer grows once the champions for the tournament have been crowned.</summary>
+        public bool JackpotIsFrozen
+        {
+            get { return Setup.Kind != ShowKind.Regular || Setup.ChampionsCrowned >= Rules.ChampionsBeforeTournament; }
+        }
+
+        /// <summary>The jackpot after this show: the money of the Grand Final loser of a regular show is added.</summary>
+        public int JackpotAfter
+        {
+            get { return Setup.Jackpot + (JackpotIsFrozen || FinalLoser == null ? 0 : FinalLoser.Money); }
+        }
+
+        /// <summary>Champions crowned after this show. A champion who wins again is not counted again.</summary>
+        public int ChampionsAfter
+        {
+            get { return Setup.ChampionsCrowned + (Setup.Kind == ShowKind.Regular && Winner != null && !Winner.IsChampion ? 1 : 0); }
+        }
+
+        /// <summary>What the finished show means for the jackpot, for the host and the results file.</summary>
+        public IList<string> JackpotNotes()
+        {
+            var notes = new List<string>();
+            if (Winner == null) return notes;
+            if (Setup.Kind == ShowKind.Semifinal) return notes;
+            if (Setup.Kind == ShowKind.Championship)
+            {
+                notes.Add("The Jet Set Jackpot of " + Rules.Yen(Setup.Jackpot) + " goes to " + Winner.Name + ".");
+                return notes;
+            }
+            if (JackpotIsFrozen) notes.Add("The Jet Set Jackpot is frozen at " + Rules.Yen(Setup.Jackpot) + ".");
+            else
+                notes.Add(Rules.Yen(FinalLoser.Money) + " from " + FinalLoser.Name + " goes into the Jet Set Jackpot: now " +
+                    Rules.Yen(JackpotAfter) + ".");
+            notes.Add(ChampionsAfter > Rules.ChampionsBeforeTournament ? ChampionsAfter + " champions crowned."
+                : ChampionsAfter + " of " + Rules.ChampionsBeforeTournament + " champions crowned.");
+            if (ChampionsAfter >= Rules.ChampionsBeforeTournament && Setup.ChampionsCrowned < Rules.ChampionsBeforeTournament)
+                notes.Add("The Jet Set Jackpot is now frozen, and the semifinals take place.");
+            return notes;
         }
 
         public string NameOf(Language language)
@@ -402,7 +464,7 @@ namespace OtakuJetSet.Game
         /// <summary>Operator override.</summary>
         public bool OverrideMoney(Contestant contestant, int money)
         {
-            if (money < 0 || !Contestants.Contains(contestant)) return false;
+            if (money < 0 || !Contestants.Contains(contestant) || !Setup.KeepsMoney) return false;
             if (contestant.Money == money) return true;
             Log("Operator changed " + contestant.Name + " from " + Rules.Yen(contestant.Money) + " to " + Rules.Yen(money) + ".");
             contestant.Money = money;

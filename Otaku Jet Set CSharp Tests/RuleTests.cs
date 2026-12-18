@@ -668,15 +668,48 @@ namespace OtakuJetSet.Tests
             NewSession(new FakeTime(), 45, -1, questions); NewSession(new FakeTime(), 60, -1, questions);
         }
 
+        public static void Blind_count_adds_the_win_to_the_record()
+        {
+            string folder = TempFolder();
+            try
+            {
+                string path = Path.Combine(folder, "contestants.txt");
+                File.WriteAllText(path, "Aiko\t3\tyes\tyes\t3\t30000\r\nBen\t4\tyes\tyes\t4\t9000\r\n");
+                var aiko = new Contestant("Aiko", 1, 0, true) { Money = 4000 }; // Entered as one win and no cash.
+                ContestantHistory.Load(path).Record(new[] { new ContestantResult(aiko, true) }, true);
+                HistoryEntry entry = ContestantHistory.Load(path).Find("Aiko");
+                Same(4, entry.Wins, "wins"); Same(34000, entry.Winnings, "winnings"); True(entry.IsChampion && entry.CanReturn, "still champion");
+                var ben = new Contestant("Ben", 1, 0, true) { Money = 1000 };
+                ContestantHistory.Load(path).Record(new[] { new ContestantResult(ben, true) }, true);
+                entry = ContestantHistory.Load(path).Find("Ben");
+                Same(5, entry.Wins, "fifth win"); Same(10000, entry.Winnings, "winnings"); False(entry.IsChampion || entry.CanReturn, "retired");
+            }
+            finally { Directory.Delete(folder, true); }
+        }
+
+        public static void Season_file_with_a_missing_line_is_refused()
+        {
+            string folder = TempFolder();
+            try
+            {
+                string path = Path.Combine(folder, "season.txt");
+                File.WriteAllText(path, "jackpot\t83500\r\n");
+                bool refused = false;
+                try { Season.Load(path); } catch (FormatException) { refused = true; }
+                True(refused, "refused"); Same("jackpot\t83500\r\n", File.ReadAllText(path), "kept");
+            }
+            finally { Directory.Delete(folder, true); }
+        }
+
         public static void Results_decide_prizes_and_who_can_return()
         {
             Func<int, bool, int, bool, ContestantResult> result = (past, champion, outIn, won) =>
                 new ContestantResult(new Contestant("X", 1, past, champion) { EliminatedInRound = outIn }, won);
             True(result(0, false, 1, false).CanReturn, "first appearance"); True(result(1, false, 2, false).CanReturn, "second");
-            False(result(2, false, 1, false).CanReturn, "third"); True(result(2, false, 1, false).WinsBluRay, "third wins a Blu-ray");
-            False(result(0, false, 1, false).WinsBluRay, "no prize yet");
+            False(result(2, false, 1, false).CanReturn, "third"); Same(1000, result(2, false, 1, false).Prize, "third wins 1,000 yen");
+            Same(0, result(0, false, 1, false).Prize, "no prize yet");
             False(result(1, true, 1, false).CanReturn, "defeated champion");
-            False(result(0, false, 0, false).CanReturn, "bracket finalist"); True(result(0, false, 0, false).WinsBluRay, "bracket finalist prize");
+            False(result(0, false, 0, false).CanReturn, "bracket finalist"); Same(2000, result(0, false, 0, false).Prize, "bracket finalist prize");
             True(result(2, false, 0, true).CanReturn, "the winner returns as champion");
         }
 
@@ -825,7 +858,7 @@ namespace OtakuJetSet.Tests
         public static void Last_appearance_stays_the_last_unless_they_win()
         {
             False(Played("X", 1, 1, false, true).CanReturn, "still not allowed to return");
-            False(Played("X", 1, 1, false, true).WinsBluRay && Played("X", 0, 1).WinsBluRay, "a first appearance has no prize");
+            Same(0, Played("X", 1, 1, false, true).Prize + Played("X", 0, 1).Prize, "a first appearance has no prize");
             True(Played("X", 1, 0, true, true).CanReturn, "the champion returns");
         }
 
@@ -1131,6 +1164,12 @@ namespace OtakuJetSet.Tests
                     }
                     Same(1, s.Results().Count(r => r.IsWinner), "one winner");
                     Same(3, s.Results().Count(r => r.ReachedBracketFinal), "three bracket finalists");
+                    Same(2, s.Results().Count(r => r.Prize == Rules.BracketFinalistPrize), "two finalists win 2,000 yen");
+                    ContestantResult won = s.Results().Single(r => r.IsWinner);
+                    True(won.Prize == 0 && won.ScoreCash == s.Winner.Money && won.Winnings == s.Winner.PreviousWinnings + s.Winner.Money, "the winner wins the money");
+                    Same(Rules.StartingJackpot + s.FinalLoser.Money, s.JackpotAfter, "the loser's money goes into the jackpot");
+                    Same(s.Winner.IsChampion ? 0 : 1, s.ChampionsAfter, "champions crowned");
+                    Same(1, s.Results().Count(r => r.Finish == Finish.LostGrandFinal && r.Contestant == s.FinalLoser), "one Grand Final loser");
                 }
                 catch (Exception error) { throw new Exception("seed " + seed + ": " + error.Message, error); }
             }
@@ -1271,6 +1310,664 @@ namespace OtakuJetSet.Tests
             True(QuestionSet.AllLanguages.All(l => final.UsesOf(l) >= 0 && final.UsesOf(l) <= 3), "language uses");
             True(final.Players.All(c => final.ScoreOf(c) >= 0 && final.ScoreOf(c) <= final.PointsToWin), "final score");
             if (final.Winner != null) True(final.ScoreOf(final.Winner) > final.ScoreOf(final.OpponentOf(final.Winner)), "the winner leads");
+        }
+        // ---- Cash prizes, champions, the jackpot and the tournament ----
+
+        private static QuestionSet sharedQuestions;
+
+        private static GameSession Show(FakeTime time, ShowKind kind = ShowKind.Regular, int jackpot = Rules.StartingJackpot, int crowned = 0,
+            int champion = -1, int wins = 0, int winnings = 0, int minutes = 60)
+        {
+            var people = Enumerable.Range(0, 5).Select(i => new Contestant("P" + (i + 1), i + 1, 0, i == champion, false, wins, winnings)).ToList();
+            return new GameSession(new ShowSetup
+            {
+                Contestants = people, Questions = sharedQuestions ?? (sharedQuestions = LoadedQuestions()), ShowMinutes = minutes,
+                Kind = kind, Jackpot = jackpot, ChampionsCrowned = crowned
+            }, time);
+        }
+
+        /// <summary>
+        /// A finished show: P1 and P2 go out in rounds 1 and 2, P5 loses the Lower Bracket Final, and P4 (the Upper
+        /// Bracket winner) plays P3 in the Grand Final. Without money, P1, P2 and P3 have earned 250, 500 and 1,000 yen.
+        /// </summary>
+        private static GameSession Ended(ShowKind kind = ShowKind.Regular, int jackpot = Rules.StartingJackpot, int crowned = 0,
+            int champion = -1, int wins = 0, int winnings = 0, int winner = 3, int[] money = null)
+        {
+            Clock = new FakeTime();
+            GameSession s = Show(Clock, kind, jackpot, crowned, champion, wins, winnings);
+            s.StartFirstRound();
+            for (int i = 0; i < 3; i++) PlayRound(s, s.Contestants[i]);
+            for (int i = 0; money != null && i < 5; i++) True(s.Do("set-money", i, money[i]), "money");
+            True(s.Do("start-upper", 3), "upper");
+            WinBracket(s, s.Contestants[3]); WinBracket(s, s.Contestants[2]);
+            True(s.Do("finish-convention") && s.Do("order", 0) && s.Do("languages", 0, 1, 2), "choices");
+            True(s.Do("set-winner", winner) && s.Do("crown"), "crown");
+            return s;
+        }
+
+        private static ContestantResult Result(Finish finish, int money = 0, int past = 0, int wins = 0, int winnings = 0,
+            ShowKind kind = ShowKind.Regular, int jackpot = 0, int outIn = 1, string name = "X")
+        {
+            return new ContestantResult(new Contestant(name, 1, past, wins > 0, false, wins, winnings)
+            {
+                Money = money, EliminatedInRound = finish == Finish.OutInTheRed ? outIn : 0
+            }, finish, kind, jackpot);
+        }
+
+        private static void Has(string text, params string[] parts)
+        {
+            foreach (string part in parts) True(text.Contains(part), "\"" + part + "\" is missing in: " + text);
+        }
+
+        public static void Bracket_finalists_who_lose_win_2000_yen_and_the_winner_wins_the_money()
+        {
+            foreach (Finish finish in new[] { Finish.LostLowerBracket, Finish.LostGrandFinal })
+            {
+                ContestantResult lost = Result(finish, 3000);
+                True(lost.Prize == 2000 && lost.Cash == 2000 && lost.ScoreCash == 0 && lost.Donation == 0, finish + " pays 2,000 yen only");
+                False(lost.CanReturn || lost.StaysChampion || lost.LeavesAsChampion, finish + " is a last appearance");
+                Has(lost.Describe(), "¥2,000", "last appearance");
+            }
+            ContestantResult won = Result(Finish.Won, 3000);
+            True(won.Prize == 0 && won.ScoreCash == 3000 && won.Cash == 3000, "the winner wins the money and nothing extra");
+            Has(won.Describe(), "¥3,000"); False(won.Describe().Contains("¥2,000"), "no finalist prize for the winner");
+        }
+
+        public static void Third_show_pays_1000_yen_to_a_challenger_out_in_round_1_or_2()
+        {
+            foreach (int round in new[] { 1, 2 })
+            {
+                ContestantResult third = Result(Finish.OutInTheRed, 750, 2, outIn: round);
+                True(third.Prize == 1000 && third.Cash == 1000 && !third.CanReturn, "round " + round);
+                Has(third.Describe(), "¥1,000", "three times");
+                ContestantResult second = Result(Finish.OutInTheRed, 750, 1, outIn: round);
+                True(second.Prize == 0 && second.Cash == 0 && second.CanReturn, "nothing before the third show");
+                False(second.Describe().Contains("¥"), "no amount: " + second.Describe());
+            }
+            foreach (Finish finish in new[] { Finish.LostLowerBracket, Finish.LostGrandFinal })
+            {
+                ContestantResult finalist = Result(finish, 750, 2);
+                Same(2000, finalist.Cash, "a third-show bracket finalist wins the 2,000 yen only");
+                False(finalist.Describe().Contains("¥1,000"), "not both prizes");
+            }
+        }
+
+        public static void First_win_makes_a_champion_who_wins_the_money()
+        {
+            ContestantResult first = Result(Finish.Won, 2750, 2);
+            True(first.Wins == 1 && first.Winnings == 2750 && first.Cash == 2750, "one win");
+            True(first.StaysChampion && first.CanReturn && !first.Retires && !first.LeavesAsChampion && !first.RaisedToMinimum, "stays champion");
+            Has(first.Describe(), "New champion", "¥2,750");
+            ContestantResult second = Result(Finish.Won, 1000, 1, 1, 2750);
+            True(second.Wins == 2 && second.Winnings == 3750 && second.ScoreCash == 1000 && second.StaysChampion, "second win");
+            Has(second.Describe(), "Keeps the championship", "¥1,000", "¥3,750 in 2 wins");
+            ContestantResult fourth = Result(Finish.Won, 0, 3, 3, 9000);
+            True(fourth.Wins == 4 && fourth.StaysChampion && !fourth.Retires, "four wins are not the cap");
+        }
+
+        public static void Fifth_win_retires_the_champion_undefeated()
+        {
+            ContestantResult fifth = Result(Finish.Won, 4000, 4, 4, 20000);
+            True(fifth.Wins == 5 && fifth.Winnings == 24000 && fifth.Cash == 24000 && fifth.ScoreCash == 4000, "five wins");
+            True(fifth.Retires && fifth.LeavesAsChampion, "retires");
+            False(fifth.StaysChampion || fifth.CanReturn || fifth.RaisedToMinimum, "not champion on record and cannot return");
+            Has(fifth.Describe(), "Retires undefeated after 5 wins", "¥4,000", "Leaves with ¥24,000 from 5 wins");
+            ContestantResult poor = Result(Finish.Won, 250, 4, 4, 1000);
+            True(poor.Retires && poor.RaisedToMinimum && poor.Cash == 5000 && poor.Winnings == 1250, "the minimum is paid to a retiring champion too");
+            Has(poor.Describe(), "¥5,000", "¥1,250 from 5 wins");
+        }
+
+        public static void Defeated_champion_keeps_the_winnings_with_a_minimum_of_5000_yen()
+        {
+            ContestantResult early = Result(Finish.OutInTheRed, 900, 2, 2, 12000);
+            True(early.Prize == 0 && early.Cash == 12000 && early.Wins == 2 && early.Winnings == 12000, "keeps the winnings, without the 1,000 yen");
+            True(early.LeavesAsChampion && !early.CanReturn && !early.StaysChampion && !early.Retires && !early.RaisedToMinimum, "leaves");
+            Has(early.Describe(), "Defeated champion", "Keeps ¥12,000 from 2 wins"); False(early.Describe().Contains("¥900"), "this show's money is not kept");
+
+            ContestantResult poor = Result(Finish.OutInTheRed, 0, 1, 1, 1500);
+            True(poor.RaisedToMinimum && poor.Cash == 5000 && poor.Winnings == 1500, "the minimum");
+            Has(poor.Describe(), "¥5,000", "¥1,500 from 1 win");
+            ContestantResult exact = Result(Finish.OutInTheRed, 0, 1, 1, 5000);
+            True(!exact.RaisedToMinimum && exact.Cash == 5000, "exactly the minimum");
+
+            foreach (Finish finish in new[] { Finish.LostLowerBracket, Finish.LostGrandFinal })
+            {
+                ContestantResult finalist = Result(finish, 900, 1, 1, 8000);
+                True(finalist.Prize == 2000 && finalist.Cash == 10000 && finalist.Winnings == 8000, "the 2,000 yen on top after " + finish);
+                Has(finalist.Describe(), "reached the bracket finals", "¥8,000 from 1 win", "Wins ¥2,000");
+                Same(7000, Result(finish, 0, 1, 1, 0).Cash, "on top of the minimum too");
+            }
+        }
+
+        public static void Cash_over_50000_yen_is_named_as_a_donation()
+        {
+            ContestantResult over = Result(Finish.Won, 6000, 3, 3, 47000);
+            True(over.Winnings == 53000 && over.Cash == 53000 && over.Donation == 3000, "3,000 yen over");
+            Has(over.Describe(), "¥53,000", "¥3,000 over ¥50,000", "501(c)(3)");
+            ContestantResult exact = Result(Finish.Won, 3000, 3, 3, 47000);
+            Same(0, exact.Donation, "exactly the limit"); False(exact.Describe().Contains("501"), "no donation named");
+            ContestantResult defeated = Result(Finish.LostLowerBracket, 0, 2, 2, 49500);
+            True(defeated.Cash == 51500 && defeated.Donation == 1500, "the finalist prize counts as cash");
+            Has(defeated.Describe(), "¥1,500 over ¥50,000");
+            ContestantResult retired = Result(Finish.Won, 10000, 4, 4, 60000);
+            True(retired.Retires && retired.Donation == 20000, "a retiring champion");
+            Same(0, Result(Finish.Won, 9000, kind: ShowKind.Championship, jackpot: 90000).Donation, "not in the Tournament of Champions");
+        }
+
+        public static void Tournament_shows_pay_by_their_own_table()
+        {
+            foreach (int round in new[] { 1, 2 })
+            {
+                Same(1000, Result(Finish.OutInTheRed, kind: ShowKind.Semifinal, outIn: round).Cash, "semifinal round " + round);
+                Same(2500, Result(Finish.OutInTheRed, 700, kind: ShowKind.Championship, outIn: round).Cash, "championship round " + round);
+            }
+            Same(1500, Result(Finish.LostLowerBracket, kind: ShowKind.Semifinal).Cash, "semifinal Lower Bracket loser");
+            Same(2000, Result(Finish.LostGrandFinal, kind: ShowKind.Semifinal).Cash, "semifinal Grand Final loser");
+            ContestantResult through = Result(Finish.Won, 0, 2, kind: ShowKind.Semifinal, jackpot: 80000);
+            True(through.Cash == 0 && through.IsWinner && through.Wins == 0, "the semifinal winner wins a place in the championship");
+            Has(through.Describe(), "goes to the championship"); False(through.Describe().Contains("¥"), "no cash named");
+            Has(Result(Finish.OutInTheRed, kind: ShowKind.Semifinal, outIn: 2).Describe(), "round 2", "¥1,000");
+            Has(Result(Finish.LostLowerBracket, kind: ShowKind.Semifinal).Describe(), "Lower Bracket Final", "¥1,500");
+            Has(Result(Finish.LostGrandFinal, kind: ShowKind.Semifinal).Describe(), "Grand Final", "¥2,000");
+
+            ContestantResult lower = Result(Finish.LostLowerBracket, 700, kind: ShowKind.Championship);
+            True(lower.Cash == 5000 && lower.ScoreCash == 0, "championship Lower Bracket loser"); Has(lower.Describe(), "¥5,000");
+            ContestantResult loser = Result(Finish.LostGrandFinal, 700, kind: ShowKind.Championship, jackpot: 61000);
+            True(loser.Prize == 5000 && loser.ScoreCash == 700 && loser.Cash == 5700, "championship Grand Final loser");
+            Has(loser.Describe(), "¥5,000", "¥700", "¥5,700");
+            ContestantResult winner = Result(Finish.Won, 1200, kind: ShowKind.Championship, jackpot: 61000);
+            True(winner.Prize == 61000 && winner.ScoreCash == 1200 && winner.Cash == 62200, "championship winner");
+            Has(winner.Describe(), "Jet Set Jackpot of ¥61,000", "¥1,200", "¥62,200");
+
+            foreach (ShowKind kind in new[] { ShowKind.Semifinal, ShowKind.Championship })
+                foreach (Finish finish in new[] { Finish.OutInTheRed, Finish.LostLowerBracket, Finish.LostGrandFinal, Finish.Won })
+                {
+                    ContestantResult r = Result(finish, 500, 2, kind: kind, jackpot: 60000);
+                    False(r.CanReturn || r.StaysChampion || r.Retires || r.LeavesAsChampion || r.Donation != 0, "nobody plays on after a " + kind);
+                }
+        }
+
+        public static void Results_tell_the_Lower_Bracket_loser_from_the_Grand_Final_loser()
+        {
+            Same(null, ToFinal().FinalLoser, "nobody has lost the Grand Final before the winner is crowned");
+            GameSession s = Ended(winner: 2, money: new[] { 250, 500, 1000, 3000, 700 });
+            IList<ContestantResult> results = s.Results();
+            Same("OutInTheRed OutInTheRed Won LostGrandFinal LostLowerBracket", string.Join(" ", results.Select(r => r.Finish)), "finishes");
+            Same("0 0 1000 2000 2000", string.Join(" ", results.Select(r => r.Cash)), "cash");
+            Same(s.Contestants[3], s.FinalLoser, "the Upper Bracket winner lost");
+            True(s.LowerLoser == s.Contestants[4] && s.Winner == s.Contestants[2], "the others");
+            Same("P3", Ended(winner: 3).FinalLoser.Name, "the Lower Bracket winner lost");
+        }
+
+        public static void Jackpot_takes_the_Grand_Final_losers_money_and_counts_new_champions()
+        {
+            GameSession s = Ended(jackpot: 52000, crowned: 7, money: new[] { 250, 500, 1000, 4000, 700 });
+            True(s.JackpotAfter == 53000 && s.ChampionsAfter == 8 && !s.JackpotIsFrozen, "a new champion: only the loser's money is added");
+            Has(string.Join("\n", s.JackpotNotes()), "¥1,000 from P3", "now ¥53,000", "8 of 25 champions");
+            Same(2, s.JackpotNotes().Count, "not frozen yet");
+
+            s = Ended(jackpot: 52000, crowned: 7, champion: 3, wins: 2, winnings: 5000);
+            True(s.JackpotAfter == 53000 && s.ChampionsAfter == 7, "a champion who wins again is not counted again");
+            s = Ended(jackpot: 52000, crowned: 7, champion: 3, wins: 2, winnings: 5000, winner: 2, money: new[] { 0, 0, 1000, 3000, 0 });
+            True(s.JackpotAfter == 55000 && s.ChampionsAfter == 8, "a champion who loses the Grand Final");
+
+            s = Ended(jackpot: 80000, crowned: 24);
+            True(s.JackpotAfter == 81000 && s.ChampionsAfter == 25, "the show that crowns the 25th champion still adds");
+            Has(s.JackpotNotes().Last(), "frozen", "semifinals"); Has(s.JackpotNotes()[1], "25 of 25");
+
+            s = Ended(jackpot: 81000, crowned: 25);
+            True(s.JackpotIsFrozen && s.JackpotAfter == 81000, "frozen from 25 champions");
+            Has(s.JackpotNotes()[0], "frozen at ¥81,000");
+
+            Same(0, ToFinal().JackpotNotes().Count, "nothing to say before the winner is crowned");
+        }
+
+        public static void Tournament_shows_leave_the_jackpot_and_the_champions_alone()
+        {
+            GameSession s = Ended(ShowKind.Semifinal, 81000, 25);
+            True(s.JackpotAfter == 81000 && s.ChampionsAfter == 25 && s.JackpotIsFrozen && s.JackpotNotes().Count == 0, "semifinal");
+            s = Ended(ShowKind.Championship, 81000, 25);
+            True(s.JackpotAfter == 81000 && s.ChampionsAfter == 25, "championship");
+            Has(s.JackpotNotes().Single(), "¥81,000", "P4");
+        }
+
+        // ---- season.txt ----
+
+        public static void Season_starts_new_and_adds_each_show_once()
+        {
+            string folder = TempFolder();
+            try
+            {
+                string path = Path.Combine(folder, "sub", "season.txt");
+                Season season = Season.Load(path);
+                True(season.Jackpot == 50000 && season.Champions == 0 && !season.IsFrozen && !season.IsUnread, "a new season");
+                False(File.Exists(path), "reading writes nothing");
+                season.Record(ToFinal()); False(File.Exists(path), "an unfinished show is not recorded");
+
+                GameSession first = Ended();
+                season.Record(first);
+                True(season.Jackpot == 51000 && season.Champions == 1, "first show");
+                season.Record(first); Season.Load(path).Record(first);
+                True(season.Jackpot == 51000 && season.Champions == 1, "not twice");
+                Same("jackpot\t51000\r\nchampions\t1\r\n", File.ReadAllText(path), "the file");
+
+                GameSession second = Ended(jackpot: 51000, crowned: 1, champion: 3, wins: 1);
+                Season.Load(path).Record(second); Season.Load(path).Record(second);
+                season = Season.Load(path);
+                True(season.Jackpot == 52000 && season.Champions == 1, "read back after the second show");
+                Has(season.Describe(), "¥52,000", "1 of 25");
+            }
+            finally { Directory.Delete(folder, true); }
+        }
+
+        public static void Season_is_not_changed_by_a_tournament_show()
+        {
+            string folder = TempFolder();
+            try
+            {
+                string path = Path.Combine(folder, "season.txt");
+                Season.Load(path).Record(Ended(ShowKind.Semifinal, 50000, 0));
+                False(File.Exists(path), "no file for a semifinal");
+                const string text = "champions\t25\r\njackpot\t75000\r\n";
+                File.WriteAllText(path, text);
+                Season season = Season.Load(path);
+                True(season.Jackpot == 75000 && season.Champions == 25 && season.IsFrozen, "frozen");
+                Has(season.Describe(), "¥75,000", "frozen");
+                season.Record(Ended(ShowKind.Semifinal, 75000, 25)); season.Record(Ended(ShowKind.Championship, 75000, 25));
+                Same(text, File.ReadAllText(path), "untouched");
+                True(season.Jackpot == 75000 && season.Champions == 25, "unchanged");
+            }
+            finally { Directory.Delete(folder, true); }
+        }
+
+        public static void Season_file_that_is_damaged_is_refused_and_kept()
+        {
+            string folder = TempFolder();
+            try
+            {
+                string path = Path.Combine(folder, "season.txt");
+                GameSession show = Ended();
+                foreach (string text in new[] { "jackpot\tlots\r\nchampions\t3\r\n", "jackpot\t-5\r\n", "jackpot 51000\r\n", "prize\t5\r\n" })
+                {
+                    File.WriteAllText(path, text);
+                    bool refused = false;
+                    try { Season.Load(path); } catch (FormatException) { refused = true; }
+                    True(refused, "not read: " + text);
+                    Season unread = Season.Unread(path);
+                    True(unread.IsUnread && unread.Jackpot == 50000 && unread.Champions == 0, "the numbers of a new season");
+                    refused = false;
+                    try { unread.Record(show); } catch (FormatException) { refused = true; }
+                    True(refused, "not recorded: " + text);
+                    Same(text, File.ReadAllText(path), "not overwritten");
+                }
+            }
+            finally { Directory.Delete(folder, true); }
+        }
+
+        // ---- contestants.txt with wins and winnings ----
+
+        public static void History_keeps_wins_and_winnings_in_six_columns()
+        {
+            string folder = TempFolder();
+            try
+            {
+                string path = Path.Combine(folder, "contestants.txt");
+                ContestantHistory.Load(path).Record(new[] { Result(Finish.Won, 3000, name: "Ann"), Result(Finish.OutInTheRed, 500, name: "Bob") });
+                Has(File.ReadAllText(path), "Ann\t1\tyes\tyes\t1\t3000\r\n", "Bob\t1\tyes\tno\t0\t0\r\n");
+                HistoryEntry ann = ContestantHistory.Load(path).Find("Ann");
+                True(ann.Wins == 1 && ann.Winnings == 3000 && ann.IsChampion && ann.CanReturn, "read back");
+                ContestantHistory.Load(path).Record(new[] { Result(Finish.Won, 2000, 1, 1, 3000, name: "Ann"), Result(Finish.OutInTheRed, 0, 1, name: "Bob") });
+                ContestantHistory history = ContestantHistory.Load(path);
+                ann = history.Find("Ann");
+                True(ann.Wins == 2 && ann.Winnings == 5000 && ann.AverageWinnings == 2500 && ann.Appearances == 2, "second win");
+                True(history.Find("Bob").Wins == 0 && history.Find("Bob").AverageWinnings == 0, "no wins");
+                Same(0, history.DamagedLines.Count, "nothing damaged");
+            }
+            finally { Directory.Delete(folder, true); }
+        }
+
+        public static void History_reads_the_four_columns_of_earlier_versions()
+        {
+            string folder = TempFolder();
+            try
+            {
+                string path = Path.Combine(folder, "contestants.txt");
+                File.WriteAllText(path, "Ann\t2\tyes\tyes\r\nBob\t3\tno\tno\r\nCy\t1\tyes\tno\t1\r\n");
+                ContestantHistory history = ContestantHistory.Load(path);
+                Same("Cy\t1\tyes\tno\t1", history.DamagedLines.Single(), "five columns are damaged");
+                HistoryEntry ann = history.Find("Ann");
+                True(ann.IsChampion && ann.CanReturn && ann.Appearances == 2 && ann.Wins == 0 && ann.Winnings == 0, "old champion");
+                True(!history.MayPlay("Bob") && history.MayPlay("Ann"), "who may play");
+                // The setup screen makes her a champion with one win.
+                history.Record(new[] { new ContestantResult(new Contestant("Ann", 1, 2, true) { Money = 2000 }, true) });
+                Has(File.ReadAllText(path), "Ann\t3\tyes\tyes\t2\t2000\r\n", "Bob\t3\tno\tno\t0\t0\r\n", "Cy\t1\tyes\tno\t1\r\n");
+            }
+            finally { Directory.Delete(folder, true); }
+        }
+
+        public static void History_retires_a_champion_after_the_fifth_win()
+        {
+            string folder = TempFolder();
+            try
+            {
+                string path = Path.Combine(folder, "contestants.txt");
+                File.WriteAllText(path, "Ann\t4\tyes\tyes\t4\t20000\r\n");
+                ContestantHistory.Load(path).Record(new[] { Result(Finish.Won, 4000, 4, 4, 20000, name: "Ann"), Result(Finish.LostGrandFinal, 0, name: "Bob") });
+                ContestantHistory history = ContestantHistory.Load(path);
+                HistoryEntry ann = history.Find("Ann");
+                True(!ann.IsChampion && !ann.CanReturn && ann.Wins == 5 && ann.Winnings == 24000 && ann.Appearances == 5, "retired");
+                False(history.MayPlay("Ann") || history.MayPlay("Bob"), "neither returns");
+                Has(File.ReadAllText(path), "Ann\t5\tno\tno\t5\t24000\r\n");
+            }
+            finally { Directory.Delete(folder, true); }
+        }
+
+        public static void History_keeps_the_wins_of_a_defeated_champion()
+        {
+            string folder = TempFolder();
+            try
+            {
+                string path = Path.Combine(folder, "contestants.txt");
+                File.WriteAllText(path, "Ann\t2\tyes\tyes\t2\t9000\r\n");
+                ContestantHistory.Load(path).Record(new[] { Result(Finish.OutInTheRed, 750, 2, 2, 9000, name: "Ann"), Result(Finish.Won, 1000, name: "Bob") });
+                ContestantHistory.Load(path).Record(new[] { Result(Finish.Won, 500, 1, 1, 1000, name: "Bob"), Result(Finish.OutInTheRed, name: "Cy") });
+                ContestantHistory history = ContestantHistory.Load(path);
+                HistoryEntry ann = history.Find("Ann"), bob = history.Find("Bob");
+                True(!ann.IsChampion && !ann.CanReturn && ann.Wins == 2 && ann.Winnings == 9000 && ann.Appearances == 3, "defeated champion");
+                True(bob.IsChampion && bob.Wins == 2 && bob.Winnings == 1500, "new champion");
+                Same("Ann Bob", string.Join(" ", history.Champions().Select(c => c.Name)), "both are seeded");
+            }
+            finally { Directory.Delete(folder, true); }
+        }
+
+        public static void Champions_are_seeded_by_average_game_winnings()
+        {
+            string folder = TempFolder();
+            try
+            {
+                string path = Path.Combine(folder, "contestants.txt");
+                File.WriteAllText(path, "Eve\t1\tno\tno\t1\t4500\r\nAnn\t3\tno\tno\t2\t9000\r\nDee\t2\tyes\tno\t0\t0\r\n" +
+                    "Bob\t6\tno\tno\t5\t30000\r\nCy\t1\tyes\tyes\t1\t4500\r\nFay\t1\tno\tno\t1\t0\r\n");
+                IList<HistoryEntry> seeds = ContestantHistory.Load(path).Champions();
+                Same("Bob Ann Cy Eve Fay", string.Join(" ", seeds.Select(c => c.Name)), "average, then wins, then name");
+                Same("6000 4500 4500 4500 0", string.Join(" ", seeds.Select(c => c.AverageWinnings)), "averages");
+            }
+            finally { Directory.Delete(folder, true); }
+        }
+
+        // ---- The Tournament of Champions ----
+
+        public static void Semifinal_keeps_no_money()
+        {
+            Clock = new FakeTime();
+            GameSession s = Show(Clock, ShowKind.Semifinal);
+            False(s.Setup.KeepsMoney, "setup");
+            s.StartFirstRound();
+            for (int number = 1; number <= 3; number++)
+            {
+                InTheRedRound round = s.Red;
+                False(round.KeepsMoney, "round " + number);
+                True(round.Announce(), "announce");
+                Clock.Add(2);
+                True(round.CurrentValue == 0 && round.AnnouncedValue == 0 && round.ValueAtStake == 0, "no value in round " + number);
+                round.PlayQuestion(); round.Answer(round.Question.CorrectIndex);
+                True(round.WasCorrect.Value, "correct");
+                False(s.OverrideMoney(s.Contestants[4], 500) || s.Do("set-money", 4, 500), "money cannot be overridden");
+                PlayRound(s, s.Contestants[number - 1]);
+            }
+            Same(0, s.Contestants.Sum(c => c.Money), "nobody has money");
+            Same(null, s.UpperBracketFirst, "nobody has the most money");
+            False(s.StartUpperBracket(), "needs the coin toss");
+            HostStep step = new ShowDirector(s).CurrentStep();
+            Has(step.Prompt, "toss a coin"); False(step.Prompt.Contains("¥"), "no amounts: " + step.Prompt);
+            Same(3, step.Options.Count, "two players and the toss by the program");
+            True(s.StartUpperBracket(s.Contestants[4]) && s.Bracket.NextController == s.Contestants[4], "the toss winner goes first");
+        }
+
+        public static void Semifinal_pays_its_prizes_and_names_a_semifinal_winner()
+        {
+            GameSession s = Ended(ShowKind.Semifinal, 70000, 25);
+            Same("1000 1000 2000 0 1500", string.Join(" ", s.Results().Select(r => r.Cash)), "prizes");
+            Same(0, s.Contestants.Sum(c => c.Money), "no money");
+            HostStep step = new ShowDirector(s).CurrentStep();
+            Has(step.Title, "Semifinal winner: P4");
+            Has(step.Details, "P4: Wins the semifinal and goes to the championship.", "P5: Lost the Lower Bracket Final. Wins ¥1,500.");
+        }
+
+        public static void Championship_keeps_money_and_pays_the_jackpot_and_the_scores()
+        {
+            GameSession s = Ended(ShowKind.Championship, 70000, 25);
+            Same("250 500 1000 0 0", string.Join(" ", s.Contestants.Select(c => c.Money)), "money is earned");
+            Same("2500 2500 6000 70000 5000", string.Join(" ", s.Results().Select(r => r.Cash)), "prizes");
+            s = Ended(ShowKind.Championship, 70000, 25, winner: 2, money: new[] { 250, 500, 1000, 3000, 700 });
+            Same("2500 2500 71000 8000 5000", string.Join(" ", s.Results().Select(r => r.Cash)), "the winner wins the jackpot and their score");
+            Has(new ShowDirector(s).CurrentStep().Title, "Tournament of Champions winner: P3");
+
+            s = Show(new FakeTime(), ShowKind.Championship); s.Do("first-round"); s.Do("announce");
+            Same(250, s.Red.AnnouncedValue, "questions have their value");
+            True(s.Do("set-money", 0, 500) && s.Contestants[0].Money == 500, "money can be corrected");
+        }
+
+        public static void Tournament_show_with_a_champion_is_refused()
+        {
+            foreach (ShowKind kind in new[] { ShowKind.Semifinal, ShowKind.Championship })
+            {
+                bool refused = false;
+                try { Show(new FakeTime(), kind, champion: 2, wins: 3); } catch (ArgumentException) { refused = true; }
+                True(refused, kind + " with a champion");
+                Show(new FakeTime(), kind);
+            }
+            Show(new FakeTime(), champion: 2, wins: 3);
+            foreach (bool jackpot in new[] { true, false })
+            {
+                bool refused = false;
+                try { Show(new FakeTime(), jackpot: jackpot ? -1 : 0, crowned: jackpot ? 0 : -1); } catch (ArgumentException) { refused = true; }
+                True(refused, "negative " + (jackpot ? "jackpot" : "champions"));
+            }
+        }
+
+        public static void Results_file_has_the_jackpot_but_no_money_for_a_semifinal()
+        {
+            string folder = TempFolder();
+            try
+            {
+                GameSession s = Ended(jackpot: 52000, crowned: 7);
+                string text = File.ReadAllText(ResultsFile.Write(folder, s, new DateTime(2026, 1, 2, 3, 4, 5), new string[0]));
+                Has(text, "Champion: P4", "The Jet Set Jackpot", "¥1,000 from P3", "now ¥53,000", "8 of 25", "Money at the end of the game", "P3: ¥1,000");
+                s = Ended(ShowKind.Semifinal, 52000, 25);
+                text = File.ReadAllText(ResultsFile.Write(folder, s, new DateTime(2026, 1, 2, 3, 4, 6), new string[0]));
+                Has(text, "Semifinal winner: P4", "P3: Lost the Grand Final. Wins ¥2,000.");
+                False(text.Contains("Money at the end") || text.Contains("Jet Set Jackpot") || text.Contains("¥0"), "no money and no jackpot: " + text);
+                s = Ended(ShowKind.Championship, 52000, 25);
+                text = File.ReadAllText(ResultsFile.Write(folder, s, new DateTime(2026, 1, 2, 3, 4, 7), new string[0]));
+                Has(text, "Tournament of Champions winner: P4", "The Jet Set Jackpot of ¥52,000 goes to P4.", "the two Grand Final players win theirs");
+            }
+            finally { Directory.Delete(folder, true); }
+        }
+
+        // ---- The host's words ----
+
+        public static void Play_or_pass_prompt_gives_the_value_and_the_topic()
+        {
+            var questions = new QuestionSet();
+            foreach (QuestionSlot slot in LoadedQuestions().Slots)
+                questions.Slots.First(q => q.FileName == slot.FileName).Question = slot.Kind != QuestionKind.InTheRed ? slot.Question
+                    : new Question("Topic " + slot.FileName, slot.Question.Text, slot.Question.Choices, slot.Question.CorrectIndex, slot.Question.Clue);
+            var time = new FakeTime();
+            GameSession s = new GameSession(new ShowSetup { Contestants = Five(), Questions = questions }, time);
+            var director = new ShowDirector(s);
+            s.Do("first-round");
+            Has(director.CurrentStep().Main.Text, "¥250", "P1");
+            s.Do("announce"); s.Do("play"); s.Do("answer", s.Red.Question.CorrectIndex);
+            time.Add(31); s.Do("announce");
+            string prompt = director.CurrentStep().Prompt;
+            Has(prompt, "P2", "Topic R1-Q02.txt", "¥500", "play or pass");
+            True(prompt.IndexOf("¥500") < prompt.IndexOf("play or pass") && prompt.IndexOf("Topic R1") < prompt.IndexOf("play or pass"), "before the decision: " + prompt);
+            Same(5, director.CurrentStep().Options.Count, "play, or pass to one of four");
+        }
+
+        public static void Semifinal_rounds_never_mention_yen()
+        {
+            int decisions = 0;
+            for (int seed = 0; seed < 20; seed++)
+            {
+                var time = new FakeTime(); var random = new Random(seed);
+                GameSession s = Show(time, ShowKind.Semifinal);
+                var director = new ShowDirector(s); var log = new List<string>();
+                s.Logged += log.Add;
+                while (s.Phase == ShowPhase.Opening || s.Phase == ShowPhase.InTheRed)
+                {
+                    HostStep step = director.CurrentStep();
+                    string text = step.Title + "|" + step.Prompt + "|" + step.Details + "|" + (step.Main == null ? "" : step.Main.Text) + "|" +
+                        string.Join("|", step.Options.Select(o => o.Text));
+                    False(text.Contains("¥"), "seed " + seed + ": " + text);
+                    if (s.Red != null && s.Red.State == RedState.Deciding) { decisions++; Has(step.Prompt, s.Red.Question.Topic, "play or pass"); }
+                    RandomStep(s, director, random, time);
+                    time.Add(random.NextDouble() * 2);
+                }
+                False(log.Any(line => line.Contains("¥")), "seed " + seed + ": " + log.FirstOrDefault(line => line.Contains("¥")));
+            }
+            True(decisions > 100, "the play or pass prompt was seen");
+        }
+
+        // ---- Tournament shows and champions in a show that was cut off ----
+
+        public static void Cut_off_semifinal_is_rebuilt_as_a_semifinal()
+        {
+            string folder = TempFolder();
+            try
+            {
+                string path = Path.Combine(folder, "show.txt");
+                foreach (int seed in new[] { 1, 2, 3 })
+                {
+                    var time = new FakeTime(); var random = new Random(seed);
+                    GameSession s = Show(time, ShowKind.Semifinal, 61250, 25);
+                    using (ShowJournal journal = ShowJournal.Start(path, s.Setup))
+                    {
+                        journal.Follow(s);
+                        var director = new ShowDirector(s);
+                        for (int steps = seed * 150; steps > 0 && s.Phase != ShowPhase.Finished; steps--) { RandomStep(s, director, random, time); time.Add(1); }
+                        s.Do("set-show-clock", 2000);
+                        if (s.Stage != null) s.Do("pause");
+                    }
+                    SavedShow saved = ShowJournal.Read(path);
+                    True(saved.Setup.Kind == ShowKind.Semifinal && saved.Setup.Jackpot == 61250 && saved.Setup.ChampionsCrowned == 25, "kind, jackpot and champions");
+                    ShowJournal continued;
+                    GameSession again = saved.Resume(DateTime.UtcNow, out continued);
+                    using (continued)
+                    {
+                        Same(Picture(s), Picture(again), "seed " + seed);
+                        False(again.Setup.KeepsMoney || again.Do("set-money", 0, 100), "still no money");
+                        Same(0, again.Contestants.Sum(c => c.Money), "money");
+                        Same(string.Join("|", s.Results().Select(r => r.Describe())), string.Join("|", again.Results().Select(r => r.Describe())), "results");
+                    }
+                }
+            }
+            finally { Directory.Delete(folder, true); }
+        }
+
+        public static void Cut_off_show_keeps_the_champions_wins_and_the_jackpot()
+        {
+            string folder = TempFolder();
+            try
+            {
+                string path = Path.Combine(folder, "show.txt");
+                var time = new FakeTime(); var random = new Random(4);
+                GameSession s = Show(time, ShowKind.Regular, 53250, 9, 1, 3, 12500);
+                using (ShowJournal journal = ShowJournal.Start(path, s.Setup))
+                {
+                    journal.Follow(s);
+                    var director = new ShowDirector(s);
+                    while (s.Phase != ShowPhase.Finished) { RandomStep(s, director, random, time); time.Add(1); }
+                }
+                SavedShow saved = ShowJournal.Read(path);
+                True(saved.Setup.Kind == ShowKind.Regular && saved.Setup.Jackpot == 53250 && saved.Setup.ChampionsCrowned == 9, "kind, jackpot and champions");
+                Same("0/0 3/12500 0/0 0/0 0/0", string.Join(" ", saved.Setup.Contestants.Select(c => c.PreviousWins + "/" + c.PreviousWinnings)), "wins and winnings");
+                True(saved.Setup.Contestants[1].IsChampion && saved.Setup.Contestants.Count(c => c.IsChampion) == 1, "champion");
+                ShowJournal continued;
+                GameSession again = saved.Resume(DateTime.UtcNow, out continued);
+                using (continued)
+                {
+                    Same(Picture(s), Picture(again), "the show");
+                    Same(string.Join("|", s.Results().Select(r => r.Describe() + r.Wins + r.Winnings + r.Cash)),
+                        string.Join("|", again.Results().Select(r => r.Describe() + r.Wins + r.Winnings + r.Cash)), "results");
+                    True(again.JackpotAfter == s.JackpotAfter && again.ChampionsAfter == s.ChampionsAfter && again.FinalLoser.Name == s.FinalLoser.Name, "jackpot");
+                    Same(53250 + s.FinalLoser.Money, again.JackpotAfter, "from the saved jackpot");
+                }
+            }
+            finally { Directory.Delete(folder, true); }
+        }
+
+        public static void Show_saved_by_the_previous_version_resumes_as_a_regular_show()
+        {
+            string folder = TempFolder();
+            try
+            {
+                string path = Path.Combine(folder, "show.txt");
+                var time = new FakeTime();
+                GameSession s = Show(time, champion: 2);
+                using (ShowJournal journal = ShowJournal.Start(path, s.Setup))
+                {
+                    journal.Follow(s);
+                    s.Do("start-show"); s.Do("first-round"); s.Do("announce"); s.Do("play"); s.Do("answer", s.Red.Question.CorrectIndex);
+                    s.Do("pause");
+                }
+                // As version 4.2 wrote it: no kind, jackpot or champions, and five fields for a contestant.
+                string[] lines = File.ReadAllText(path).Split('\n');
+                string[] old = lines.Where(l => !l.StartsWith("kind\t") && !l.StartsWith("jackpot\t") && !l.StartsWith("champions\t"))
+                    .Select(l => l.StartsWith("contestant\t") ? string.Join("\t", l.Split('\t').Take(5)) : l).ToArray();
+                Same(lines.Length - 3, old.Length, "three lines are new");
+                File.WriteAllText(path, string.Join("\n", old));
+
+                SavedShow saved = ShowJournal.Read(path);
+                True(saved.Setup.Kind == ShowKind.Regular && saved.Setup.Jackpot == Rules.StartingJackpot && saved.Setup.ChampionsCrowned == 0, "a regular show of a new season");
+                Contestant champion = saved.Setup.Contestants[2];
+                True(champion.IsChampion && champion.PreviousWins == 1 && champion.PreviousWinnings == 0, "the champion has one win");
+                Same(0, saved.Setup.Contestants.Where(c => !c.IsChampion).Sum(c => c.PreviousWins), "nobody else has any");
+                ShowJournal continued;
+                GameSession again = saved.Resume(DateTime.UtcNow, out continued);
+                using (continued)
+                {
+                    Same(Picture(s), Picture(again), "the show");
+                    True(again.Setup.KeepsMoney && again.Contestants[0].Money == 250 && again.Do("set-money", 0, 300), "money as before");
+                }
+            }
+            finally { Directory.Delete(folder, true); }
+        }
+
+        // ---- Complete tournament shows through the host's buttons ----
+
+        public static void Random_tournament_shows_finish_within_the_rules_and_pay_by_the_table()
+        {
+            for (int seed = 0; seed < 600; seed++)
+            {
+                var random = new Random(seed); var time = new FakeTime();
+                ShowKind kind = seed % 2 == 0 ? ShowKind.Semifinal : ShowKind.Championship;
+                int jackpot = 50000 + 250 * random.Next(200);
+                GameSession s = Show(time, kind, jackpot, 25, minutes: random.Next(45, 61));
+                var director = new ShowDirector(s);
+                int steps = 0;
+                try
+                {
+                    while (s.Phase != ShowPhase.Finished)
+                    {
+                        if (++steps > 3000) throw new Exception("the show never ends");
+                        RandomStep(s, director, random, time);
+                        if (random.Next(50) == 0) Same(kind == ShowKind.Championship, s.Do("set-money", random.Next(5), 250 * random.Next(20)), "money correction");
+                        Check(s);
+                        if (kind == ShowKind.Semifinal) Same(0, s.Contestants.Sum(c => c.Money), "money in a semifinal");
+                        time.Add(random.NextDouble() * 2);
+                    }
+                    IList<ContestantResult> results = s.Results();
+                    Same("1 1 1 2", string.Join(" ", new[] { Finish.Won, Finish.LostGrandFinal, Finish.LostLowerBracket, Finish.OutInTheRed }
+                        .Select(f => results.Count(r => r.Finish == f))), "finishes");
+                    Same(kind == ShowKind.Semifinal ? 2 * 1000 + 1500 + 2000
+                        : 2 * 2500 + 5000 + 5000 + s.FinalLoser.Money + jackpot + s.Winner.Money, results.Sum(r => r.Cash), "prizes of a " + kind);
+                    False(results.Any(r => r.CanReturn || r.StaysChampion || r.Donation != 0), "nobody plays on");
+                    True(s.JackpotAfter == jackpot && s.ChampionsAfter == 25, "the jackpot and the champions stay");
+                }
+                catch (Exception error) { throw new Exception("seed " + seed + " (" + kind + "): " + error.Message, error); }
+            }
         }
     }
 }

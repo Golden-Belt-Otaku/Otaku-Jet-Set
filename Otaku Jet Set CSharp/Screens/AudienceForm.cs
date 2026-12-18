@@ -146,13 +146,21 @@ namespace OtakuJetSet.Screens
                     break;
                 case ShowPhase.GrandFinal: DrawFinal(session.Final); break;
                 case ShowPhase.Finished:
-                    DrawTitle("Otaku Jet Set champion", session.Winner.Name, "Convention admission and " + Rules.Yen(session.Winner.Money));
+                    DrawTitle(ShowDirector.WinnerTitle(session.Setup.Kind), session.Winner.Name, WinnerPrize());
                     break;
                 default:
                     g.Clear(Gold);
                     g.DrawImage(logo, FitInside(logo.Size, new RectangleF(200, 200, 1200, 500)));
                     break;
             }
+        }
+
+        private string WinnerPrize()
+        {
+            ContestantResult winner = session.Results().First(r => r.IsWinner);
+            if (session.Setup.Kind == ShowKind.Semifinal) return "Goes to the championship";
+            if (session.Setup.Kind == ShowKind.Championship) return "The Jet Set Jackpot and their score: " + Rules.Yen(winner.Cash);
+            return "Convention admission and " + Rules.Yen(winner.ScoreCash) + (winner.Retires ? ". Retires undefeated" : "");
         }
 
         private static RectangleF FitInside(Size size, RectangleF area)
@@ -175,13 +183,15 @@ namespace OtakuJetSet.Screens
         private void DrawRed(InTheRedRound round)
         {
             Fact("Round", round.Number.ToString(), 40);
-            Fact("Question value", Rules.Yen(round.State == RedState.Deciding || round.State == RedState.Reading ||
-                round.State == RedState.Answering ? round.ValueAtStake : round.CurrentValue), 430);
+            if (round.KeepsMoney)
+                Fact("Question value", Rules.Yen(round.State == RedState.Deciding || round.State == RedState.Reading ||
+                    round.State == RedState.Answering ? round.ValueAtStake : round.CurrentValue), 430);
+            else Fact("Tournament of Champions", "Semifinal", 430);
             Fact("Time", ShowDirector.Clock(round.RoundClock.Remaining), 820);
             Fact("Questions left", round.QuestionsLeft.ToString(), 1210);
 
             bool showQuestion = round.Answerer != null && round.Question != null;
-            string waiting = round.State == RedState.Deciding ? round.Controller.Name + ": play or pass?"
+            string waiting = round.State == RedState.Deciding ? round.Question.Topic + "\n" + round.Controller.Name + ": play or pass?"
                 : round.State == RedState.Over ? "Round over" : "In the Red";
             DrawQuestionArea(round, showQuestion, waiting, new RectangleF(40, 170, 1520, 490));
 
@@ -349,7 +359,7 @@ namespace OtakuJetSet.Screens
                 Color text = contestant.IsActive ? Color.White : Dim;
                 Write(contestant.Name + (contestant.IsChampion ? " ★" : ""), new RectangleF(box.X + 10, box.Y + 8, box.Width - 20, 78), 42, text);
                 int? score = points(contestant);
-                string money = contestant.IsActive ? Rules.Yen(contestant.Money) : "Eliminated";
+                string money = !contestant.IsActive ? "Eliminated" : session.Setup.KeepsMoney ? Rules.Yen(contestant.Money) : "";
                 if (score.HasValue)
                 {
                     Write(score.Value.ToString(), new RectangleF(box.X, box.Y + 82, box.Width / 2, 94), 72, Gold);
