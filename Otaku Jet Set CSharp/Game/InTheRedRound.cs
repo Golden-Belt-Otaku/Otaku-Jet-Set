@@ -11,15 +11,18 @@ namespace OtakuJetSet.Game
         private readonly IList<Contestant> podiums;
         private readonly IList<Question> questions;
         private readonly bool lockValue;
+        private readonly bool keepsMoney;
         /// <summary>What the question was worth when it was first ruled on, so that a correction pays the same.</summary>
         private int? ruledValue;
 
         /// <param name="podiums">All five contestants in podium order.</param>
         /// <param name="lastController">Play continues after this contestant; null starts at podium 1.</param>
         /// <param name="lockValue">True: a question is worth what the host announced. False: what the clock says when it is answered.</param>
+        /// <param name="keepsMoney">False in a semifinal of the Tournament of Champions: the questions have no value.</param>
         public InTheRedRound(int number, IList<Contestant> podiums, IList<Question> questions,
-            Contestant lastController, ITimeSource time, bool lockValue = true) : base(time)
+            Contestant lastController, ITimeSource time, bool lockValue = true, bool keepsMoney = true) : base(time)
         {
+            this.keepsMoney = keepsMoney;
             Number = number;
             this.podiums = podiums;
             this.questions = questions;
@@ -34,6 +37,8 @@ namespace OtakuJetSet.Game
         public CountdownClock RoundClock { get; private set; }
         public int QuestionsAsked { get; private set; }
         public int QuestionsLeft { get { return questions.Count - QuestionsAsked; } }
+        /// <summary>The question that the next announcement offers, so that the host can name its topic first.</summary>
+        public Question NextQuestion { get { return QuestionsLeft > 0 ? questions[QuestionsAsked] : null; } }
         /// <summary>The contestant who was offered the question.</summary>
         public Contestant Controller { get; private set; }
         /// <summary>The contestant who has to answer it.</summary>
@@ -43,10 +48,12 @@ namespace OtakuJetSet.Game
         public Contestant InTheRed { get; private set; }
         public Contestant LastController { get; private set; }
         public int AnnouncedValue { get; private set; }
+        /// <summary>False when the questions have no value.</summary>
+        public bool KeepsMoney { get { return keepsMoney; } }
 
         public int CurrentValue
         {
-            get { return Rules.QuestionValue(Number, Rules.RedRoundTime - RoundClock.Remaining); }
+            get { return keepsMoney ? Rules.QuestionValue(Number, Rules.RedRoundTime - RoundClock.Remaining) : 0; }
         }
 
         public int ValueAtStake { get { return ruledValue ?? (lockValue ? AnnouncedValue : CurrentValue); } }
@@ -89,7 +96,7 @@ namespace OtakuJetSet.Game
             }
         }
 
-        /// <summary>Announces the value. From here the question counts as started, even if the round clock runs out.</summary>
+        /// <summary>Announces the value and the topic. From here the question counts as started, even if the round clock runs out.</summary>
         public bool Announce()
         {
             Update();
@@ -106,7 +113,7 @@ namespace OtakuJetSet.Game
             AnnouncedValue = CurrentValue;
             State = RedState.Deciding;
             TurnClock.Start(Rules.PlayOrPassTime);
-            Log("Question " + QuestionsAsked + " for " + Rules.Yen(AnnouncedValue) + " offered to " + Controller.Name + ".");
+            Log("Question " + QuestionsAsked + (keepsMoney ? " for " + Rules.Yen(AnnouncedValue) : "") + " offered to " + Controller.Name + ".");
             return true;
         }
 
@@ -192,7 +199,7 @@ namespace OtakuJetSet.Game
             });
             State = RedState.Revealed;
             Log(answerer.Name + (TimedOut ? " ran out of time." : WasCorrect.Value
-                ? " is correct for " + Rules.Yen(award) + "." : " is incorrect.") +
+                ? " is correct" + (keepsMoney ? " for " + Rules.Yen(award) : "") + "." : " is incorrect.") +
                 (InTheRed == null ? "" : " In the red: " + InTheRed.Name + "."));
         }
 

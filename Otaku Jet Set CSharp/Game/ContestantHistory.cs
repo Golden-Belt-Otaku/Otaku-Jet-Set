@@ -14,10 +14,24 @@ namespace OtakuJetSet.Game
         public int Appearances;
         public bool CanReturn;
         public bool IsChampion;
+        /// <summary>Shows won. Kept after the championship is lost, for the seeding of the semifinals.</summary>
+        public int Wins;
+        /// <summary>The cash those wins paid, in yen, before the minimum and the limit.</summary>
+        public int Winnings;
+
+        /// <summary>The average game winnings, by which the semifinals are seeded.</summary>
+        public int AverageWinnings { get { return Wins == 0 ? 0 : Winnings / Wins; } }
+
+        /// <summary>This show was won, and it paid this much. Not saved; only known while the show is added.</summary>
+        internal bool WonShow;
+        internal int ShowCash;
+
+        public HistoryEntry Copy() { return (HistoryEntry)MemberwiseClone(); }
     }
 
     /// <summary>
-    /// Remembers who has played before, so the three-appearance rule can be checked at the next show.
+    /// Remembers who has played before, so the three-appearance rule can be checked at the next show, and what
+    /// each champion has won, for the five-win limit, the payout and the seeding of the semifinals.
     /// A show that cannot be saved to the file goes into a side file (contestants.txt.[time].txt), which is
     /// added to the history as soon as both can be read.
     /// </summary>
@@ -61,11 +75,18 @@ namespace OtakuJetSet.Game
             return entries.TryGetValue(CleanName(name), out entry) ? entry : null;
         }
 
-        /// <summary>False after a last appearance: a lost bracket final or Grand Final, a lost championship, or a third show.</summary>
+        /// <summary>False after a last appearance: a lost bracket final or Grand Final, a lost championship, a third show, or a fifth win.</summary>
         public bool MayPlay(string name)
         {
             HistoryEntry entry = Find(name);
             return entry == null || entry.CanReturn;
+        }
+
+        /// <summary>Everybody who has won a show, in the order of the seeding: the highest average game winnings first.</summary>
+        public IList<HistoryEntry> Champions()
+        {
+            return entries.Values.Where(e => e.Wins > 0).OrderByDescending(e => e.AverageWinnings)
+                .ThenByDescending(e => e.Wins).ThenBy(e => e.Name, StringComparer.OrdinalIgnoreCase).ToList();
         }
 
         public static ContestantHistory Load(string path)
@@ -89,7 +110,10 @@ namespace OtakuJetSet.Game
             AddSideFiles();
         }
 
-        /// <summary>Tab-separated: name, appearances, can return (yes/no), champion (yes/no).</summary>
+        /// <summary>
+        /// Tab-separated: name, appearances, can return (yes/no), champion (yes/no), shows won, cash won.
+        /// Older lines end after the champion and count as no wins.
+        /// </summary>
         private static void Read(string path, Dictionary<string, HistoryEntry> entries, List<string> damaged)
         {
             if (!File.Exists(path)) return;
@@ -97,9 +121,11 @@ namespace OtakuJetSet.Game
             {
                 if (line.Trim('\0', ' ', '\t', '\r').Length == 0) continue;
                 string[] parts = line.Split('\t').Select(p => p.Trim()).ToArray();
-                int appearances;
-                if (parts.Length != 4 || parts[0].Length == 0 || !IsYesOrNo(parts[2]) || !IsYesOrNo(parts[3]) ||
-                    !int.TryParse(parts[1], NumberStyles.None, CultureInfo.InvariantCulture, out appearances))
+                int appearances, wins = 0, winnings = 0;
+                if ((parts.Length != 4 && parts.Length != 6) || parts[0].Length == 0 || !IsYesOrNo(parts[2]) || !IsYesOrNo(parts[3]) ||
+                    !int.TryParse(parts[1], NumberStyles.None, CultureInfo.InvariantCulture, out appearances) ||
+                    (parts.Length == 6 && (!int.TryParse(parts[4], NumberStyles.None, CultureInfo.InvariantCulture, out wins) ||
+                        !int.TryParse(parts[5], NumberStyles.None, CultureInfo.InvariantCulture, out winnings))))
                 {
                     damaged.Add(line.TrimEnd('\r'));
                     continue;
@@ -111,11 +137,14 @@ namespace OtakuJetSet.Game
                     // Damaged lines are kept at the end, so this is an old line that was repaired after a later show.
                     recorded.Appearances = Math.Max(recorded.Appearances, appearances);
                     if (!recorded.IsChampion) recorded.CanReturn = recorded.CanReturn && IsYes(parts[2]);
+                    recorded.Wins = Math.Max(recorded.Wins, wins);
+                    recorded.Winnings = Math.Max(recorded.Winnings, winnings);
                     continue;
                 }
                 entries[name] = new HistoryEntry
                 {
-                    Name = name, Appearances = appearances, CanReturn = IsYes(parts[2]), IsChampion = IsYes(parts[3])
+                    Name = name, Appearances = appearances, CanReturn = IsYes(parts[2]), IsChampion = IsYes(parts[3]),
+                    Wins = wins, Winnings = winnings
                 };
             }
         }
@@ -127,7 +156,8 @@ namespace OtakuJetSet.Game
         {
             return string.Concat(entries.OrderBy(e => e.Name, StringComparer.OrdinalIgnoreCase).Select(e =>
                 string.Join("\t", e.Name, e.Appearances.ToString(CultureInfo.InvariantCulture),
-                    e.CanReturn ? "yes" : "no", e.IsChampion ? "yes" : "no")).Concat(damaged).Select(line => line + "\r\n"));
+                    e.CanReturn ? "yes" : "no", e.IsChampion ? "yes" : "no", e.Wins.ToString(CultureInfo.InvariantCulture),
+                    e.Winnings.ToString(CultureInfo.InvariantCulture))).Concat(damaged).Select(line => line + "\r\n"));
         }
 
         private void Save() { SafeFile.WriteAllText(path, Write(entries.Values, damagedLines)); }
@@ -144,8 +174,7 @@ namespace OtakuJetSet.Game
         private void AddAndSave(IEnumerable<HistoryEntry> show, bool countedBlind, IEnumerable<string> damaged)
         {
             Dictionary<string, HistoryEntry> previous = NewEntries();
-            foreach (HistoryEntry e in entries.Values)
-                previous[e.Name] = new HistoryEntry { Name = e.Name, Appearances = e.Appearances, CanReturn = e.CanReturn, IsChampion = e.IsChampion };
+            foreach (HistoryEntry e in entries.Values) previous[e.Name] = e.Copy();
             List<string> previousDamaged = damagedLines;
             damagedLines = previousDamaged.Concat(damaged).ToList();
             Add(show, countedBlind);
@@ -176,7 +205,11 @@ namespace OtakuJetSet.Game
                 Name = CleanName(result.Contestant.Name),
                 Appearances = result.Contestant.Appearances,
                 CanReturn = result.CanReturn,
-                IsChampion = result.IsWinner
+                IsChampion = result.StaysChampion,
+                Wins = result.Wins,
+                Winnings = result.Winnings,
+                WonShow = result.IsWinner,
+                ShowCash = result.IsWinner ? result.ScoreCash : 0
             };
         }
 
@@ -190,17 +223,27 @@ namespace OtakuJetSet.Game
             foreach (HistoryEntry item in show)
             {
                 HistoryEntry known;
-                var entry = new HistoryEntry
-                {
-                    Name = item.Name, Appearances = item.Appearances, CanReturn = item.CanReturn,
-                    IsChampion = item.IsChampion
-                };
+                HistoryEntry entry = item.Copy();
                 if (entries.TryGetValue(item.Name, out known))
                 {
+                    // Somebody who is not the champion brings no wins to a show, so the record keeps what they won before.
+                    if (item.Wins == 0)
+                    {
+                        entry.Wins = known.Wins;
+                        entry.Winnings = known.Winnings;
+                    }
                     if (countedBlind) entry.Appearances = Math.Max(known.Appearances + 1, item.Appearances);
                     // Only winning lifts a last appearance.
                     if (!item.IsChampion)
                         entry.CanReturn = item.CanReturn && known.CanReturn && entry.Appearances < Rules.MaximumAppearances;
+                    // Wins that were entered without the history in view cannot lower the record: this show is added to it.
+                    int wins = known.Wins + (item.WonShow ? 1 : 0);
+                    if (countedBlind && item.Wins > 0 && wins > item.Wins)
+                    {
+                        entry.Wins = wins;
+                        entry.Winnings = known.Winnings + item.ShowCash;
+                        if (item.WonShow && wins >= Rules.MaximumWins) entry.IsChampion = entry.CanReturn = false;
+                    }
                 }
                 entries[item.Name] = entry;
             }

@@ -91,9 +91,13 @@ namespace OtakuJetSet.Game
             line(new[] { "lock", YesNo(setup.LockQuestionValue) });
             line(new[] { "blind", YesNo(setup.CountedBlind) });
             line(new[] { "topics", YesNo(setup.ShowTopicNames) });
+            line(new[] { "kind", setup.Kind.ToString() });
+            line(new[] { "jackpot", Number(setup.Jackpot) });
+            line(new[] { "champions", Number(setup.ChampionsCrowned) });
             foreach (int[] order in setup.Orders) line(new[] { "order" }.Concat(order.Select(Number)).ToArray());
             foreach (Contestant c in setup.Contestants)
-                line(new[] { "contestant", c.Name, Number(c.PreviousAppearances), YesNo(c.IsChampion), YesNo(c.HadLastAppearance) });
+                line(new[] { "contestant", c.Name, Number(c.PreviousAppearances), YesNo(c.IsChampion), YesNo(c.HadLastAppearance),
+                    Number(c.PreviousWins), Number(c.PreviousWinnings) });
             foreach (QuestionSlot slot in setup.Questions.Slots)
             {
                 Question q = slot.Question;
@@ -158,10 +162,19 @@ namespace OtakuJetSet.Game
                     case "lock": setup.LockQuestionValue = parts[1] == "yes"; break;
                     case "blind": setup.CountedBlind = parts[1] == "yes"; break;
                     case "topics": setup.ShowTopicNames = parts[1] == "yes"; break;
+                    case "kind":
+                        setup.Kind = (ShowKind)Enum.Parse(typeof(ShowKind), parts[1]);
+                        if (!Enum.IsDefined(typeof(ShowKind), setup.Kind)) throw new FormatException();
+                        break;
+                    case "jackpot": setup.Jackpot = int.Parse(parts[1], CultureInfo.InvariantCulture); break;
+                    case "champions": setup.ChampionsCrowned = int.Parse(parts[1], CultureInfo.InvariantCulture); break;
                     case "order": setup.Orders.Add(parts.Skip(1).Select(p => int.Parse(p, CultureInfo.InvariantCulture)).ToArray()); break;
                     case "contestant":
+                        // A show saved by an older version has no wins or winnings.
                         setup.Contestants.Add(new Contestant(parts[1], setup.Contestants.Count + 1,
-                            int.Parse(parts[2], CultureInfo.InvariantCulture), parts[3] == "yes", parts[4] == "yes"));
+                            int.Parse(parts[2], CultureInfo.InvariantCulture), parts[3] == "yes", parts[4] == "yes",
+                            parts.Length > 5 ? int.Parse(parts[5], CultureInfo.InvariantCulture) : 0,
+                            parts.Length > 6 ? int.Parse(parts[6], CultureInfo.InvariantCulture) : 0));
                         break;
                     case "question":
                         setup.Questions.Slots.First(s => s.FileName == parts[1]).Question = new Question(parts[2], parts[3],
@@ -171,7 +184,7 @@ namespace OtakuJetSet.Game
                 }
             }
             catch (Exception error) when (error is FormatException || error is IndexOutOfRangeException ||
-                error is InvalidOperationException || error is OverflowException)
+                error is InvalidOperationException || error is OverflowException || error is ArgumentException)
             {
                 throw new FormatException("The saved show is damaged.");
             }

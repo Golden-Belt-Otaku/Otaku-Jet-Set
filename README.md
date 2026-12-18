@@ -5,16 +5,17 @@ Trivia Game where winners can stay on and play on
 
 `Otaku Jet Set CSharp` is the current game: C#, WinForms and .NET Framework 4.8.1.
 
-Open `Otaku Jet Set.slnx` in Visual Studio, set **Otaku Jet Set CSharp** as the startup project and press F5. No packages are needed. To run it on another PC, copy `Otaku Jet Set.exe` and `Otaku Jet Set.exe.config` from `Otaku Jet Set CSharp/bin/Release`, or build in Release and compile `Otaku Jet Set Setup.iss` with Inno Setup. To take the past appearances along, also copy `%APPDATA%\Otaku Jet Set\contestants.txt`.
+Open `Otaku Jet Set.slnx` in Visual Studio, set **Otaku Jet Set CSharp** as the startup project and press F5. No packages are needed. To run it on another PC, copy `Otaku Jet Set.exe` and `Otaku Jet Set.exe.config` from `Otaku Jet Set CSharp/bin/Release`, or build in Release and compile `Otaku Jet Set Setup.iss` with Inno Setup. To take the past appearances, the champions and the jackpot along, also copy `contestants.txt` and `season.txt` from `%APPDATA%\Otaku Jet Set`.
 
 ### Before the show
 
-1. Enter five contestants, or load a text file with one name on each line. Mark the current champion.
-2. Choose the show length, 45 to 60 minutes. 55 minutes or more gives a 12-minute Grand Final, first to five. Anything shorter gives 8 minutes, first to three.
-3. Open **Question files** and import the folder with the 86 files. `Sample Questions` is a placeholder set for practice. Importing a folder replaces all the questions that were loaded before.
-4. Shuffle the Grand Final orders, so that a returning champion does not know them.
-5. For practice, tick **Rehearsal**. Nothing is saved then.
-6. Set the projector to **Extend** (Windows+P), not Duplicate: the host screen shows the answers.
+1. Enter five contestants, or load a text file with one name on each line. Mark the current champion. The champion's shows won and cash won so far are filled in from the record; correct them if they are wrong.
+2. Choose the kind of show. A regular show is an ordinary episode. The two tournament kinds are for the Tournament of Champions, described below.
+3. Choose the show length, 45 to 60 minutes. 55 minutes or more gives a 12-minute Grand Final, first to five. Anything shorter gives 8 minutes, first to three.
+4. Open **Question files** and import the folder with the 86 files. `Sample Questions` is a placeholder set for practice. Importing a folder replaces all the questions that were loaded before.
+5. Shuffle the Grand Final orders, so that a returning champion does not know them.
+6. For practice, tick **Rehearsal**. Nothing is saved then.
+7. Set the projector to **Extend** (Windows+P), not Duplicate: the host screen shows the answers.
 
 **Open the show** starts the show clock and plays the theme. Press it when the panel begins.
 
@@ -28,6 +29,8 @@ Open `Otaku Jet Set.slnx` in Visual Studio, set **Otaku Jet Set CSharp** as the 
 | `Upper-Q1.txt` to `Upper-Q7.txt` | 7, Upper Bracket Final |
 | `Lower-Q1.txt` to `Lower-Q7.txt` | 7, Lower Bracket Final |
 | `Final-T1-English.txt`, `-Japanese`, `-Third`, to `Final-T9-...` | 27, Grand Final |
+
+`Upper-Q1` and `Lower-Q1` hold the same question, and so on to 7: the Upper file words it for Before and After, the Lower file for two dates.
 
 Every line has a fixed position. Leave unused question lines blank.
 
@@ -66,9 +69,36 @@ Press **End Show** to close the program. It has to be clicked; Space does not pr
 
 The prizes and the course of the show are saved in `Documents\Otaku Jet Set results`.
 
-The three contestants who reach Play or Pass (the bracket finals) cannot play again unless they win the Grand Final. Neither can a defeated champion or anyone who has played three times. The first screen refuses to open a show with them, except in a rehearsal.
+The three contestants who reach Play or Pass (the bracket finals) cannot play again unless they win the Grand Final. Neither can a defeated champion, a champion who has retired, or anyone who has played three times. The first screen refuses to open a regular show with them, except in a rehearsal.
 
-Appearances are remembered in `%APPDATA%\Otaku Jet Set\contestants.txt` when a show finishes. Each line has a name, the number of appearances, whether they can return (yes or no) and whether they are the champion (yes or no), separated by tabs. The previous version of the file is `contestants.txt.bak`.
+Appearances are remembered in `%APPDATA%\Otaku Jet Set\contestants.txt` when a regular show finishes. Each line has a name, the number of appearances, whether they can return (yes or no), whether they are the champion (yes or no), the shows they have won and the cash those wins paid, separated by tabs. Lines written by version 4, which end after the champion, are still read. The previous version of the file is `contestants.txt.bak`.
+
+### Prizes
+
+| Who | Prize |
+| --- | --- |
+| The Grand Final winner | Convention admission and their money from In the Red |
+| The other two bracket finalists | ¥2,000 each |
+| A challenger eliminated in round 1 or 2 of a third show | ¥1,000 |
+| A champion who is defeated or retires | What their wins paid, or ¥5,000 if that is more |
+
+A champion who wins a fifth show retires undefeated, and the next show has no champion. A player who has won more than ¥50,000 in cash gives the rest to a 501(c)(3) of their choice; the results name the amount. Convention admission is not cash.
+
+### The Jet Set Jackpot and the Tournament of Champions
+
+The jackpot starts at ¥50,000. After every regular show the Grand Final loser's money is added to it, and a new champion is counted. When the 25th champion is crowned the jackpot is frozen. The first screen shows both numbers. They are kept in `%APPDATA%\Otaku Jet Set\season.txt`, two lines that can be corrected in Notepad: `jackpot`, a tab and the amount; `champions`, a tab and the number.
+
+**Champions...** on the first screen lists everybody who has won a show, in the seeding order of the semifinals: the highest average winnings for each show won comes first. Champions from before version 5 have no wins on record. To include them, add their shows won and cash won to the end of their line in `contestants.txt`.
+
+A tournament show has no defending champion, changes nobody's appearances and leaves the jackpot as it is. It opens with anybody, including contestants who cannot play a regular show.
+
+| | Semifinal | Championship |
+| --- | --- | --- |
+| Money in In the Red | None: the questions have no value, and a coin toss decides who goes first in the Upper Bracket Final | As in a regular show |
+| Eliminated in round 1 or 2 | ¥1,000 | ¥2,500 |
+| Lower Bracket Final loser | ¥1,500 | ¥5,000 |
+| Grand Final loser | ¥2,000 | ¥5,000 and their money |
+| Grand Final winner | Goes to the championship | The jackpot and their money |
 
 ### Tests
 

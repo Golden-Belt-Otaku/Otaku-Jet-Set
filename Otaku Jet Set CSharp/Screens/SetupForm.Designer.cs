@@ -43,6 +43,14 @@ namespace OtakuJetSet.Screens
             this.radChampion5 = new System.Windows.Forms.RadioButton();
             this.btnLoadNames = new System.Windows.Forms.Button();
             this.radNoChampion = new System.Windows.Forms.RadioButton();
+            this.btnChampions = new System.Windows.Forms.Button();
+            this.lblChampionWins = new System.Windows.Forms.Label();
+            this.numChampionWins = new System.Windows.Forms.NumericUpDown();
+            this.lblChampionCash = new System.Windows.Forms.Label();
+            this.numChampionCash = new System.Windows.Forms.NumericUpDown();
+            this.lblKind = new System.Windows.Forms.Label();
+            this.cmbKind = new System.Windows.Forms.ComboBox();
+            this.lblSeason = new System.Windows.Forms.Label();
             this.lblMinutes = new System.Windows.Forms.Label();
             this.numShowMinutes = new System.Windows.Forms.NumericUpDown();
             this.lblFinalRules = new System.Windows.Forms.Label();
@@ -72,6 +80,8 @@ namespace OtakuJetSet.Screens
             ((System.ComponentModel.ISupportInitialize)(this.numPast4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numPast5)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numShowMinutes)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numChampionWins)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numChampionCash)).BeginInit();
             this.SuspendLayout();
             this.namesDialog.Title = "Select the contestant file (five names, one on each line)";
             this.namesDialog.Filter = "Text files (*.txt)|*.txt|All files (*.*)|*.*";
@@ -83,7 +93,7 @@ namespace OtakuJetSet.Screens
             this.table.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.table.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
             this.table.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
-            this.table.RowCount = 18;
+            this.table.RowCount = 19;
             this.table.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 110F));
             this.table.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 28F));
             this.table.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
@@ -92,7 +102,8 @@ namespace OtakuJetSet.Screens
             this.table.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
             this.table.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
             this.table.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
-            this.table.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 14F));
+            this.table.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
+            this.table.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 34F));
             this.table.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 34F));
             this.table.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 34F));
             this.table.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 34F));
@@ -129,35 +140,44 @@ namespace OtakuJetSet.Screens
             this.table.Controls.Add(this.radChampion5, 3, 6);
             this.table.Controls.Add(this.btnLoadNames, 1, 7);
             this.table.Controls.Add(this.radNoChampion, 3, 7);
-            this.table.Controls.Add(this.lblMinutes, 0, 9);
-            this.table.Controls.Add(this.numShowMinutes, 1, 9);
-            this.table.Controls.Add(this.lblFinalRules, 2, 9);
+            this.table.Controls.Add(this.btnChampions, 2, 7);
+            this.table.Controls.Add(this.lblChampionWins, 0, 8);
+            this.table.Controls.Add(this.numChampionWins, 1, 8);
+            this.table.Controls.Add(this.lblChampionCash, 2, 8);
+            this.table.Controls.Add(this.numChampionCash, 3, 8);
+            this.table.Controls.Add(this.lblKind, 0, 9);
+            this.table.Controls.Add(this.cmbKind, 1, 9);
+            this.table.Controls.Add(this.lblSeason, 2, 9);
+            this.table.SetColumnSpan(this.lblSeason, 2);
+            this.table.Controls.Add(this.lblMinutes, 0, 10);
+            this.table.Controls.Add(this.numShowMinutes, 1, 10);
+            this.table.Controls.Add(this.lblFinalRules, 2, 10);
             this.table.SetColumnSpan(this.lblFinalRules, 2);
-            this.table.Controls.Add(this.lblThird, 0, 10);
-            this.table.Controls.Add(this.txtThirdLanguage, 1, 10);
-            this.table.Controls.Add(this.lblConvention, 0, 11);
-            this.table.Controls.Add(this.txtConvention, 1, 11);
+            this.table.Controls.Add(this.lblThird, 0, 11);
+            this.table.Controls.Add(this.txtThirdLanguage, 1, 11);
+            this.table.Controls.Add(this.lblConvention, 0, 12);
+            this.table.Controls.Add(this.txtConvention, 1, 12);
             this.table.SetColumnSpan(this.txtConvention, 3);
-            this.table.Controls.Add(this.lblOrderA, 0, 12);
-            this.table.Controls.Add(this.txtOrderA, 1, 12);
-            this.table.Controls.Add(this.lblOrderB, 0, 13);
-            this.table.Controls.Add(this.txtOrderB, 1, 13);
-            this.table.Controls.Add(this.lblOrderC, 0, 14);
-            this.table.Controls.Add(this.txtOrderC, 1, 14);
-            this.table.Controls.Add(this.btnShuffle, 2, 12);
+            this.table.Controls.Add(this.lblOrderA, 0, 13);
+            this.table.Controls.Add(this.txtOrderA, 1, 13);
+            this.table.Controls.Add(this.lblOrderB, 0, 14);
+            this.table.Controls.Add(this.txtOrderB, 1, 14);
+            this.table.Controls.Add(this.lblOrderC, 0, 15);
+            this.table.Controls.Add(this.txtOrderC, 1, 15);
+            this.table.Controls.Add(this.btnShuffle, 2, 13);
             this.table.SetColumnSpan(this.btnShuffle, 2);
-            this.table.Controls.Add(this.chkLockValue, 2, 13);
+            this.table.Controls.Add(this.chkLockValue, 2, 14);
             this.table.SetColumnSpan(this.chkLockValue, 2);
-            this.table.Controls.Add(this.chkTopicNames, 2, 14);
+            this.table.Controls.Add(this.chkTopicNames, 2, 15);
             this.table.SetColumnSpan(this.chkTopicNames, 2);
-            this.table.Controls.Add(this.btnQuestions, 0, 15);
-            this.table.Controls.Add(this.lblQuestions, 1, 15);
+            this.table.Controls.Add(this.btnQuestions, 0, 16);
+            this.table.Controls.Add(this.lblQuestions, 1, 16);
             this.table.SetColumnSpan(this.lblQuestions, 3);
-            this.table.Controls.Add(this.chkRehearsal, 2, 10);
+            this.table.Controls.Add(this.chkRehearsal, 2, 11);
             this.table.SetColumnSpan(this.chkRehearsal, 2);
-            this.table.Controls.Add(this.btnResume, 0, 16);
+            this.table.Controls.Add(this.btnResume, 0, 17);
             this.table.SetColumnSpan(this.btnResume, 4);
-            this.table.Controls.Add(this.btnStart, 0, 17);
+            this.table.Controls.Add(this.btnStart, 0, 18);
             this.table.SetColumnSpan(this.btnStart, 4);
             this.table.Name = "table";
             this.table.TabIndex = 0;
@@ -369,6 +389,76 @@ namespace OtakuJetSet.Screens
             this.radNoChampion.UseVisualStyleBackColor = true;
             this.radNoChampion.Dock = System.Windows.Forms.DockStyle.Fill;
             //
+            // btnChampions
+            //
+            this.btnChampions.Name = "btnChampions";
+            this.btnChampions.TabIndex = 48;
+            this.btnChampions.Text = "Champions...";
+            this.btnChampions.UseVisualStyleBackColor = true;
+            this.btnChampions.Click += new System.EventHandler(this.btnChampions_Click);
+            this.btnChampions.Dock = System.Windows.Forms.DockStyle.Fill;
+            //
+            // lblChampionWins
+            //
+            this.lblChampionWins.Name = "lblChampionWins";
+            this.lblChampionWins.TabIndex = 49;
+            this.lblChampionWins.Text = "Champion: shows won";
+            this.lblChampionWins.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblChampionWins.Dock = System.Windows.Forms.DockStyle.Fill;
+            //
+            // numChampionWins
+            //
+            this.numChampionWins.Name = "numChampionWins";
+            this.numChampionWins.TabIndex = 50;
+            this.numChampionWins.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            this.numChampionWins.Maximum = new decimal(new int[] { 99, 0, 0, 0 });
+            this.numChampionWins.Value = new decimal(new int[] { 1, 0, 0, 0 });
+            this.numChampionWins.Enabled = false;
+            this.numChampionWins.Dock = System.Windows.Forms.DockStyle.Fill;
+            //
+            // lblChampionCash
+            //
+            this.lblChampionCash.Name = "lblChampionCash";
+            this.lblChampionCash.TabIndex = 51;
+            this.lblChampionCash.Text = "Cash won so far (\u00A5)";
+            this.lblChampionCash.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblChampionCash.Dock = System.Windows.Forms.DockStyle.Fill;
+            //
+            // numChampionCash
+            //
+            this.numChampionCash.Name = "numChampionCash";
+            this.numChampionCash.TabIndex = 52;
+            this.numChampionCash.Maximum = new decimal(new int[] { 9999999, 0, 0, 0 });
+            this.numChampionCash.Increment = new decimal(new int[] { 250, 0, 0, 0 });
+            this.numChampionCash.ThousandsSeparator = true;
+            this.numChampionCash.Enabled = false;
+            this.numChampionCash.Dock = System.Windows.Forms.DockStyle.Fill;
+            //
+            // lblKind
+            //
+            this.lblKind.Name = "lblKind";
+            this.lblKind.TabIndex = 53;
+            this.lblKind.Text = "Kind of show";
+            this.lblKind.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblKind.Dock = System.Windows.Forms.DockStyle.Fill;
+            //
+            // cmbKind
+            //
+            this.cmbKind.Name = "cmbKind";
+            this.cmbKind.TabIndex = 54;
+            this.cmbKind.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbKind.Items.AddRange(new object[] { "Regular show", "Tournament semifinal", "Tournament championship" });
+            this.cmbKind.SelectedIndexChanged += new System.EventHandler(this.cmbKind_SelectedIndexChanged);
+            this.cmbKind.Dock = System.Windows.Forms.DockStyle.Fill;
+            //
+            // lblSeason
+            //
+            this.lblSeason.Name = "lblSeason";
+            this.lblSeason.TabIndex = 55;
+            this.lblSeason.Text = "";
+            this.lblSeason.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblSeason.Dock = System.Windows.Forms.DockStyle.Fill;
+            //
             // lblMinutes
             //
             this.lblMinutes.Name = "lblMinutes";
@@ -549,7 +639,7 @@ namespace OtakuJetSet.Screens
             //
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.ClientSize = new System.Drawing.Size(760, 720);
+            this.ClientSize = new System.Drawing.Size(760, 772);
             this.Controls.Add(this.table);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.MinimumSize = new System.Drawing.Size(700, 700);
@@ -564,6 +654,8 @@ namespace OtakuJetSet.Screens
             ((System.ComponentModel.ISupportInitialize)(this.numPast4)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numPast5)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numShowMinutes)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numChampionWins)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numChampionCash)).EndInit();
             this.ResumeLayout(false);
         }
 
@@ -597,6 +689,14 @@ namespace OtakuJetSet.Screens
         private System.Windows.Forms.RadioButton radChampion5;
         private System.Windows.Forms.Button btnLoadNames;
         private System.Windows.Forms.RadioButton radNoChampion;
+        private System.Windows.Forms.Button btnChampions;
+        private System.Windows.Forms.Label lblChampionWins;
+        private System.Windows.Forms.NumericUpDown numChampionWins;
+        private System.Windows.Forms.Label lblChampionCash;
+        private System.Windows.Forms.NumericUpDown numChampionCash;
+        private System.Windows.Forms.Label lblKind;
+        private System.Windows.Forms.ComboBox cmbKind;
+        private System.Windows.Forms.Label lblSeason;
         private System.Windows.Forms.Label lblMinutes;
         private System.Windows.Forms.NumericUpDown numShowMinutes;
         private System.Windows.Forms.Label lblFinalRules;

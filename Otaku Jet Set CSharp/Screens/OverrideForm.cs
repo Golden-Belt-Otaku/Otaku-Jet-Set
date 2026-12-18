@@ -31,6 +31,7 @@ namespace OtakuJetSet.Screens
             {
                 names[i].Text = session.Contestants[i].Name;
                 money[i].Value = Math.Min(money[i].Maximum, session.Contestants[i].Money);
+                money[i].Enabled = session.Setup.KeepsMoney; // No money is kept in a semifinal.
             }
 
             shownMoney = money.Select(m => (int)m.Value).ToArray();
@@ -101,7 +102,7 @@ namespace OtakuJetSet.Screens
         private void btnGoBack_Click(object sender, EventArgs e)
         {
             string question = "Go back to " + session.PreviousPart + "?" + (session.PartHasStarted
-                ? "\n\nEverything played since then is lost" + (session.Red == null ? "." : ", and the money returns to what it was.") : "");
+                ? "\n\nEverything played since then is lost" + (session.Red == null || !session.Setup.KeepsMoney ? "." : ", and the money returns to what it was.") : "");
             if (MessageBox.Show(this, question, Text, MessageBoxButtons.YesNo, MessageBoxIcon.Warning,
                 MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
             session.Do("go-back");

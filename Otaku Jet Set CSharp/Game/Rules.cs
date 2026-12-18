@@ -3,11 +3,37 @@ using System.Globalization;
 
 namespace OtakuJetSet.Game
 {
+    /// <summary>A regular episode, or one of the two kinds of show in the Tournament of Champions.</summary>
+    public enum ShowKind { Regular, Semifinal, Championship }
+
     /// <summary>Every number in the Otaku Jet Set rules, in one place.</summary>
     public static class Rules
     {
         public const int Contestants = 5;
         public const int MaximumAppearances = 3;
+        /// <summary>A champion who wins this many shows retires undefeated.</summary>
+        public const int MaximumWins = 5;
+
+        /// <summary>For a challenger who leaves after a third show without reaching a bracket final.</summary>
+        public const int ThreeAppearancesPrize = 1000;
+        /// <summary>For the two bracket finalists who do not win the Grand Final.</summary>
+        public const int BracketFinalistPrize = 2000;
+        /// <summary>The least a champion leaves with, however little the winning shows paid.</summary>
+        public const int ChampionMinimumPayout = 5000;
+        /// <summary>Outside the Tournament of Champions, cash above this goes to a 501(c)(3) of the player's choice.</summary>
+        public const int CashLimit = 50000;
+
+        public const int StartingJackpot = 50000;
+        /// <summary>The Jet Set Jackpot is frozen and the semifinals take place once this many champions have been crowned.</summary>
+        public const int ChampionsBeforeTournament = 25;
+
+        public const int SemifinalEarlyPrize = 1000;
+        public const int SemifinalLowerLoserPrize = 1500;
+        public const int SemifinalFinalLoserPrize = 2000;
+        public const int ChampionshipEarlyPrize = 2500;
+        public const int ChampionshipLowerLoserPrize = 5000;
+        /// <summary>The Grand Final loser of the championship also wins their score.</summary>
+        public const int ChampionshipFinalLoserPrize = 5000;
 
         public const int RedRounds = 3;
         public const int QuestionsPerRedRound = 15;
