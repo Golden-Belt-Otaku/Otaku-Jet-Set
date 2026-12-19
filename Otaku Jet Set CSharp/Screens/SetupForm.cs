@@ -403,13 +403,23 @@ namespace OtakuJetSet.Screens
             }
             else if (!rehearsal && kind != ShowKind.Regular && !season.IsFrozen)
                 warnings.Add("Only " + season.Champions + " of " + Rules.ChampionsBeforeTournament + " champions have been crowned, so the Jet Set Jackpot is not frozen yet.");
+            if (!rehearsal && !history.IsUnread)
+            {
+                try { history.Refresh(); }
+                catch (Exception error) when (error is IOException || error is UnauthorizedAccessException) { } // The copy in memory still serves.
+            }
+            if (!rehearsal && kind != ShowKind.Regular && !history.IsUnread)
+            {
+                // The tournament is for the champions. Wins from before version 5 may be missing from the record, so this only warns.
+                List<string> strangers = history.WithoutWins(entered).ToList();
+                if (strangers.Count > 0)
+                    warnings.Add("No show won is on record for " + string.Join(", ", strangers) +
+                        ". Only champions, who have won at least one show, play in the Tournament of Champions.");
+            }
+            else if (!rehearsal && kind != ShowKind.Regular)
+                warnings.Add("The record of champions cannot be read, so it was not checked that all five have won a show:\n" + history.FilePath);
             if (!rehearsal && kind == ShowKind.Regular)
             {
-                if (!history.IsUnread)
-                {
-                    try { history.Refresh(); }
-                    catch (Exception error) when (error is IOException || error is UnauthorizedAccessException) { } // The copy in memory still serves.
-                }
                 List<string> retired = entered.Where(n => !history.MayPlay(n)).ToList();
                 if (retired.Count > 0)
                     return Refuse("Cannot play again: " + string.Join(", ", retired) + ".\n\n" +

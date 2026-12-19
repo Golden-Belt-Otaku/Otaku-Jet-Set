@@ -11,7 +11,7 @@ Open `Otaku Jet Set.slnx` in Visual Studio, set **Otaku Jet Set CSharp** as the 
 
 1. Enter five contestants, or load a text file with one name on each line. Mark the current champion. The champion's shows won and cash won so far are filled in from the record; correct them if they are wrong.
 2. Choose the kind of show. A regular show is an ordinary episode. The two tournament kinds are for the Tournament of Champions, described below.
-3. Choose the show length, 45 to 60 minutes. 55 minutes or more gives a 12-minute Grand Final, first to five. Anything shorter gives 8 minutes, first to three.
+3. Choose the show length, 45 to 60 minutes. The Grand Final clock is 12 minutes for 55 minutes or more, and 8 minutes for anything shorter. Only a 60-minute show plays the Grand Final first to five. Anything shorter is first to three, and its first three questions are in three different languages unless a number guess is missed.
 4. Open **Question files** and import the folder with the 86 files. `Sample Questions` is a placeholder set for practice. Importing a folder replaces all the questions that were loaded before.
 5. Shuffle the Grand Final orders, so that a returning champion does not know them.
 6. For practice, tick **Rehearsal**. Nothing is saved then.
@@ -82,7 +82,7 @@ Appearances are remembered in `%APPDATA%\Otaku Jet Set\contestants.txt` when a r
 | A challenger eliminated in round 1 or 2 of a third show | ¥1,000 |
 | A champion who is defeated or retires | What their wins paid, or ¥5,000 if that is more |
 
-A champion who wins a fifth show retires undefeated, and the next show has no champion. A player who has won more than ¥50,000 in cash gives the rest to a 501(c)(3) of their choice; the results name the amount. Convention admission is not cash.
+A champion who wins a fifth show retires undefeated, and the next show has no champion. Outside the Tournament of Champions, a player who has won more than ¥50,000 in cash gives the rest to a 501(c)(3) of their choice; the results name the amount. Convention admission is not cash.
 
 ### The Jet Set Jackpot and the Tournament of Champions
 
@@ -90,7 +90,7 @@ The jackpot starts at ¥50,000. After every regular show the Grand Final loser's
 
 **Champions...** on the first screen lists everybody who has won a show, in the seeding order of the semifinals: the highest average winnings for each show won comes first. Champions from before version 5 have no wins on record. To include them, add their shows won and cash won to the end of their line in `contestants.txt`.
 
-A tournament show has no defending champion, changes nobody's appearances and leaves the jackpot as it is. It opens with anybody, including contestants who cannot play a regular show.
+A tournament show has no defending champion, changes nobody's appearances and leaves the jackpot as it is. It opens with contestants who cannot play a regular show. Only champions play in it: the first screen warns about a name that has no show won on record, and can still open the show.
 
 | | Semifinal | Championship |
 | --- | --- | --- |

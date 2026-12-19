@@ -89,6 +89,12 @@ namespace OtakuJetSet.Game
                 .ThenByDescending(e => e.Wins).ThenBy(e => e.Name, StringComparer.OrdinalIgnoreCase).ToList();
         }
 
+        /// <summary>The names that have no show won on record. Only champions play in the Tournament of Champions.</summary>
+        public IList<string> WithoutWins(IEnumerable<string> names)
+        {
+            return names.Where(n => { HistoryEntry entry = Find(n); return entry == null || entry.Wins == 0; }).ToList();
+        }
+
         public static ContestantHistory Load(string path)
         {
             var history = new ContestantHistory(path);

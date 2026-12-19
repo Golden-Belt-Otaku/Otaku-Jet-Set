@@ -427,14 +427,17 @@ namespace OtakuJetSet.Tests
 
         public static void Final_first_to_five_and_first_to_three()
         {
-            foreach (int m in new[] { 55, 59, 60 }) Same(5, Rules.FinalPointsToWin(m), m.ToString());
-            foreach (int m in new[] { 45, 54 }) Same(3, Rules.FinalPointsToWin(m), m.ToString());
-            foreach (int minutes in new[] { 60, 55, 54, 50 })
+            Same(5, Rules.FinalPointsToWin(60), "60");
+            foreach (int m in new[] { 45, 54, 55, 59 }) Same(3, Rules.FinalPointsToWin(m), m.ToString());
+            foreach (int m in new[] { 45, 54, 55, 59 }) True(Rules.IsShortShow(m), m + " is short");
+            False(Rules.IsShortShow(60), "60 is not short");
+            foreach (int minutes in new[] { 60, 59, 55, 54, 50 })
             {
                 Contestant upper, lower; GrandFinal final = Final(new FakeTime(), minutes, out upper, out lower);
                 while (final.Winner == null) FinalTurn(final, final.TopicsPlayed % 2 == 0);
-                Same(upper, final.Winner, "winner"); Same(final.PointsToWin, final.ScoreOf(upper), "points");
-                Same(final.PointsToWin, final.TopicsPlayed, "topics");
+                int expected = minutes == 60 ? 5 : 3;
+                Same(upper, final.Winner, "winner"); Same(expected, final.ScoreOf(upper), "points");
+                Same(expected, final.TopicsPlayed, "topics");
             }
         }
 
@@ -492,6 +495,23 @@ namespace OtakuJetSet.Tests
             FinalTurn(final, true); Same(1, final.UsesOf(Language.Third), "third language");
             final.NextClue(TimeSpan.Zero); final.Guess(final.Topic.Number);
             True(final.CanChoose(Language.English), "free from the fourth question");
+        }
+
+        public static void Panel_of_55_to_59_minutes_plays_the_short_final_on_the_long_clock()
+        {
+            foreach (int minutes in new[] { 55, 59 })
+            {
+                Contestant upper, lower; GrandFinal final = Final(new FakeTime(), minutes, out upper, out lower);
+                Same(12.0, final.FinalClock.Remaining.TotalMinutes, "clock");
+                Same(3, final.PointsToWin, "points");
+                FinalTurn(final, true);
+                final.NextClue(TimeSpan.Zero); final.Guess(final.Topic.Number);
+                False(final.CanChoose(Language.English), "three different languages first");
+            }
+            Contestant first, second; GrandFinal full = Final(new FakeTime(), 60, out first, out second);
+            FinalTurn(full, true);
+            full.NextClue(TimeSpan.Zero); full.Guess(full.Topic.Number);
+            True(full.CanChoose(Language.English), "no such limit in an hour");
         }
 
         public static void Final_override_ends_reopens_and_settles()
@@ -1691,6 +1711,20 @@ namespace OtakuJetSet.Tests
                 IList<HistoryEntry> seeds = ContestantHistory.Load(path).Champions();
                 Same("Bob Ann Cy Eve Fay", string.Join(" ", seeds.Select(c => c.Name)), "average, then wins, then name");
                 Same("6000 4500 4500 4500 0", string.Join(" ", seeds.Select(c => c.AverageWinnings)), "averages");
+            }
+            finally { Directory.Delete(folder, true); }
+        }
+
+        public static void Only_champions_have_a_win_on_record_for_the_tournament()
+        {
+            string folder = TempFolder();
+            try
+            {
+                string path = Path.Combine(folder, "contestants.txt");
+                File.WriteAllText(path, "Eve\t1\tno\tno\t1\t4500\r\nDee\t2\tyes\tno\t0\t0\r\nOld\t2\tno\tno\r\n");
+                ContestantHistory history = ContestantHistory.Load(path);
+                Same("Dee Old Zed", string.Join(" ", history.WithoutWins(new[] { "eve", "Dee", "Old", "Zed" })), "no win on record");
+                Same(0, history.WithoutWins(new[] { " Eve " }).Count, "a champion");
             }
             finally { Directory.Delete(folder, true); }
         }
