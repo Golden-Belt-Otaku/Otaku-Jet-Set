@@ -71,17 +71,19 @@ namespace OtakuJetSet.Game
             return values[Math.Max(0, Math.Min(step, values.Length - 1))];
         }
 
-        /// <summary>Panels of this length or longer play the long Grand Final.</summary>
-        public const int LongFinalFromMinutes = 55;
+        /// <summary>Panels of this length or longer get the twelve-minute Grand Final clock; shorter ones get eight minutes.</summary>
+        public const int LongClockFromMinutes = 55;
+        /// <summary>Panels shorter than this play the short Grand Final, whichever clock they get.</summary>
+        public const int FullFinalFromMinutes = 60;
 
-        /// <summary>The short Grand Final has less time and fewer points, and starts with three different languages.</summary>
-        public static bool IsShortShow(int showMinutes) { return showMinutes < LongFinalFromMinutes; }
+        /// <summary>The short Grand Final is first to three points, and starts with three different languages.</summary>
+        public static bool IsShortShow(int showMinutes) { return showMinutes < FullFinalFromMinutes; }
 
         public static int FinalPointsToWin(int showMinutes) { return IsShortShow(showMinutes) ? 3 : 5; }
 
         public static TimeSpan StandardFinalTime(int showMinutes)
         {
-            return TimeSpan.FromMinutes(IsShortShow(showMinutes) ? 8 : 12);
+            return TimeSpan.FromMinutes(showMinutes < LongClockFromMinutes ? 8 : 12);
         }
 
         /// <summary>

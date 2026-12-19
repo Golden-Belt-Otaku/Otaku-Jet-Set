@@ -330,7 +330,7 @@ namespace OtakuJetSet.Game
                     break;
                 case FinalState.Reading:
                     step.Prompt = "Read the " + session.NameOf(final.QuestionLanguage.Value) + " question to " +
-                        final.Controller.Name + ", then start the 15 seconds. The answer must be in that language.";
+                        final.Controller.Name + ", then start the 15 seconds. The answer must be in that language, unless the question says otherwise.";
                     step.Main = new HostAction("Finished reading", () => session.Do("finished-reading"));
                     step.CanAnswer = true;
                     break;
