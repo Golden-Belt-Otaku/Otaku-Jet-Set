@@ -112,7 +112,20 @@ Every pull request and every push to `main` is built and tested on GitHub. The i
 
 `Otaku Jet Set.msix` holds the same program as the installer, for Windows 10 version 1903 and later. It keeps `contestants.txt` and `season.txt` in `%APPDATA%\Otaku Jet Set`, like the installed program, and removing the package leaves them there.
 
-The package is not signed yet, and Windows does not install an unsigned package. The `Publisher` in `Package/AppxManifest.xml` has to become the subject of the certificate that signs it.
+Windows does not install an unsigned package. A release is signed by SignPath once these are set in the repository settings on GitHub, under Secrets and variables, Actions:
+
+| Kind | Name | Value |
+| --- | --- | --- |
+| Secret | `SIGNPATH_API_TOKEN` | The API token of a SignPath user who may submit to the project |
+| Variable | `SIGNPATH_ORGANIZATION_ID` | The organization ID at SignPath. Signing stays off while it is empty |
+| Variable | `SIGNPATH_PROJECT_SLUG` | The slug of the project at SignPath |
+| Variable | `SIGNPATH_PUBLISHER` | The subject of the signing certificate, copied exactly from SignPath, such as `CN=...` |
+| Variable | `SIGNPATH_SIGNING_POLICY_SLUG` | Only if the signing policy is not called `release-signing` |
+| Variable | `SIGNPATH_MSIX_ARTIFACT_CONFIGURATION_SLUG` | Only if the artifact configuration is not called `msix` |
+
+The SignPath project needs an artifact configuration with the slug `msix` and the contents of `Package/signpath-artifact-configuration.xml`. Only a tag is signed. The build then waits up to an hour for an approver to approve the signing request at SignPath, and fails if nobody does. A build of a pull request or of `main` packs the package without signing it.
+
+The package is signed with the publisher in `SIGNPATH_PUBLISHER`. Without the variable, the `Publisher` in `Package/AppxManifest.xml` is used, which SignPath refuses.
 
 To pack it on this PC, build in Release and run `powershell -ExecutionPolicy Bypass -File Build-Msix.ps1`. It needs the Windows SDK. To try the result without signing it, turn on Developer Mode in Windows and run `Add-AppxPackage -Register "Package\bin\Layout\AppxManifest.xml"` in PowerShell. `Get-AppxPackage GoldenBeltOtaku.OtakuJetSet | Remove-AppxPackage` takes it away again. `Package/Make-Logos.ps1` draws the logos in `Package/Assets`.
 
