@@ -104,6 +104,21 @@ A tournament show has no defending champion, changes nobody's appearances and le
 
 Build and run `Otaku Jet Set CSharp Tests`. It checks the rules, plays 2,000 random shows, and resumes shows that were cut off.
 
+### Releases
+
+Every pull request and every push to `main` is built and tested on GitHub, and the installer is compiled there. To release a version, set it in `Otaku Jet Set CSharp/Properties/AssemblyInfo.cs` and in `Otaku Jet Set Setup.iss`, then push a tag such as `v5.1`. GitHub builds the installer and puts it in a draft release, which is published by hand.
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+Team roles:
+
+- Committers and reviewers: [Jacob Flax](https://github.com/flaxj)
+- Approvers: [Jacob Flax](https://github.com/flaxj)
+
+Privacy policy: this program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
+
 ## License
 
 Otaku Jet Set is released under the [MIT License](LICENSE).
