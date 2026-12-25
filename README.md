@@ -103,3 +103,7 @@ A tournament show has no defending champion, changes nobody's appearances and le
 ### Tests
 
 Build and run `Otaku Jet Set CSharp Tests`. It checks the rules, plays 2,000 random shows, and resumes shows that were cut off.
+
+## License
+
+Otaku Jet Set is released under the [MIT License](LICENSE).
