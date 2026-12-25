@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The artifact configuration of the SignPath project, kept here for reference.
+     SignPath does not read this file: paste it into the project at SignPath,
+     as the artifact configuration with the slug "msix".
+     It signs the program inside the package and then the package itself.
+     GitHub delivers the package inside a zip file. The build passes the version. -->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <parameters>
+    <parameter name="version" required="true" />
+  </parameters>
+  <zip-file>
+    <msix-file path="Otaku Jet Set.msix">
+      <pe-file path="Otaku Jet Set.exe" product-name="Otaku Jet Set" product-version="${version}">
+        <authenticode-sign />
+      </pe-file>
+      <authenticode-sign />
+    </msix-file>
+  </zip-file>
+</artifact-configuration>

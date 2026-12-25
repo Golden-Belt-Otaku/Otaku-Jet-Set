@@ -1,7 +1,8 @@
 name: Build
 
 # Builds the game, runs the tests, compiles the installer and packs the MSIX package.
-# A tag such as v5.1 also puts both in a draft release.
+# A tag such as v5.1 also puts both in a draft release, with the package signed by SignPath
+# once the SIGNPATH variables and the SIGNPATH_API_TOKEN secret of the repository are set.
 on:
   pull_request:
   push:
@@ -14,10 +15,15 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
+    permissions:
+      contents: read
+      # SignPath reads the run and its artifact to check where the package was built.
+      actions: read
     steps:
       - uses: actions/checkout@v7
 
       - name: Check the version numbers
+        id: version
         shell: pwsh
         run: |
           $assembly = [regex]::Match((Get-Content 'Otaku Jet Set CSharp/Properties/AssemblyInfo.cs' -Raw), 'AssemblyFileVersion\("([^"]+)"\)').Groups[1].Value
@@ -29,6 +35,7 @@ jobs:
           Write-Host "AssemblyInfo.cs: $assembly, Otaku Jet Set Setup.iss: $installer, AppxManifest.xml: $package"
           if ((Pad $installer) -ne (Pad $assembly)) { throw 'AssemblyInfo.cs and Otaku Jet Set Setup.iss have different versions.' }
           if ((Pad $package) -ne (Pad $assembly)) { throw 'AssemblyInfo.cs and Package/AppxManifest.xml have different versions.' }
+          "version=$assembly" >> $env:GITHUB_OUTPUT
           if ($env:GITHUB_REF_TYPE -eq 'tag') {
             $tag = $env:GITHUB_REF_NAME -replace '^v', ''
             if ($tag -ne $installer) { throw "The tag $env:GITHUB_REF_NAME does not match version $installer." }
@@ -53,10 +60,51 @@ jobs:
           & $iscc 'Otaku Jet Set Setup.iss'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      # Not signed yet, so Windows does not install it.
+      # The publisher has to be the subject of the certificate that signs the package.
       - name: Pack the MSIX package
         shell: pwsh
-        run: ./Build-Msix.ps1
+        env:
+          PUBLISHER: ${{ vars.SIGNPATH_PUBLISHER }}
+          SIGNING: ${{ github.ref_type == 'tag' && vars.SIGNPATH_ORGANIZATION_ID != '' }}
+        run: |
+          if ($env:SIGNING -eq 'true' -and -not $env:PUBLISHER) { throw 'Set the variable SIGNPATH_PUBLISHER to the subject of the signing certificate.' }
+          if ($env:PUBLISHER) { ./Build-Msix.ps1 -Publisher $env:PUBLISHER } else { ./Build-Msix.ps1 }
+
+      # SignPath takes the package from GitHub, so it is uploaded by itself first.
+      - uses: actions/upload-artifact@v7
+        id: unsigned-msix
+        with:
+          name: msix-unsigned
+          path: Setup/Otaku Jet Set.msix
+          if-no-files-found: error
+
+      # Only a release is signed. An approver has to approve the request at SignPath
+      # within an hour, or the build fails.
+      - name: Sign the MSIX package
+        if: github.ref_type == 'tag' && vars.SIGNPATH_ORGANIZATION_ID != ''
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG || 'release-signing' }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_MSIX_ARTIFACT_CONFIGURATION_SLUG || 'msix' }}
+          github-artifact-id: ${{ steps.unsigned-msix.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 3600
+          output-artifact-directory: Setup/Signed
+          parameters: |
+            version: ${{ toJSON(steps.version.outputs.version) }}
+
+      - name: Check the signature
+        if: github.ref_type == 'tag' && vars.SIGNPATH_ORGANIZATION_ID != ''
+        shell: pwsh
+        run: |
+          $signed = 'Setup/Signed/Otaku Jet Set.msix'
+          $signature = Get-AuthenticodeSignature $signed
+          if (-not $signature.SignerCertificate) { throw 'SignPath returned a package without a signature.' }
+          Write-Host "Signed by $($signature.SignerCertificate.Subject), status $($signature.Status)"
+          Move-Item $signed 'Setup/Otaku Jet Set.msix' -Force
 
       - uses: actions/upload-artifact@v7
         with:
