@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  xmlns:desktop6="http://schemas.microsoft.com/appx/manifest/desktop/windows10/6"
+  IgnorableNamespaces="uap rescap desktop6">
+
+  <!-- Version is the same as in AssemblyInfo.cs and Otaku Jet Set Setup.iss; the build checks it.
+       Publisher has to be the subject of the certificate that signs the package.
+       Build-Msix.ps1 replaces it with its -Publisher parameter. -->
+  <Identity
+    Name="GoldenBeltOtaku.OtakuJetSet"
+    Publisher="CN=Golden Belt Otaku"
+    Version="5.1.0.0"
+    ProcessorArchitecture="neutral" />
+
+  <Properties>
+    <DisplayName>Otaku Jet Set</DisplayName>
+    <PublisherDisplayName>Golden Belt Otaku</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+    <!-- contestants.txt and season.txt stay in the real %APPDATA%\Otaku Jet Set:
+         the installed program uses the same files, and removing the package does not delete them. -->
+    <desktop6:FileSystemWriteVirtualization>disabled</desktop6:FileSystemWriteVirtualization>
+  </Properties>
+
+  <Dependencies>
+    <!-- Windows 10 version 1903, the first that can leave %APPDATA% alone. -->
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.18362.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-us" />
+  </Resources>
+
+  <Applications>
+    <Application Id="OtakuJetSet" Executable="Otaku Jet Set.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="Otaku Jet Set"
+        Description="Trivia game where winners can stay on and play on"
+        BackgroundColor="#FFD800"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png" />
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+    <rescap:Capability Name="unvirtualizedResources" />
+  </Capabilities>
+</Package>
