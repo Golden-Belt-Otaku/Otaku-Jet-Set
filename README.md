@@ -106,7 +106,15 @@ Build and run `Otaku Jet Set CSharp Tests`. It checks the rules, plays 2,000 ran
 
 ### Releases
 
-Every pull request and every push to `main` is built and tested on GitHub, and the installer is compiled there. To release a version, set it in `Otaku Jet Set CSharp/Properties/AssemblyInfo.cs` and in `Otaku Jet Set Setup.iss`, then push a tag such as `v5.1`. GitHub builds the installer and puts it in a draft release, which is published by hand.
+Every pull request and every push to `main` is built and tested on GitHub. The installer is compiled there and the MSIX package is packed. To release a version, set it in `Otaku Jet Set CSharp/Properties/AssemblyInfo.cs`, in `Otaku Jet Set Setup.iss` and in `Package/AppxManifest.xml`, then push a tag such as `v5.1`. GitHub builds the installer and the package and puts them in a draft release, which is published by hand.
+
+### The MSIX package
+
+`Otaku Jet Set.msix` holds the same program as the installer, for Windows 10 version 1903 and later. It keeps `contestants.txt` and `season.txt` in `%APPDATA%\Otaku Jet Set`, like the installed program, and removing the package leaves them there.
+
+The package is not signed yet, and Windows does not install an unsigned package. The `Publisher` in `Package/AppxManifest.xml` has to become the subject of the certificate that signs it.
+
+To pack it on this PC, build in Release and run `powershell -ExecutionPolicy Bypass -File Build-Msix.ps1`. It needs the Windows SDK. To try the result without signing it, turn on Developer Mode in Windows and run `Add-AppxPackage -Register "Package\bin\Layout\AppxManifest.xml"` in PowerShell. `Get-AppxPackage GoldenBeltOtaku.OtakuJetSet | Remove-AppxPackage` takes it away again. `Package/Make-Logos.ps1` draws the logos in `Package/Assets`.
 
 ## Code signing policy
 

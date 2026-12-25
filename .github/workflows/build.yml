@@ -1,7 +1,7 @@
 name: Build
 
-# Builds the game, runs the tests and compiles the installer.
-# A tag such as v5.1 also puts the installer in a draft release.
+# Builds the game, runs the tests, compiles the installer and packs the MSIX package.
+# A tag such as v5.1 also puts both in a draft release.
 on:
   pull_request:
   push:
@@ -22,11 +22,13 @@ jobs:
         run: |
           $assembly = [regex]::Match((Get-Content 'Otaku Jet Set CSharp/Properties/AssemblyInfo.cs' -Raw), 'AssemblyFileVersion\("([^"]+)"\)').Groups[1].Value
           $installer = [regex]::Match((Get-Content 'Otaku Jet Set Setup.iss' -Raw), '#define MyAppVersion "([^"]+)"').Groups[1].Value
-          if (-not $assembly -or -not $installer) { throw 'Could not read the version numbers.' }
+          $package = ([xml](Get-Content 'Package/AppxManifest.xml' -Raw)).Package.Identity.Version
+          if (-not $assembly -or -not $installer -or -not $package) { throw 'Could not read the version numbers.' }
           # 5.1 and 5.1.0.0 are the same version.
           function Pad($v) { $p = @($v.Split('.')); while ($p.Count -lt 4) { $p += '0' }; $p -join '.' }
-          Write-Host "AssemblyInfo.cs: $assembly, Otaku Jet Set Setup.iss: $installer"
+          Write-Host "AssemblyInfo.cs: $assembly, Otaku Jet Set Setup.iss: $installer, AppxManifest.xml: $package"
           if ((Pad $installer) -ne (Pad $assembly)) { throw 'AssemblyInfo.cs and Otaku Jet Set Setup.iss have different versions.' }
+          if ((Pad $package) -ne (Pad $assembly)) { throw 'AssemblyInfo.cs and Package/AppxManifest.xml have different versions.' }
           if ($env:GITHUB_REF_TYPE -eq 'tag') {
             $tag = $env:GITHUB_REF_NAME -replace '^v', ''
             if ($tag -ne $installer) { throw "The tag $env:GITHUB_REF_NAME does not match version $installer." }
@@ -51,10 +53,17 @@ jobs:
           & $iscc 'Otaku Jet Set Setup.iss'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+      # Not signed yet, so Windows does not install it.
+      - name: Pack the MSIX package
+        shell: pwsh
+        run: ./Build-Msix.ps1
+
       - uses: actions/upload-artifact@v7
         with:
           name: installer
-          path: Setup/Otaku Jet Set Setup.exe
+          path: |
+            Setup/Otaku Jet Set Setup.exe
+            Setup/Otaku Jet Set.msix
           if-no-files-found: error
 
   release:
@@ -73,6 +82,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
-          gh release create "$TAG" "Otaku Jet Set Setup.exe" \
+          gh release create "$TAG" "Otaku Jet Set Setup.exe" "Otaku Jet Set.msix" \
             --repo "$GITHUB_REPOSITORY" --verify-tag --draft \
             --title "Otaku Jet Set ${TAG#v}" --generate-notes
